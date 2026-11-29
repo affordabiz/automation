@@ -5,7 +5,7 @@ import { deleteUnusedAssets, uploadImageAsset } from "@/lib/sanity/assets";
 import { serviceClient } from "@/lib/supabase/service";
 import type { EntryListItem, EntryMessage, EntryStatus, LiveEntryRow } from "./mapping";
 
-const LIST_LIMIT = 500;
+const LIST_LIMIT = 1000;
 
 export interface Entry extends LiveEntryRow {
   form_id: string;
@@ -14,13 +14,15 @@ export interface Entry extends LiveEntryRow {
   photo_path: string | null;
   published_at: string | null;
   source: "form" | "sanity" | "wordpress";
+  /** WordPress page id for clients copied from the old site. */
+  wordpress_id: number | null;
   reply_token: string;
   created_at: string;
 }
 
 const ENTRY_COLUMNS =
-  "id,form_id,status,slug,template_number,full_name,business_name,email,phone,address,serving_area,logo_path,photo_path,logo_url,photo_url,published_at,source,reply_token,created_at";
-const LIST_COLUMNS = "id,status,slug,template_number,full_name,business_name,created_at";
+  "id,form_id,status,slug,template_number,full_name,business_name,email,phone,address,serving_area,logo_path,photo_path,logo_url,photo_url,published_at,source,reply_token,created_at,open_hours,wordpress_id";
+const LIST_COLUMNS = "id,status,slug,template_number,full_name,business_name,email,phone,logo_url,photo_url,source,created_at";
 const MESSAGE_COLUMNS = "id,entry_id,direction,body,author_name,email_status,read_at,created_at";
 
 export async function isSlugTaken(slug: string, exceptId?: string): Promise<boolean> {

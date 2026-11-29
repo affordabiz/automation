@@ -103,7 +103,7 @@ export function FormsList({ forms, canManage }: { forms: Row[]; canManage: boole
                 <h2 className="mt-3 truncate font-semibold text-slate-900">
                   {/* The link covers the whole card; action buttons sit above it. */}
                   <Link
-                    href={form.is_system ? "/admin/entries" : `/admin/forms/${form.id}/submissions`}
+                    href={form.is_system ? "/admin/clients" : `/admin/forms/${form.id}/submissions`}
                     className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-teal-800 focus-visible:after:ring-2 focus-visible:after:ring-teal-700"
                   >
                     {form.name}
@@ -111,10 +111,10 @@ export function FormsList({ forms, canManage }: { forms: Row[]; canManage: boole
                 </h2>
                 <dl className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                   <div className="flex items-center gap-1.5">
-                    <dt className="sr-only">{form.is_system ? "Entries" : "Responses"}</dt>
+                    <dt className="sr-only">{form.is_system ? "Clients" : "Responses"}</dt>
                     <Inbox className="size-3.5 text-slate-400" aria-hidden />
                     <dd className="font-medium text-slate-700">
-                      {form.is_system ? plural(form.submissions, "entry", "entries") : plural(form.submissions, "response", "responses")}
+                      {form.is_system ? plural(form.submissions, "client", "clients") : plural(form.submissions, "response", "responses")}
                     </dd>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -125,8 +125,8 @@ export function FormsList({ forms, canManage }: { forms: Row[]; canManage: boole
                 </dl>
                 <div className="relative z-10 mt-4 flex items-center gap-2 border-t border-slate-100 pt-3">
                   {form.is_system ? (
-                    <Link href="/admin/entries" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                      <Inbox className="size-4" aria-hidden /> View entries
+                    <Link href="/admin/clients" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                      <Inbox className="size-4" aria-hidden /> View clients
                     </Link>
                   ) : (
                     <>

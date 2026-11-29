@@ -8,11 +8,11 @@ export const PERMISSION_GROUPS = [
     ],
   },
   {
-    feature: "Entries",
+    feature: "Clients",
     permissions: [
-      { key: "entries.view", label: "View entries" },
+      { key: "entries.view", label: "View clients" },
       { key: "entries.review", label: "Edit, publish and message clients" },
-      { key: "entries.delete", label: "Delete entries" },
+      { key: "entries.delete", label: "Delete clients" },
       { key: "settings.manage", label: "Turn auto-publish on or off" },
     ],
   },

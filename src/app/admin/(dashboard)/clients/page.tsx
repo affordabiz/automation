@@ -4,9 +4,9 @@ import { formatDate } from "@/lib/admin/data";
 import { hasPermission } from "@/lib/admin/permissions";
 import { ENTRY_TABS, type EntryStatus } from "@/lib/entries/mapping";
 import { getAutoPublish, listEntryRows } from "@/lib/entries/store";
-import { EntriesWorkspace } from "./EntriesWorkspace";
+import { ClientsWorkspace } from "./ClientsWorkspace";
 
-export const metadata: Metadata = { title: "Entries" };
+export const metadata: Metadata = { title: "Clients" };
 
 export default async function EntriesPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status: requested } = await searchParams;
@@ -16,7 +16,7 @@ export default async function EntriesPage({ searchParams }: { searchParams: Prom
   const initialStatus: EntryStatus = ENTRY_TABS.includes(requested as EntryStatus) ? (requested as EntryStatus) : "pending";
 
   return (
-    <EntriesWorkspace
+    <ClientsWorkspace
       rows={rows.map((r) => ({ ...r, dateLabel: formatDate(r.created_at) }))}
       initialStatus={initialStatus}
       autoPublish={autoPublish}

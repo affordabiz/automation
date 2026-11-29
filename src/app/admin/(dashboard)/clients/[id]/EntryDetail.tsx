@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Eye, Globe, ImagePlus, LoaderCircle, Pencil, Trash2, X } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, Eye, Globe, ImagePlus, LoaderCircle, Pencil, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { startTransition as startFormTransition, useActionState, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import type { ActionState } from "@/lib/admin/actionState";
@@ -19,9 +19,12 @@ interface EntryView {
   phone: string;
   address: string;
   servingArea: string;
+  openHours: string;
   slug: string;
   templateNumber: number;
   submitted: string;
+  /** Original page on the WordPress archive, for clients copied from it. */
+  wordpressUrl: string | null;
 }
 
 interface Enquiry {
@@ -202,7 +205,7 @@ export function EntryDetail({
   const [notice, setNotice] = useState<ActionState>({});
   const [publishing, startPublish] = useTransition();
   const isActive = entry.status === "approved";
-  const backHref = entry.status === "suspended" ? "/admin/webpages" : `/admin/entries?status=${entry.status}`;
+  const backHref = entry.status === "suspended" ? "/admin/webpages" : `/admin/clients?status=${entry.status}`;
 
   function publish() {
     setNotice({});
@@ -222,7 +225,7 @@ export function EntryDetail({
         className="group inline-flex items-center gap-1.5 rounded-lg py-1 pr-2 text-sm font-medium text-slate-600 transition hover:text-slate-900"
       >
         <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
-        {entry.status === "suspended" ? "Back to Webpages" : "Back to Entries"}
+        {entry.status === "suspended" ? "Back to Webpages" : "Back to Clients"}
       </Link>
 
       <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -280,7 +283,19 @@ export function EntryDetail({
                   <Field label="Serving area" value={entry.servingArea} />
                   <Field label="Slug" value={`/${entry.slug}`} mono />
                   <Field label="Template" value={`Template ${entry.templateNumber}`} />
+                  {entry.openHours ? <Field label="Open hours" value={entry.openHours} /> : null}
                 </dl>
+                {entry.wordpressUrl ? (
+                  <a
+                    href={entry.wordpressUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:underline"
+                  >
+                    View the original page on WordPress
+                    <ExternalLink className="size-3.5" aria-hidden />
+                  </a>
+                ) : null}
               </section>
 
               <section className="rounded-2xl border border-slate-200 bg-white p-5">

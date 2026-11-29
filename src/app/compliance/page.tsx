@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
+import { Open_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site/SiteFooter";
+
+const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = { title: "Compliance | PTIN-Certified Tax Preparer" };
 
+/**
+ * /compliance, as on the old site (Divi): the background picture, a one-line bold heading in Divi's
+ * default 30px, and the training video in a white frame with a soft drop shadow.
+ */
 export default function CompliancePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0B1B2B]">
-      <main className="relative isolate flex-1 overflow-hidden px-4 py-14 sm:px-6 sm:py-20">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[url('/site/compliance-bg.png')] bg-cover bg-center opacity-25" />
-        <div className="mx-auto max-w-4xl">
-          <p className="text-center text-sm font-bold uppercase tracking-[0.2em] text-[#00ADEF]">Compliance</p>
-          <h1 className="mt-3 text-center text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Compliance Docs – TaxProDocs E-Sign Training
+    <div className={`${openSans.className} flex min-h-screen flex-col bg-white`}>
+      <main className="flex-1 bg-[url('/site/compliance-bg.png')] bg-cover bg-center px-4 pt-[54px] pb-[max(48px,6vw)]">
+        <div className="mx-auto w-[80%] max-w-[1080px] max-sm:w-full">
+          <h1 className="text-center text-[26px] leading-tight font-bold text-[#333] sm:text-[30px]">
+            Compliance Docs-TaxProDocs &amp; E-Sign Training
           </h1>
-          <div className="mt-10 aspect-video overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/10">
-            <iframe
-              src="https://player.vimeo.com/video/500171228?dnt=1"
-              title="Compliance Docs – TaxProDocs E-Sign Training"
-              className="h-full w-full"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-            />
+          <div className="mx-auto mt-[30px] max-w-[830px] border-[10px] border-white bg-black shadow-[0_50px_80px_30px_rgba(0,0,0,0.3)]">
+            <div className="aspect-video">
+              <iframe
+                src="https://player.vimeo.com/video/500171228?dnt=1"
+                title="Compliance Docs-TaxProDocs & E-Sign Training"
+                className="h-full w-full"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
           </div>
         </div>
       </main>

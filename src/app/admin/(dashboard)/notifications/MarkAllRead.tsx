@@ -2,7 +2,7 @@
 
 import { CheckCheck, LoaderCircle } from "lucide-react";
 import { useTransition } from "react";
-import { markAllNotificationsReadAction } from "../entries/actions";
+import { markAllNotificationsReadAction } from "../clients/actions";
 
 export function MarkAllRead() {
   const [pending, start] = useTransition();

@@ -42,7 +42,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {pending !== null ? <Stat label="Entries awaiting review" value={pending} href="/admin/entries?status=pending" /> : null}
+        {pending !== null ? <Stat label="Clients awaiting review" value={pending} href="/admin/clients?status=pending" /> : null}
         {live !== null ? <Stat label="Live webpages" value={live} href="/admin/webpages" /> : null}
         {failedPayments !== null ? <Stat label="Failed payments" value={failedPayments} href="/admin/payments?status=failed" /> : null}
         {members ? <Stat label="Team members" value={members.length} href="/admin/team" /> : null}
