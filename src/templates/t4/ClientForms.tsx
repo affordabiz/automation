@@ -39,12 +39,16 @@ export function ClientForms({ copy }: TemplateProps) {
             ))}
           </div>
 
-          <div className="flex justify-center bg-(--t4-mint) px-5 py-7">
-            <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnNavy} w-full sm:w-auto sm:min-w-[24rem]`}>
-              <Upload className="size-5 shrink-0" aria-hidden />
-              {forms.portalLink.label}
-            </a>
-          </div>
+          {forms.portalLink && (
+
+            <div className="flex justify-center bg-(--t4-mint) px-5 py-7">
+              <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnNavy} w-full sm:w-auto sm:min-w-[24rem]`}>
+                <Upload className="size-5 shrink-0" aria-hidden />
+                {forms.portalLink.label}
+              </a>
+            </div>
+
+          )}
         </div>
       </div>
     </section>

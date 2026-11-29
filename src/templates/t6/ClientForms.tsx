@@ -31,13 +31,17 @@ export function ClientForms({ copy, v }: TemplateProps & { v: Variant }) {
             ))}
           </div>
 
-          <div className="mt-6 flex justify-center rounded-2xl border border-dashed border-black/15 px-5 py-6">
-            <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnAccent} w-full sm:w-auto`}>
-              <Upload className="size-4" aria-hidden />
-              {forms.portalLink.label}
-              <ArrowRight className={btnArrow} aria-hidden />
-            </a>
-          </div>
+          {forms.portalLink && (
+
+            <div className="mt-6 flex justify-center rounded-2xl border border-dashed border-black/15 px-5 py-6">
+              <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnAccent} w-full sm:w-auto`}>
+                <Upload className="size-4" aria-hidden />
+                {forms.portalLink.label}
+                <ArrowRight className={btnArrow} aria-hidden />
+              </a>
+            </div>
+
+          )}
         </div>
       </div>
     </section>

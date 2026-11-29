@@ -35,11 +35,17 @@ function linkBrand(text: string): ReactNode[] {
 }
 
 export function Contact({ site, copy }: TemplateProps) {
+  const linkFor = (label: string, value: string) =>
+    /^e-?mail/i.test(label) ? `mailto:${value.toLowerCase()}` : /^phone/i.test(label) ? telHref(value) : null;
+  // A page copied from WordPress lists its own rows; otherwise the template's standard four.
+  const details = copy.contact.details ?? [
+    { label: "Serving Areas", value: copy.hero.servingLine },
+    { label: "Email", value: site.email },
+    { label: "Phone", value: site.phone },
+  ];
   const rows = [
-    { label: site.fullName, value: copy.contact.credentialLine, href: null },
-    { label: "Serving Areas", value: copy.hero.servingLine, href: null },
-    { label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { label: "Phone", value: site.phone, href: telHref(site.phone) },
+    { label: copy.contact.nameLine || site.fullName, value: copy.contact.credentialLine, href: null },
+    ...details.map((d) => ({ ...d, href: linkFor(d.label, d.value) })),
   ];
   return (
     <section id="contact" className={`scroll-mt-20 ${CONTACT_BG}`}>
@@ -68,6 +74,7 @@ export function Contact({ site, copy }: TemplateProps) {
         </div>
       </div>
 
+      {copy.footer.text && (
       <footer className={`${openSans} border-t border-black/5 py-8 text-center text-[0.95rem] leading-[1.7] font-normal text-[#666]`}>
         <p className={`${container} max-w-4xl`}>
           {linkBrand(copy.footer.text)}{" "}
@@ -81,6 +88,7 @@ export function Contact({ site, copy }: TemplateProps) {
           ))}
         </p>
       </footer>
+      )}
     </section>
   );
 }

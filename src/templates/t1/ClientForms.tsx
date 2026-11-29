@@ -36,17 +36,19 @@ export function ClientForms({ copy }: TemplateProps) {
             );
           })}
         </div>
-        <div className="mt-8 flex justify-center">
-          <a
-            href={forms.portalLink.url}
-            {...externalProps(forms.portalLink.url)}
-            className={`${btnTeal} w-full max-w-xl min-h-14! text-base!`}
-          >
-            <Upload className="size-5" aria-hidden />
-            {forms.portalLink.label}
-            <ArrowUpRight className={btnArrow} aria-hidden />
-          </a>
-        </div>
+        {forms.portalLink && (
+          <div className="mt-8 flex justify-center">
+            <a
+              href={forms.portalLink.url}
+              {...externalProps(forms.portalLink.url)}
+              className={`${btnTeal} w-full max-w-xl min-h-14! text-base!`}
+            >
+              <Upload className="size-5" aria-hidden />
+              {forms.portalLink.label}
+              <ArrowUpRight className={btnArrow} aria-hidden />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

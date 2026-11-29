@@ -1,5 +1,5 @@
 import type { TemplateProps } from "../types";
-import { slab } from "./theme";
+import { display, slab } from "./theme";
 
 /** Hero photo with the reference's sage fade; falls back to the fade alone if the photo is missing. */
 const HERO_BG =
@@ -17,7 +17,12 @@ export function Hero({ copy }: TemplateProps) {
         </h1>
         <a
           href="#contact"
-          className={`${slab} mt-8 inline-block max-w-full rounded-lg bg-(--t2-grey) px-6 py-4 text-base text-white shadow-[0_12px_28px_-14px_rgba(0,0,0,0.6)] transition hover:bg-[#5f5f5f] sm:px-12 sm:text-xl lg:mt-10`}
+          style={hero.subtitleStyle ? { backgroundColor: hero.subtitleStyle.background, color: hero.subtitleStyle.color } : undefined}
+          className={`mt-8 inline-block max-w-full rounded-lg px-6 py-4 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.6)] transition hover:opacity-90 sm:px-12 lg:mt-10 ${
+            hero.subtitleStyle?.caps
+              ? `${display} text-base leading-none font-black tracking-[2px] uppercase sm:text-[1.15rem]`
+              : `${slab} text-base sm:text-xl`
+          } ${hero.subtitleStyle ? "" : "bg-(--t2-grey) text-white"}`}
         >
           {hero.subtitle}
         </a>

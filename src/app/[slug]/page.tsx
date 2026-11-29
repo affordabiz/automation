@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSiteBySlug } from "@/lib/entries/live";
+import { applyPageCopy } from "@/lib/pageCopy";
 import { getTemplateCopy } from "@/lib/sanity/queries";
 import { isValidSlugFormat } from "@/lib/slug";
 import { resolveTokens, siteTokenValues } from "@/lib/tokens";
@@ -21,7 +22,7 @@ async function load(slug: string) {
   if (!hasTemplateComponent(site.templateNumber)) return null;
   const copy = await getTemplateCopy(site.templateNumber);
   if (!copy) return null;
-  return { site, copy: resolveTokens(copy, siteTokenValues(site)) };
+  return { site, copy: resolveTokens(applyPageCopy(copy, site.pageCopy), siteTokenValues(site)) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

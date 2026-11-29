@@ -17,6 +17,8 @@ export interface SiteData {
   servingArea: string;
   /** Opening hours some WordPress pages showed (Template 3/5); empty when not set. */
   openHours?: string;
+  /** The client's own wording, copied word for word from their WordPress page; overrides the template text. */
+  pageCopy?: PageCopy | null;
   logoUrl: string;
   photoUrl: string;
 }
@@ -34,6 +36,8 @@ export interface TemplateCopy {
     badge: string;
     contactLabel: string;
     notes: string[];
+    /** Colours a WordPress page gave its hero subtitle button; caps = spaced-out bold capitals (Darker Grotesque). */
+    subtitleStyle?: { background: string; color?: string; caps?: boolean };
   };
   highlights: string[];
   /** Heading above the highlights list (Template 2 "Why Us?"). */
@@ -52,7 +56,8 @@ export interface TemplateCopy {
   forms: {
     heading: string;
     groups: { heading: string; links: LinkItem[] }[];
-    portalLink: LinkItem;
+    /** Centred button under the two groups (Template 2: portal or checklist); hidden when null. */
+    portalLink: LinkItem | null;
   };
   loans: {
     heading: string;
@@ -63,6 +68,10 @@ export interface TemplateCopy {
     partnerName: string;
     cards: { title: string; detail: string }[];
     disclaimers: string[];
+    /** The loan-offer picture a WordPress page showed instead of the two offer cards. */
+    offersImageUrl?: string;
+    /** false when the page printed its disclaimers without "1.", "2." numbers. */
+    numbered?: boolean;
   };
   cta: { heading: string; buttonLabel: string };
   contact: {
@@ -73,9 +82,29 @@ export interface TemplateCopy {
     infoHeadings?: string[];
     /** Templates 6–7 area line in the contact block, e.g. "Serving {{servingArea}}". */
     servingLine?: string;
+    /** Name as a WordPress page printed it above the credential line (e.g. "Chastity & Moore"). */
+    nameLine?: string;
+    /** Label/value rows a WordPress page listed in its contact block, in order (Serving Area, Address, Email, Phone). */
+    details?: { label: string; value: string }[];
   };
   footer: { text: string; links: LinkItem[] };
+  /** Layout details that differ between WordPress pages built from older versions of a template. */
+  look?: {
+    /** Top bar colour (older Template 2 pages used black). */
+    headerBackground?: string;
+    /** The WordPress page showed no logo in its top bar. */
+    hideLogo?: boolean;
+    /** "panel": large photo inside the services panel; default: small photo overlapping the hero. */
+    photo?: "overlap" | "panel";
+    /** Photo beside the loan disclaimers. */
+    loansPhotoUrl?: string;
+  };
 }
+
+type DeepPartial<T> = T extends (infer U)[] ? U[] : T extends object ? { [K in keyof T]?: DeepPartial<T[K]> | null } : T;
+
+/** Per-page wording: any part of the template text, replaced as a whole (lists are replaced, not merged). */
+export type PageCopy = DeepPartial<TemplateCopy>;
 
 export interface TemplateProps {
   site: SiteData;

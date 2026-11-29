@@ -40,12 +40,14 @@ export function ClientForms({ copy }: TemplateProps) {
             );
           })}
         </div>
-        <div className="mx-auto mt-6 flex max-w-4xl justify-center rounded-xl bg-(--t5-mint) px-5 py-7 lg:mt-8">
-          <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnNavy} w-full sm:w-auto`}>
-            <Upload className="size-4" aria-hidden />
-            {forms.portalLink.label}
-          </a>
-        </div>
+        {forms.portalLink && (
+          <div className="mx-auto mt-6 flex max-w-4xl justify-center rounded-xl bg-(--t5-mint) px-5 py-7 lg:mt-8">
+            <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnNavy} w-full sm:w-auto`}>
+              <Upload className="size-4" aria-hidden />
+              {forms.portalLink.label}
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

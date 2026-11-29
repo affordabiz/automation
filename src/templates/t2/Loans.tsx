@@ -5,7 +5,9 @@ import { container, display, openSans } from "./theme";
 
 export function Loans({ copy }: TemplateProps) {
   const { loans } = copy;
-  const disclaimers = cleanDisclaimers(loans.disclaimers);
+  // Pages copied from WordPress keep their disclaimers exactly as printed, numbers included.
+  const disclaimers = loans.numbered === false ? loans.disclaimers : cleanDisclaimers(loans.disclaimers);
+  const hasOffers = Boolean(loans.offersImageUrl) || loans.cards.length > 0;
   return (
     <section id="cash-advance" className="relative scroll-mt-20 overflow-hidden bg-(--t2-navy-deep) pb-16 text-white lg:pb-20">
       {/* Faint oversized wordmark from the reference design. */}
@@ -38,7 +40,12 @@ export function Loans({ copy }: TemplateProps) {
                 <p className={`${display} p-6 text-center text-4xl font-black text-[#C0294F]`}>{loans.partnerName}</p>
               )}
             </div>
-            <RefundOffers compact cards={loans.cards} className="mt-3 rounded-xl! px-4! py-8! shadow-none! sm:px-6!" />
+            {!hasOffers ? null : loans.offersImageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element -- the loan-offer picture copied from the WordPress page
+              <img src={loans.offersImageUrl} alt="Refund advance loan offers" className="mt-3 h-auto w-full rounded-xl" />
+            ) : (
+              <RefundOffers compact cards={loans.cards} className="mt-3 rounded-xl! px-4! py-8! shadow-none! sm:px-6!" />
+            )}
           </div>
         </div>
 
@@ -48,7 +55,7 @@ export function Loans({ copy }: TemplateProps) {
               <Image
                 unoptimized
                 fill
-                src="/templates/t2/cash-advance.jpg"
+                src={copy.look?.loansPhotoUrl ?? "/templates/t2/cash-advance.jpg"}
                 alt=""
                 className="object-cover"
                 sizes="(min-width: 1024px) 32rem, 90vw"
@@ -68,7 +75,7 @@ export function Loans({ copy }: TemplateProps) {
             <div className="space-y-5 text-[0.95rem] leading-[1.6] font-medium text-(--t2-tan)">
               {disclaimers.map((d, i) => (
                 <p key={i}>
-                  {i + 1}. {d}
+                  {loans.numbered === false ? d : `${i + 1}. ${d}`}
                 </p>
               ))}
             </div>

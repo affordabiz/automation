@@ -28,6 +28,7 @@ describe("toSiteData", () => {
       address: "A",
       servingArea: "S",
       openHours: "",
+      pageCopy: null,
       logoUrl: "https://cdn.example/l.png",
       photoUrl: "https://cdn.example/p.png",
     });
