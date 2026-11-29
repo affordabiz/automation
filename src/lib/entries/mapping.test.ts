@@ -27,9 +27,14 @@ describe("toSiteData", () => {
       phone: "1",
       address: "A",
       servingArea: "S",
+      openHours: "",
       logoUrl: "https://cdn.example/l.png",
       photoUrl: "https://cdn.example/p.png",
     });
+  });
+
+  it("passes through opening hours copied from WordPress", () => {
+    expect(toSiteData({ ...row, open_hours: "6am - 5pm Everyday" })?.openHours).toBe("6am - 5pm Everyday");
   });
 
   it("uses supplied preview images for an entry that is not public yet", () => {

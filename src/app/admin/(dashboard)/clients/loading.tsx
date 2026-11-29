@@ -1,6 +1,6 @@
-export default function EntriesLoading() {
+export default function ClientsLoading() {
   return (
-    <div className="mx-auto max-w-6xl animate-pulse space-y-6" role="status" aria-label="Loading entries">
+    <div className="mx-auto max-w-6xl animate-pulse space-y-6" role="status" aria-label="Loading clients">
       <div className="h-8 w-40 rounded-lg bg-slate-200" />
       <div className="flex gap-2">
         {[0, 1, 2, 3].map((i) => (

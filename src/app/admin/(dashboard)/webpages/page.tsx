@@ -6,8 +6,8 @@ import { hasPermission } from "@/lib/admin/permissions";
 import { listEntries } from "@/lib/entries/store";
 import { getTemplateMeta } from "@/templates/catalog";
 import { StatusBadge } from "../../_components/StatusBadge";
-import { restoreWebpageAction, suspendWebpageAction } from "../entries/actions";
-import { ConfirmAction, DeleteEntryButton } from "../entries/EntryActions";
+import { restoreWebpageAction, suspendWebpageAction } from "../clients/actions";
+import { ConfirmAction, DeleteEntryButton } from "../clients/EntryActions";
 
 export const metadata: Metadata = { title: "Webpages" };
 
@@ -42,7 +42,7 @@ export default async function WebpagesPage() {
               <tr key={p.id} className="align-top">
                 <td className="px-4 py-3">
                   <p className="font-medium">
-                    {canOpenEntry ? <Link href={`/admin/entries/${p.id}`} className="hover:underline">{p.business_name}</Link> : p.business_name}
+                    {canOpenEntry ? <Link href={`/admin/clients/${p.id}`} className="hover:underline">{p.business_name}</Link> : p.business_name}
                   </p>
                   <p className="text-slate-500">{p.full_name}</p>
                 </td>

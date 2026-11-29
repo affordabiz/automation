@@ -21,6 +21,11 @@ export interface EntryListItem {
   template_number: number;
   full_name: string;
   business_name: string;
+  email: string;
+  phone: string;
+  logo_url: string | null;
+  photo_url: string | null;
+  source: "form" | "sanity" | "wordpress";
   created_at: string;
 }
 
@@ -34,6 +39,7 @@ export interface LiveEntryRow {
   phone: string;
   address: string;
   serving_area: string;
+  open_hours?: string;
   logo_url: string | null;
   photo_url: string | null;
 }
@@ -64,6 +70,7 @@ export function toSiteData(row: LiveEntryRow, images?: { logoUrl: string; photoU
     phone: row.phone,
     address: row.address,
     servingArea: row.serving_area,
+    openHours: row.open_hours ?? "",
     logoUrl,
     photoUrl,
   };

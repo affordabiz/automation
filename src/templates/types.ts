@@ -15,6 +15,8 @@ export interface SiteData {
   phone: string;
   address: string;
   servingArea: string;
+  /** Opening hours some WordPress pages showed (Template 3/5); empty when not set. */
+  openHours?: string;
   logoUrl: string;
   photoUrl: string;
 }

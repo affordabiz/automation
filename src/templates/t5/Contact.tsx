@@ -85,6 +85,20 @@ export function Contact({ site, copy }: TemplateProps) {
                     <p>{copy.hero.servingLine}</p>
                   </Info>
                 )}
+                {/* The older WordPress version of this template also listed address and hours.
+                    Only pages copied from it have opening hours, so new sign-ups look unchanged. */}
+                {site.openHours ? (
+                  <>
+                    {site.address && (
+                      <Info heading="Address">
+                        <p>{site.address}</p>
+                      </Info>
+                    )}
+                    <Info heading="Open Hours">
+                      <p>{site.openHours}</p>
+                    </Info>
+                  </>
+                ) : null}
               </div>
             </div>
           </div>

@@ -147,10 +147,10 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                     {p.status === "paid" ? <p>Form: {formState(p)}</p> : null}
                     <div className="flex flex-wrap gap-x-3 gap-y-1">
                       {p.entry_id && canOpenEntry ? (
-                        <Link href={`/admin/entries/${p.entry_id}`} className="font-medium text-teal-800 hover:underline">Webpage</Link>
+                        <Link href={`/admin/clients/${p.entry_id}`} className="font-medium text-teal-800 hover:underline">Webpage</Link>
                       ) : null}
                       {p.previous_entry_id && canOpenEntry ? (
-                        <Link href={`/admin/entries/${p.previous_entry_id}`} className="font-medium text-teal-800 hover:underline">Replaced page</Link>
+                        <Link href={`/admin/clients/${p.previous_entry_id}`} className="font-medium text-teal-800 hover:underline">Replaced page</Link>
                       ) : null}
                       {p.invoice_url ? (
                         <a href={p.invoice_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-teal-800 hover:underline">

@@ -39,7 +39,7 @@ export default async function NotificationsPage() {
             const Icon = inbound ? ArrowDownLeft : ArrowUpRight;
             return (
               <li key={item.id}>
-                <Link href={`/admin/entries/${item.entry_id}`} prefetch={false} className={`flex gap-3 px-4 py-3.5 transition hover:bg-slate-50 ${isUnread ? "bg-teal-50/50" : ""}`}>
+                <Link href={`/admin/clients/${item.entry_id}`} prefetch={false} className={`flex gap-3 px-4 py-3.5 transition hover:bg-slate-50 ${isUnread ? "bg-teal-50/50" : ""}`}>
                   <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full ${inbound ? "bg-teal-100 text-teal-800" : "bg-slate-100 text-slate-600"}`}>
                     <Icon className="size-4" aria-hidden />
                   </span>

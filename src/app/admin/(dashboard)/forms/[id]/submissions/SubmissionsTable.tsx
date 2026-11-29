@@ -45,7 +45,7 @@ function DetailDrawer({ row, canOpenEntry, onClose }: { row: Row; canOpenEntry: 
         </header>
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {row.entry_id && canOpenEntry ? (
-            <Link href={`/admin/entries/${row.entry_id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-100">
+            <Link href={`/admin/clients/${row.entry_id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-100">
               Open webpage entry <ExternalLink className="size-4" aria-hidden />
             </Link>
           ) : null}
