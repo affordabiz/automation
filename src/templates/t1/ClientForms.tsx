@@ -1,51 +1,42 @@
-import { ArrowUpRight, ClipboardCheck, FilePen, Upload } from "lucide-react";
+import { FileText, SquarePen } from "lucide-react";
 import type { TemplateProps } from "../types";
-import { btnArrow, btnTeal, container, display, externalProps, h2, section } from "./theme";
+import { btnOrange, externalProps, h2, serif } from "./theme";
 
-const ICONS = [ClipboardCheck, FilePen];
+const ICONS = [FileText, SquarePen];
 
+/** Pale panel (90% wide, from the right) with two divided columns of orange buttons and the centred button bar. */
 export function ClientForms({ copy }: TemplateProps) {
   const { forms } = copy;
   return (
-    <section id="forms" className={`${section} bg-(--t1-mint)`}>
-      <div className={container}>
-        <h2 className={`${h2} text-center text-(--t1-teal)`}>{forms.heading}</h2>
-        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2 lg:mt-16">
+    <section id="forms" className="scroll-mt-24 bg-white">
+      <div className="bg-(--t1-pale) px-5 py-14 sm:px-8 lg:ml-auto lg:w-[90%] lg:pt-12 lg:pr-[10vw] lg:pb-14 lg:pl-0">
+        <h2 className={`${h2} text-center`}>{forms.heading}</h2>
+        <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-0">
           {forms.groups.map((g, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <article key={g.heading} className="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 sm:p-9">
-                <span className="grid size-14 place-items-center rounded-2xl bg-(--t1-teal) text-white">
-                  <Icon className="size-7" aria-hidden />
-                </span>
-                <h3 className={`${display} mt-6 text-xl font-bold leading-snug text-(--t1-ink) sm:text-2xl`}>{g.heading}</h3>
-                <div className="mt-7 flex flex-1 flex-col justify-end gap-3">
+              <div key={g.heading} className="flex flex-col items-center border-black/10 text-center md:px-[50px] md:pt-5 md:first:border-r">
+                <Icon className="size-16 text-(--t1-green-deep)" strokeWidth={1.6} aria-hidden />
+                <h3 className={`${serif} mt-8 max-w-md text-[1.9rem] leading-[1.2] font-bold text-(--t1-green)`}>{g.heading}</h3>
+                <div className="mt-10 flex w-full flex-col items-center gap-4">
                   {g.links.map((l) => (
-                    <a
-                      key={l.label}
-                      href={l.url}
-                      {...externalProps(l.url)}
-                      className="group flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-(--t1-orange) px-5 py-3 font-semibold text-white shadow-[0_10px_24px_-12px_rgba(247,147,30,0.9)] transition duration-200 hover:-translate-y-0.5 hover:bg-(--t1-orange-deep) hover:shadow-[0_14px_28px_-12px_rgba(224,123,0,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--t1-orange)"
-                    >
+                    <a key={l.label} href={l.url} {...externalProps(l.url)} className={`${btnOrange} max-w-full`}>
                       {l.label}
-                      <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                     </a>
                   ))}
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
         {forms.portalLink && (
-          <div className="mt-8 flex justify-center">
+          <div className="mx-auto flex max-w-[874px] justify-center bg-(--t1-mint) px-5 py-5 sm:px-[50px]">
             <a
               href={forms.portalLink.url}
               {...externalProps(forms.portalLink.url)}
-              className={`${btnTeal} w-full max-w-xl min-h-14! text-base!`}
+              className="inline-flex min-h-12 max-w-full items-center justify-center bg-(--t1-navy) px-10 py-3 text-center font-(family-name:--t1-font-block) text-[1.05rem] leading-snug font-black tracking-[2px] text-white uppercase transition-colors hover:bg-(--t1-orange)"
             >
-              <Upload className="size-5" aria-hidden />
               {forms.portalLink.label}
-              <ArrowUpRight className={btnArrow} aria-hidden />
             </a>
           </div>
         )}

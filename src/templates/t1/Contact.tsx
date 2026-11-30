@@ -1,62 +1,65 @@
-import { BadgeCheck, Mail, MapPin, Phone } from "lucide-react";
-import type { TemplateProps } from "../types";
+import type { ReactNode } from "react";
 import { ContactForm, type ContactFormStyle } from "../shared/ContactForm";
-import { btnPrimary, container, h2, section, telHref } from "./theme";
+import type { TemplateProps } from "../types";
+import { btnOrange, serif, telHref } from "./theme";
 
 const FORM_STYLE: ContactFormStyle = {
   field:
-    "w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-base text-slate-800 ring-1 ring-inset ring-slate-200 transition placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-(--t1-orange) sm:text-[0.95rem]",
-  button: btnPrimary,
-  success:
-    "flex flex-col items-center gap-3 rounded-2xl bg-(--t1-mint) p-8 text-center text-lg font-semibold text-(--t1-teal)",
-  successIcon: "size-10 text-(--t1-orange)",
+    "w-full border-0 bg-white px-4 py-4 text-[0.95rem] text-black placeholder:text-[#666] focus:outline-2 focus:outline-offset-0 focus:outline-(--t1-gold)",
+  button: `${btnOrange} min-w-40`,
+  buttonRow: "flex justify-end",
+  plainButton: true,
+  success: "flex flex-col items-center gap-3 bg-white/10 p-8 text-center text-lg font-semibold text-white",
+  successIcon: "size-10 text-(--t1-gold)",
+  labels: { name: "Full Name", email: "Email Address", phone: "Phone", message: "Message", submit: "Submit" },
 };
 
+/** Email addresses and phone numbers inside a line become links, as on the WordPress page. */
+function linkify(text: string): ReactNode[] {
+  return text.split(/(\S+@\S+\.[A-Za-z]{2,}|\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4})/).map((part, i) => {
+    if (/@/.test(part)) {
+      return (
+        <a key={i} href={`mailto:${part}`} className="text-[#2ea3f2] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    if (/\d{3}[\s.-]\d{4}$/.test(part)) {
+      return (
+        <a key={i} href={telHref(part)} className="hover:underline">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
+/** Green panel (90% wide, from the left) with the centred heading, details and form. */
 export function Contact({ site, copy }: TemplateProps) {
-  const rows = [
-    { icon: Phone, label: site.phone, href: telHref(site.phone) },
-    { icon: Mail, label: site.email, href: `mailto:${site.email}` },
-    { icon: MapPin, label: site.address, href: null },
-  ];
+  const { contact } = copy;
+  const nameLine = contact.nameLine ?? contact.credentialLine;
+  const servingLine = contact.servingLine ?? `Serving ${site.servingArea} | ${site.phone} | ${site.email}`;
   return (
-    <section id="contact" className={`${section} relative overflow-hidden bg-(--t1-teal) text-white`}>
-      <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-(--t1-orange)/15 blur-3xl" />
-      <div className={`${container} relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16`}>
-        <div className="min-w-0">
-          <h2 className={`${h2} text-(--t1-orange)`}>{copy.contact.heading}</h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85">{copy.contact.intro}</p>
-          <div className="mt-9 flex items-start gap-3">
-            <BadgeCheck className="mt-0.5 size-6 shrink-0 text-(--t1-orange)" aria-hidden />
-            <div>
-              <p className="text-lg font-semibold">{copy.contact.credentialLine}</p>
-              <p className="mt-1 text-white/70">{copy.hero.servingLine}</p>
-            </div>
-          </div>
-          <ul className="mt-8 space-y-3">
-            {rows.map(({ icon: Icon, label, href }) => {
-              const inner = (
-                <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-(--t1-orange) transition group-hover:bg-(--t1-orange) group-hover:text-white">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="min-w-0 break-words">{label}</span>
-                </>
-              );
-              return (
-                <li key={label}>
-                  {href ? (
-                    <a href={href} className="group flex items-center gap-4 font-medium transition hover:text-(--t1-orange)">
-                      {inner}
-                    </a>
-                  ) : (
-                    <p className="group flex items-center gap-4 text-white/85">{inner}</p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+    <section id="contact" className="scroll-mt-24 bg-white">
+      <div className="bg-(--t1-green) px-5 py-14 sm:px-8 lg:w-[90%] lg:pt-[30px] lg:pr-0 lg:pb-14 lg:pl-[10vw]">
+        <div className="mx-auto max-w-[750px] text-center text-white sm:text-lg">
+          <h2 className={`${serif} text-[2.75rem] leading-[1.1] text-(--t1-gold) sm:text-6xl lg:mt-10 lg:text-[4.5rem]`}>{contact.heading}</h2>
+          {contact.intro && <p className="mt-10">{contact.intro}</p>}
+          <p className="mt-6 leading-[1.85]">
+            {nameLine}
+            {nameLine && servingLine && <br />}
+            {linkify(servingLine)}
+          </p>
+          {contact.details?.map((d) => (
+            <p key={d.label} className="mt-6 leading-[1.85]">
+              <span className="text-(--t1-gold-text)">{d.label}</span>
+              <br />
+              {linkify(d.value)}
+            </p>
+          ))}
         </div>
-        <div className="min-w-0 rounded-[2rem] bg-white p-6 text-slate-800 shadow-2xl sm:p-9">
+        <div className="mx-auto mt-8 max-w-[700px]">
           <ContactForm slug={site.slug} styles={FORM_STYLE} />
         </div>
       </div>
