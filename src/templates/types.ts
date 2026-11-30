@@ -40,6 +40,8 @@ export interface TemplateCopy {
     subtitleStyle?: { background: string; color?: string; caps?: boolean };
     /** Template 3: the two boxes above the booking form, as the WordPress page wrote them (e.g. "Call for Inquiry"). */
     infoBoxes?: { label: string; value: string }[];
+    /** Template 5 custom pages: text panel in place of the booking form (headings on navy, rich text on yellow). */
+    panel?: { headings: string[]; body: string };
   };
   highlights: string[];
   /** Heading above the highlights list (Template 2 "Why Us?"). */
@@ -51,7 +53,14 @@ export interface TemplateCopy {
     ctaLabel?: string;
     cards: { title?: string; body: string }[];
   };
-  services: { heading: string; ctaLabel: string; items: { title: string; body: string }[] };
+  services: {
+    heading: string;
+    ctaLabel: string;
+    /** body is rich text; cta is the card's own button when a WordPress page linked each card somewhere else. */
+    items: { title: string; body: string; cta?: LinkItem }[];
+    /** Line under the heading when a WordPress page wrote its own (Template 3/5 default: the highlights joined with " | "). */
+    intro?: string;
+  };
   faq: { heading: string; ctaLabel?: string; items: { question: string; answer: string }[] };
   /** Template 3 hero booking form. */
   booking?: { heading: string };
@@ -106,6 +115,10 @@ export interface TemplateCopy {
     photoRound?: boolean;
     /** Template 3 hero title size on large screens, in px (WordPress pages used 56–100). */
     titleSize?: number;
+    /** Template 5: the AffordaFinancial design (Roboto Slab, navy/yellow/coral cards, navy cash-advance band). */
+    style?: "afs";
+    /** Template 5 custom pages: the logo shown under the specialty list in the contact block. */
+    contactLogo?: boolean;
   };
 }
 
