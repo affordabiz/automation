@@ -1,10 +1,10 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { RichText } from "../RichText";
 import type { TemplateProps } from "../types";
 import { btnSlate, container, display, h2 } from "./theme";
 
 /** Laptop photo behind the FAQ panel; the slate fallback keeps the panel readable if it's missing. */
-const FAQ_BG = "bg-(--t4-slate) bg-[url('/templates/t4/faq.jpg')] bg-cover bg-center lg:bg-fixed";
+const FAQ_BG = "bg-(--t4-slate) bg-[url('/templates/t4/faq.jpg')] bg-cover bg-center";
 
 export function Faq({ copy }: TemplateProps) {
   const items = copy.faq.items.filter((i) => i.answer.trim() !== "");
@@ -12,7 +12,7 @@ export function Faq({ copy }: TemplateProps) {
   return (
     <section id="faq" className={`scroll-mt-20 py-14 sm:py-16 lg:py-20 ${FAQ_BG}`}>
       <div className={container}>
-        <div className="rounded-2xl bg-(--t4-grey)/95 px-4 py-10 sm:px-10 lg:px-14 lg:py-16">
+        <div className="rounded-2xl bg-(--t4-grey) px-4 py-10 sm:px-10 lg:px-14 lg:py-16">
           <h2 className={`${h2} text-[#eee]`}>{copy.faq.heading}</h2>
           <div className="mt-8 lg:mt-10">
             {items.map((item) => (
@@ -35,11 +35,8 @@ export function Faq({ copy }: TemplateProps) {
         </div>
         {copy.cta.buttonLabel && (
           <div className="mt-8 flex justify-center">
-            <a href="#contact" className={`${btnSlate} pr-3! sm:pr-3!`}>
+            <a href="#contact" className={btnSlate}>
               {copy.cta.buttonLabel}
-              <span className="grid size-7 shrink-0 place-items-center rounded-md bg-white/15 transition group-hover:translate-x-0.5">
-                <ArrowRight className="size-4" aria-hidden />
-              </span>
             </a>
           </div>
         )}
