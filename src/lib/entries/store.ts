@@ -21,7 +21,7 @@ export interface Entry extends LiveEntryRow {
 }
 
 const ENTRY_COLUMNS =
-  "id,form_id,status,slug,template_number,full_name,business_name,email,phone,address,serving_area,logo_path,photo_path,logo_url,photo_url,published_at,source,reply_token,created_at,open_hours,wordpress_id";
+  "id,form_id,status,slug,template_number,full_name,business_name,email,phone,address,serving_area,logo_path,photo_path,logo_url,photo_url,published_at,source,reply_token,created_at,open_hours,wordpress_id,page_copy";
 const LIST_COLUMNS = "id,status,slug,template_number,full_name,business_name,email,phone,logo_url,photo_url,source,created_at";
 const MESSAGE_COLUMNS = "id,entry_id,direction,body,author_name,email_status,read_at,created_at";
 

@@ -13,6 +13,7 @@ export function Header({ site, copy }: TemplateProps) {
   return (
     <>
       <header
+        style={copy.look?.headerBackground ? { backgroundColor: copy.look.headerBackground } : undefined}
         className={`sticky top-0 z-50 bg-(--t2-sage) text-white transition-shadow duration-300 ${
           scrolled ? "shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)]" : ""
         }`}
@@ -23,15 +24,17 @@ export function Header({ site, copy }: TemplateProps) {
             onClick={(e) => go(e, "#home")}
             className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <Image
-              unoptimized
-              priority
-              src={site.logoUrl}
-              alt={`${site.businessName} logo`}
-              width={216}
-              height={56}
-              className="h-10 w-auto max-w-[10rem] object-contain lg:h-14 lg:max-w-[13.5rem]"
-            />
+            {copy.look?.hideLogo ? null : (
+              <Image
+                unoptimized
+                priority
+                src={site.logoUrl}
+                alt={`${site.businessName} logo`}
+                width={216}
+                height={56}
+                className="h-10 w-auto max-w-[10rem] object-contain lg:h-14 lg:max-w-[13.5rem]"
+              />
+            )}
           </a>
 
           <nav aria-label="Primary" className={`${navFont} ml-8 hidden items-center gap-6 xl:flex`}>

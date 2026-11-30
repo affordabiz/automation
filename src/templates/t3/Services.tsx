@@ -21,10 +21,10 @@ export function Services({ copy }: TemplateProps) {
           {services.items.map((item, i) => {
             const { bg, icon } = CARDS[i % CARDS.length];
             return (
-              <article key={item.title} className={`flex flex-col items-center rounded-xl px-6 py-10 text-center text-white sm:px-8 ${bg}`}>
-                <Image unoptimized src={icon} alt="" width={120} height={120} className="size-24" />
+              <article key={item.title} className={`flex flex-col items-center px-6 py-12 text-center text-white sm:px-8 ${bg}`}>
+                <Image unoptimized src={icon} alt="" width={128} height={128} className="size-32" />
                 <h3 className={`${oswald} mt-6 text-xl font-semibold tracking-[0.5px] uppercase`}>{item.title}</h3>
-                <p className="mt-4 flex-1 leading-[2] font-medium">{item.body}</p>
+                <p className="mt-4 flex-1 leading-[2] font-medium whitespace-pre-line">{item.body}</p>
                 {services.ctaLabel && (
                   <a href="#contact" className={`${btnGlass} mt-7`}>
                     {services.ctaLabel}

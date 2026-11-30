@@ -12,7 +12,7 @@ export function Faq({ copy }: TemplateProps) {
       <div className={`${container} grid items-start gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12`}>
         <div className="min-w-0">
           <h2 className={`${h2} lg:text-[2.85rem]! lg:whitespace-nowrap`}>{copy.faq.heading}</h2>
-          <div className="mt-6 overflow-hidden rounded-xl bg-(--t3-grey)">
+          <div className="mt-6 bg-(--t3-grey)">
             {items.map((item) => (
               <details key={item.question} className="group border-b border-white/60 last:border-b-0">
                 <summary
@@ -37,7 +37,7 @@ export function Faq({ copy }: TemplateProps) {
           )}
         </div>
         <div className="relative mx-auto w-full max-w-lg lg:mt-[4.6rem]">
-          <div className="relative aspect-square overflow-hidden rounded-xl border-[5px] border-[#333]">
+          <div className="relative aspect-square overflow-hidden border-[5px] border-[#333]">
             <Image
               unoptimized
               fill

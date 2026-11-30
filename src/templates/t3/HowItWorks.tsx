@@ -11,7 +11,7 @@ export function HowItWorks({ copy }: TemplateProps) {
       <div className={container}>
         <div className="text-center">
           <h2 className={h2}>{intro.heading}</h2>
-          {intro.subheading && <p className="mt-3 text-[1.05rem] text-[#555]">{intro.subheading}</p>}
+          {intro.subheading && <p className="mt-3 text-[1.05rem] leading-[1.9] whitespace-pre-line text-[#555]">{intro.subheading}</p>}
         </div>
 
         <div className="relative mt-10">
@@ -28,7 +28,7 @@ export function HowItWorks({ copy }: TemplateProps) {
                   {card.title && (
                     <h3 className={`${oswald} mt-6 text-xl font-medium tracking-[0.5px] text-(--t3-mauve) uppercase`}>{card.title}</h3>
                   )}
-                  <p className="mt-3 max-w-sm leading-[2] text-[#555]">{card.body}</p>
+                  <p className="mt-3 max-w-sm leading-[2] whitespace-pre-line text-[#555]">{card.body}</p>
                 </li>
               );
             })}

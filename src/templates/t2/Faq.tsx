@@ -1,7 +1,7 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { RichText } from "../RichText";
 import type { TemplateProps } from "../types";
-import { btnTan, container, display, h2 } from "./theme";
+import { btnSquare, container, display, h2 } from "./theme";
 
 /** Laptop photo behind the FAQ panel; the navy fallback keeps the panel readable if it's missing. */
 const FAQ_BG = "bg-(--t2-navy) bg-[url('/templates/t2/faq.jpg')] bg-cover bg-center lg:bg-fixed";
@@ -35,11 +35,8 @@ export function Faq({ copy }: TemplateProps) {
         </div>
         {copy.cta.buttonLabel && (
           <div className="mt-8 flex justify-center">
-            <a href="#contact" className={`${btnTan} pr-3! sm:pr-3!`}>
+            <a href="#contact" className={btnSquare}>
               {copy.cta.buttonLabel}
-              <span className="grid size-7 shrink-0 place-items-center rounded-md bg-(--t2-navy) text-(--t2-tan) transition group-hover:translate-x-0.5 group-hover:bg-(--t2-tan) group-hover:text-(--t2-navy)">
-                <ArrowRight className="size-4" aria-hidden />
-              </span>
             </a>
           </div>
         )}

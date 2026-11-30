@@ -43,15 +43,15 @@ export function Features({ copy }: TemplateProps) {
           })}
         </div>
 
-        <div id="why-us" className="scroll-mt-24 pt-14 lg:pt-16">
+        <div id="why-us" className="scroll-mt-24 pt-14 lg:pt-16 lg:pl-[165px]">
           <h2 className={`${display} text-[2.6rem] leading-tight font-medium text-(--t4-slate) lg:text-5xl`}>{copy.highlightsHeading}</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-x-8 md:gap-y-5">
+          <ul className="mt-6 grid max-w-[760px] gap-x-6 gap-y-5 sm:grid-cols-2 md:grid-cols-3">
             {copy.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-4 rounded-xl bg-[#fafafa] px-4 py-4 ring-1 ring-inset ring-(--t4-slate)/10">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--t4-slate) text-white">
-                  <ArrowRight className="size-5" strokeWidth={2.5} aria-hidden />
+              <li key={h} className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-(--t4-slate) text-white">
+                  <ArrowRight className="size-4" strokeWidth={2.5} aria-hidden />
                 </span>
-                <span className={`${display} text-[1.05rem] leading-snug font-normal text-[#222]`}>{h}</span>
+                <span className={`${display} text-[1rem] leading-[1.6] font-normal text-[#222]`}>{h}</span>
               </li>
             ))}
           </ul>

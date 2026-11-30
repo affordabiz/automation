@@ -13,6 +13,12 @@ describe("parseInline", () => {
   });
   it("renders unsafe links as plain text", () => {
     expect(parseInline("[x](javascript:alert)")).toEqual([{ type: "text", value: "x" }]);
+    expect(parseInline("[x](//evil.example)")).toEqual([{ type: "text", value: "x" }]);
+  });
+  it("keeps same-site links such as the client checklist PDF", () => {
+    expect(parseInline("[Client Document Checklist](/files/Tax-Preparation-Client-Checklist.pdf)")).toEqual([
+      { type: "link", label: "Client Document Checklist", href: "/files/Tax-Preparation-Client-Checklist.pdf" },
+    ]);
   });
 });
 

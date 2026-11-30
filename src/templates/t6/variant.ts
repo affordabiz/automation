@@ -39,6 +39,7 @@ export const T6_VARIANT: Variant = {
     "--x-head-light": "#111111",
     "--x-light": "#D8E2E1",
     "--x-band": "#6C757D",
+    "--x-dark-green": "#0B2019",
     "--x-font-head": "var(--x-font-body)",
   } as CSSProperties,
 };

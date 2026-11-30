@@ -1,43 +1,47 @@
 import Image from "next/image";
-import { ArrowRight, Upload } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { TemplateProps } from "../types";
-import { btnAccent, btnArrow, container, externalProps, head, section, type Variant } from "./variant";
+import { container, externalProps } from "./variant";
 
-export function ClientForms({ copy, v }: TemplateProps & { v: Variant }) {
+const formBtn =
+  "inline-flex min-h-10 max-w-full items-center justify-center gap-2.5 bg-(--x-accent) px-4 py-2 text-center text-[0.85rem] leading-snug font-semibold text-black uppercase transition-colors hover:bg-black hover:text-(--x-accent)";
+
+/** White card on black: yellow heading with a black rule, two outlined groups and the button box below. */
+export function ClientForms({ copy }: TemplateProps) {
   const { forms } = copy;
   return (
-    <section id="forms" className={`${section} ${v.dark.forms ? "bg-(--x-dark)" : "bg-white"}`}>
+    <section id="forms" className="scroll-mt-32 bg-black pt-2 pb-16 lg:pb-14">
       <div className={container}>
-        <div className="rounded-3xl bg-white px-5 py-10 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.9)] sm:px-10 lg:px-14 lg:py-14">
+        <div className="bg-white px-5 py-8 shadow-[0_0_18px_rgba(255,255,255,0.35)] sm:px-12 lg:py-10">
           <div className="text-center">
-            <h2 className={`${head} text-[2.4rem] leading-tight font-bold text-[#111] sm:text-5xl`}>{forms.heading}</h2>
-            <span aria-hidden className="mx-auto mt-4 block h-1 w-24 rounded-full bg-(--x-accent)" />
+            <h2 className="inline-block border-b-4 border-black px-10 pb-4 text-[2.4rem] leading-tight font-bold text-(--x-accent) capitalize sm:text-[3rem]">
+              {forms.heading}
+            </h2>
           </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {forms.groups.map((g, i) => (
-              <article key={g.heading} className="flex flex-col items-center rounded-2xl bg-[#f6f7f8] p-6 text-center ring-1 ring-black/5 sm:p-8">
-                <Image unoptimized src={v.formIcons[i % v.formIcons.length]} alt="" width={56} height={56} className="size-12" />
-                <h3 className={`${head} mt-5 text-xl leading-snug font-semibold whitespace-pre-line text-[#111]`}>{g.heading}</h3>
-                <div className="mt-6 flex w-full flex-col gap-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {forms.groups.map((g) => (
+              <div key={g.heading} className="flex flex-col items-center border-2 border-[#C8C8C8] px-4 pt-6 pb-8 text-center">
+                <Image unoptimized src="/templates/t6/document.png" alt="" width={48} height={48} className="size-12" />
+                <h3 className="mt-5 text-[1.15rem] leading-[1.4] font-semibold whitespace-pre-line text-black capitalize sm:text-[1.25rem]">{g.heading}</h3>
+                <div className="mt-5 flex w-full flex-col items-center gap-4">
                   {g.links.map((l) => (
-                    <a key={l.label} href={l.url} {...externalProps(l.url)} className={`${btnAccent} w-full justify-between! text-left`}>
-                      {l.label}
-                      <ArrowRight className={`${btnArrow} shrink-0`} aria-hidden />
+                    <a key={l.label} href={l.url} {...externalProps(l.url)} className={formBtn}>
+                      {l.label.trim()}
+                      <ArrowRight className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
                     </a>
                   ))}
                 </div>
-              </article>
+              </div>
             ))}
           </div>
-
-          <div className="mt-6 flex justify-center rounded-2xl border border-dashed border-black/15 px-5 py-6">
-            <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnAccent} w-full sm:w-auto`}>
-              <Upload className="size-4" aria-hidden />
-              {forms.portalLink.label}
-              <ArrowRight className={btnArrow} aria-hidden />
-            </a>
-          </div>
+          {forms.portalLink && (
+            <div className="mt-6 flex justify-center border-2 border-[#C8C8C8] px-4 py-7">
+              <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={formBtn}>
+                {forms.portalLink.label}
+                <ArrowRight className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </section>

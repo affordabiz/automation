@@ -49,15 +49,14 @@ export function Features({ copy }: TemplateProps) {
           })}
         </div>
 
-        <div id="why-us" className="scroll-mt-24 pt-14 lg:pt-16">
+        <div id="why-us" className="mx-auto max-w-[750px] scroll-mt-24 pt-14 lg:pt-16">
           <h2 className={`${display} text-[2.6rem] leading-tight font-black text-(--t2-navy) lg:text-5xl`}>{copy.highlightsHeading}</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-x-8 md:gap-y-5">
+          {/* Plain check list in three columns, as on the WordPress page. */}
+          <ul className="mt-8 grid gap-x-[5.5%] gap-y-5 sm:grid-cols-2 md:grid-cols-3">
             {copy.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-4 rounded-xl bg-[#fafafa] px-4 py-4 ring-1 ring-inset ring-(--t2-navy)/5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--t2-mint) text-(--t2-navy)">
-                  <Check className="size-5" strokeWidth={3} aria-hidden />
-                </span>
-                <span className={`${display} text-[1.15rem] leading-snug font-extrabold text-(--t2-navy)`}>{h}</span>
+              <li key={h} className="flex items-start gap-3">
+                <Check className="mt-1 size-6 shrink-0 text-(--t2-mint)" strokeWidth={3} aria-hidden />
+                <span className={`${display} text-xl leading-[1.3] font-extrabold text-(--t2-navy)`}>{h}</span>
               </li>
             ))}
           </ul>

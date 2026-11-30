@@ -1,4 +1,4 @@
-import type { SiteData } from "@/templates/types";
+import type { PageCopy, SiteData } from "@/templates/types";
 
 export type EntryStatus = "approved" | "pending" | "draft" | "suspended";
 
@@ -40,6 +40,7 @@ export interface LiveEntryRow {
   address: string;
   serving_area: string;
   open_hours?: string;
+  page_copy?: unknown;
   logo_url: string | null;
   photo_url: string | null;
 }
@@ -71,6 +72,7 @@ export function toSiteData(row: LiveEntryRow, images?: { logoUrl: string; photoU
     address: row.address,
     servingArea: row.serving_area,
     openHours: row.open_hours ?? "",
+    pageCopy: (row.page_copy as PageCopy | null | undefined) ?? null,
     logoUrl,
     photoUrl,
   };

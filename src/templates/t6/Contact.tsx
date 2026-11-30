@@ -1,107 +1,84 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ArrowRight, Mail, MapPin, Phone, UserRound } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ContactForm, type ContactFormStyle } from "../shared/ContactForm";
 import type { TemplateProps } from "../types";
-import { btnAccent, btnArrow, btnDark, container, head, section, telHref, type Variant } from "./variant";
+import { telHref } from "./variant";
 
-const FORM_STYLE: ContactFormStyle = {
-  field:
-    "w-full rounded-lg border-0 bg-[#f4f5f7] px-4 py-3.5 text-base text-[#222] ring-1 ring-inset ring-black/10 transition placeholder:text-[#777] focus:bg-white focus:outline-2 focus:outline-(--x-accent)",
-  button: btnAccent,
-  success: "flex flex-col items-center gap-3 rounded-xl bg-(--x-light) p-8 text-center text-lg font-semibold text-[#111]",
-  successIcon: "size-10 text-(--x-accent)",
-};
-
-const BRAND = "TaxPrep.me";
-
-function linkBrand(text: string): ReactNode[] {
-  return text.split(BRAND).flatMap((part, i) =>
-    i === 0
-      ? [part]
-      : [
-          <a key={i} href="https://taxprep.me/" target="_blank" rel="noopener noreferrer" className="text-[#2ea3f2] hover:underline">
-            {BRAND}
-          </a>,
-          part,
-        ],
-  );
+/** Email addresses and phone numbers inside the text become links. */
+function linkify(text: string): ReactNode[] {
+  return text.split(/(\S+@\S+\.[A-Za-z]{2,}|\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/).map((part, i) => {
+    if (part.includes("@")) {
+      return (
+        <a key={i} href={`mailto:${part}`} className="text-[#2ea3f2] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    if (part.replace(/\D/g, "").length >= 10) {
+      return (
+        <a key={i} href={telHref(part)} className="text-[#2ea3f2] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
 }
 
-/** "Ready To Get Started?" band with the reference's illustrations (Template 6). */
+/** "Ready To Get Started?" with the black button, between the two illustrated people. */
 export function Cta({ copy }: TemplateProps) {
-  if (!copy.cta.heading) return null;
+  if (!copy.cta.heading && !copy.cta.buttonLabel) return null;
   return (
-    <section className="relative overflow-hidden bg-white pt-16 sm:pt-20 lg:min-h-[23rem]">
-      <Image unoptimized src="/templates/t6/person-right.png" alt="" width={260} height={640} className="pointer-events-none absolute bottom-0 left-[3%] hidden h-[20rem] w-auto lg:block" />
-      <Image unoptimized src="/templates/t6/person-left.png" alt="" width={270} height={640} className="pointer-events-none absolute right-[3%] bottom-0 hidden h-[20rem] w-auto lg:block" />
-      <div className={`${container} relative pb-16 text-center sm:pb-20 lg:pt-16 lg:pb-24`}>
-        <h2 className={`${head} text-[2.2rem] leading-tight font-bold text-(--x-accent-deep) sm:text-5xl`}>{copy.cta.heading}</h2>
-        {copy.cta.buttonLabel && (
-          <a href="#contact" className={`${btnDark} mt-8`}>
-            {copy.cta.buttonLabel}
-            <ArrowRight className={btnArrow} aria-hidden />
-          </a>
-        )}
-      </div>
+    <section className="relative overflow-hidden bg-white px-5 pt-14 pb-10 text-center">
+      <Image unoptimized src="/templates/t6/person-right.png" alt="" width={270} height={640} className="pointer-events-none absolute top-0 left-[2%] hidden h-[22rem] w-auto lg:block" />
+      <Image unoptimized src="/templates/t6/person-left.png" alt="" width={270} height={640} className="pointer-events-none absolute top-6 right-[2%] hidden h-[22rem] w-auto lg:block" />
+      {copy.cta.heading && <h2 className="relative text-[2rem] leading-tight font-bold text-(--x-accent) capitalize sm:text-[2.3rem]">{copy.cta.heading}</h2>}
+      {copy.cta.buttonLabel && (
+        <a
+          href="#contact"
+          className="relative mt-4 inline-flex min-h-11 items-center gap-2.5 bg-black px-4 py-2 text-[0.9rem] font-semibold text-white uppercase transition-colors hover:bg-(--x-accent) hover:text-black"
+        >
+          {copy.cta.buttonLabel}
+          <ArrowRight className="size-4" strokeWidth={2.5} aria-hidden />
+        </a>
+      )}
     </section>
   );
 }
 
-export function Contact({ site, copy, v }: TemplateProps & { v: Variant }) {
+/** White card with the yellow heading, the page's own text, a rule and the form. */
+export function Contact({ site, copy }: TemplateProps) {
   const { contact } = copy;
-  const rows = [
-    { icon: UserRound, text: contact.credentialLine, href: null },
-    { icon: MapPin, text: contact.servingLine ?? "", href: null },
-    { icon: Phone, text: site.phone, href: telHref(site.phone) },
-    { icon: Mail, text: site.email, href: `mailto:${site.email}` },
-  ].filter((r) => r.text);
+  const fields = contact.form?.fields ?? ["Name", "Email", "Subject", "Message"];
+  const style: ContactFormStyle = {
+    field:
+      "w-full border border-[#69727D] bg-white px-4 py-2.5 text-[0.95rem] text-[#222] placeholder:text-[#7A7B7D] focus:border-black focus:outline-none",
+    button:
+      "inline-flex min-h-11 items-center justify-center bg-(--x-accent) px-6 py-2.5 text-base font-semibold text-black transition-colors hover:bg-black hover:text-(--x-accent)",
+    plainButton: true,
+    success: "flex flex-col items-center gap-3 bg-[#F6F6F6] p-8 text-center text-lg font-semibold text-black",
+    successIcon: "size-10 text-(--x-accent-deep)",
+    labels: {
+      name: fields.find((f) => /name/i.test(f)) ?? "Name",
+      email: fields.find((f) => /email/i.test(f)) ?? "Email",
+      message: fields.find((f) => /message/i.test(f)) ?? "Message",
+      submit: contact.form?.submit ?? "Send",
+    },
+    splitName: fields.includes("First Name") ? { first: "First Name", last: "Last Name" } : undefined,
+    subject: fields.find((f) => /subject/i.test(f)),
+  };
+  const text = [contact.intro, contact.servingLine].filter(Boolean).join(" ");
   return (
-    <>
-      <section id="contact" className={`${section} ${v.id === "t6" ? "bg-white pt-0!" : "bg-[#f4f6f8]"}`}>
-        <div className={container}>
-          <div className="grid gap-10 rounded-3xl bg-white p-6 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.6)] ring-1 ring-black/5 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-14">
-            <div>
-              <h2 className={`${head} text-[2.4rem] leading-tight font-bold text-(--x-head-light) sm:text-5xl`}>{contact.heading}</h2>
-              <span aria-hidden className="mt-4 block h-1 w-20 rounded-full bg-(--x-accent)" />
-              <p className="mt-6 leading-relaxed text-[#444]">{contact.intro}</p>
-              <ul className="mt-8 space-y-4">
-                {rows.map(({ icon: Icon, text, href }) => (
-                  <li key={text} className="flex items-start gap-3.5">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-(--x-light) text-(--x-accent-deep)">
-                      <Icon className="size-5" aria-hidden />
-                    </span>
-                    {href ? (
-                      <a href={href} className="pt-2 font-semibold break-words text-[#222] transition hover:text-(--x-accent-deep)">
-                        {text}
-                      </a>
-                    ) : (
-                      <p className="pt-2 font-semibold text-[#222]">{text}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="min-w-0">
-              <ContactForm slug={site.slug} styles={FORM_STYLE} />
-            </div>
-          </div>
+    <section id="contact" className="scroll-mt-32 bg-white px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-[760px] bg-white px-5 py-8 text-center shadow-[0_0_24px_-6px_rgba(0,0,0,0.25)] sm:px-10">
+        <h2 className="text-[2rem] leading-tight font-bold text-(--x-accent) capitalize sm:text-[2.3rem]">{contact.heading}</h2>
+        {text && <p className="mt-5 text-[0.95rem] leading-[1.7] text-[#222]">{linkify(text)}</p>}
+        <div aria-hidden className="mx-auto mt-5 h-px w-full max-w-[540px] bg-[#C8C8C8]" />
+        <div className="mt-6 text-left">
+          <ContactForm slug={site.slug} styles={style} />
         </div>
-      </section>
-
-      <footer className="border-t border-black/5 bg-white py-8 text-center text-sm leading-[1.8] text-[#666]">
-        <p className={`${container} max-w-4xl`}>
-          {linkBrand(copy.footer.text)}{" "}
-          {copy.footer.links.map((l, i) => (
-            <span key={l.url}>
-              {i > 0 && " "}
-              <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-[#2ea3f2] hover:underline">
-                {l.label}
-              </a>
-            </span>
-          ))}
-        </p>
-      </footer>
-    </>
+      </div>
+    </section>
   );
 }

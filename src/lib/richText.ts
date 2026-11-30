@@ -6,7 +6,8 @@ export type Inline =
 export type Block = { type: "p"; content: Inline[] } | { type: "ul"; items: Inline[][] };
 
 const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
-const SAFE_HREF = /^(https?:\/\/|mailto:|tel:|#)/i;
+/** Web, email, phone, in-page and same-site links (e.g. /files/...); never "//host" or javascript:. */
+const SAFE_HREF = /^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i;
 
 export function parseInline(text: string): Inline[] {
   const out: Inline[] = [];

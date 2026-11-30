@@ -1,27 +1,19 @@
-import { ArrowRight, Phone } from "lucide-react";
 import type { TemplateProps } from "../types";
-import { btnArrow, btnOutlineTeal, btnPrimary, container, h2, telHref } from "./theme";
+import { btnOrange, serif } from "./theme";
 
-export function Cta({ site, copy }: TemplateProps) {
+/** "Ready To Get Started?" with the orange button, centred on white. */
+export function Cta({ copy }: TemplateProps) {
+  if (!copy.cta.heading && !copy.cta.buttonLabel) return null;
   return (
-    <section className="bg-white py-16 sm:py-20 lg:py-24">
-      <div className={container}>
-        <div className="relative overflow-hidden rounded-[2rem] bg-(--t1-mint) px-6 py-14 text-center sm:px-12 lg:py-20">
-          <div aria-hidden className="absolute -right-24 -top-24 size-72 rounded-full bg-(--t1-orange)/15 blur-2xl" />
-          <div aria-hidden className="absolute -bottom-24 -left-24 size-72 rounded-full bg-(--t1-teal)/10 blur-2xl" />
-          <h2 className={`${h2} relative text-(--t1-ink)`}>{copy.cta.heading}</h2>
-          <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#contact" className={btnPrimary}>
-              {copy.cta.buttonLabel}
-              <ArrowRight className={btnArrow} aria-hidden />
-            </a>
-            <a href={telHref(site.phone)} className={btnOutlineTeal}>
-              <Phone className="size-4" aria-hidden />
-              {site.phone}
-            </a>
-          </div>
-        </div>
-      </div>
+    <section className="bg-white px-5 py-16 text-center lg:pt-[52px] lg:pb-[54px]">
+      {copy.cta.heading && (
+        <h2 className={`${serif} mx-auto max-w-[750px] text-[2.75rem] leading-[1.1] text-[#333] sm:text-6xl lg:text-[4.5rem]`}>{copy.cta.heading}</h2>
+      )}
+      {copy.cta.buttonLabel && (
+        <a href="#contact" className={`${btnOrange} mt-10`}>
+          {copy.cta.buttonLabel}
+        </a>
+      )}
     </section>
   );
 }

@@ -5,7 +5,9 @@ import { container, display, openSans } from "./theme";
 
 export function Loans({ copy }: TemplateProps) {
   const { loans } = copy;
-  const disclaimers = cleanDisclaimers(loans.disclaimers);
+  // Pages copied from WordPress keep their disclaimers exactly as written (numbers included).
+  const disclaimers = loans.numbered === false ? loans.disclaimers : cleanDisclaimers(loans.disclaimers);
+  const offerText = loans.cards.map((c) => `${c.title}: ${c.detail}`).join(". ");
   return (
     <section id="cash-advance" className="relative scroll-mt-20 overflow-hidden bg-(--t4-grey) pb-16 text-white lg:pb-20">
       <div className={`${container} relative`}>
@@ -31,7 +33,12 @@ export function Loans({ copy }: TemplateProps) {
                 <p className={`${display} p-6 text-center text-4xl font-black text-[#C0294F]`}>{loans.partnerName}</p>
               )}
             </div>
-            <RefundOffers compact cards={loans.cards} className="mt-3 rounded-xl! px-4! py-8! shadow-none! sm:px-6!" />
+            {loans.offersImageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element -- the loan-offer picture from the WordPress page
+              <img src={loans.offersImageUrl} alt={offerText || "Refund advance loan offers"} className="mt-1 h-auto w-full" />
+            ) : (
+              <RefundOffers compact cards={loans.cards} className="mt-3 rounded-xl! px-4! py-8! shadow-none! sm:px-6!" />
+            )}
           </div>
         </div>
 
@@ -60,9 +67,7 @@ export function Loans({ copy }: TemplateProps) {
           {disclaimers.length > 0 && (
             <div className="space-y-4 text-[0.92rem] leading-[1.55] font-light text-[#1c1c1c]">
               {disclaimers.map((d, i) => (
-                <p key={i}>
-                  {i + 1}. {d}
-                </p>
+                <p key={i}>{loans.numbered === false ? d : `${i + 1}. ${d}`}</p>
               ))}
             </div>
           )}

@@ -1,33 +1,36 @@
 import type { CSSProperties } from "react";
 
+/** Palette taken from the Template 1 WordPress pages (taxprep.me/template-1, /wcfs). */
 export const T1_THEME = {
-  "--t1-teal": "#0E5A4E",
-  "--t1-teal-deep": "#0A453C",
-  "--t1-ink": "#072F29",
-  "--t1-orange": "#F7931E",
-  "--t1-orange-deep": "#E07B00",
-  "--t1-mint": "#EAF3F0",
-  "--t1-crimson": "#C0294F",
-  "--t1-crimson-deep": "#A11F41",
-  "--t1-gold": "#F6CE2A",
+  "--t1-orange": "#FD7D00",
+  "--t1-orange-deep": "#E06F00",
+  "--t1-green": "#015351",
+  "--t1-green-deep": "#113D3C",
+  "--t1-gold": "#FEB336",
+  "--t1-gold-text": "#E09900",
+  "--t1-icon": "#FC9D01",
+  "--t1-pale": "#ECF3F2",
+  "--t1-mist": "#EDF3F3",
+  "--t1-sage": "#D1DEDC",
+  "--t1-mint": "#C5D5CB",
+  "--t1-navy": "#283444",
+  "--t1-ink": "#06171E",
 } as CSSProperties;
 
-export const display = "font-(family-name:--t1-font-display) tracking-tight";
-export const container = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10";
-export const section = "scroll-mt-20 py-20 sm:py-24 lg:py-32";
-/** Section heading: large, tight and readable on every screen. */
-export const h2 = `${display} text-[2.25rem] leading-[1.1] font-bold sm:text-5xl lg:text-[3.5rem]`;
-export const eyebrow =
-  "inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-(--t1-orange) sm:text-sm";
+/** Unna: the serif used for headings on the WordPress pages. */
+export const serif = "font-(family-name:--t1-font-serif)";
+/** Source Sans: body text, menu and buttons. */
+export const sans = "font-(family-name:--t1-font-sans)";
 
-const btn =
-  "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-center text-[0.95rem] font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px";
-export const btnPrimary = `${btn} bg-(--t1-orange) text-white shadow-[0_10px_24px_-10px_rgba(247,147,30,0.8)] hover:-translate-y-0.5 hover:bg-(--t1-orange-deep) hover:shadow-[0_14px_28px_-10px_rgba(224,123,0,0.85)] focus-visible:outline-(--t1-orange)`;
-export const btnOutlineLight = `${btn} bg-white/5 text-white ring-1 ring-inset ring-white/35 backdrop-blur hover:-translate-y-0.5 hover:bg-white hover:text-(--t1-teal-deep) focus-visible:outline-white`;
-export const btnTeal = `${btn} bg-(--t1-teal) text-white shadow-[0_10px_24px_-12px_rgba(14,90,78,0.9)] hover:-translate-y-0.5 hover:bg-(--t1-teal-deep) focus-visible:outline-(--t1-teal)`;
-export const btnOutlineTeal = `${btn} text-(--t1-teal) ring-1 ring-inset ring-(--t1-teal)/30 hover:-translate-y-0.5 hover:bg-(--t1-teal) hover:text-white focus-visible:outline-(--t1-teal)`;
-/** Arrow that nudges right when its button is hovered. */
-export const btnArrow = "size-4 transition-transform duration-200 group-hover:translate-x-0.5";
+export const container = "mx-auto w-full max-w-[1080px] px-5 sm:px-8 xl:px-0";
+/** Big section headings ("My Services", "FAQ", "Client Forms"): Unna 72px on WordPress. */
+export const h2 = `${serif} text-[2.75rem] leading-[1.1] font-normal text-(--t1-green) sm:text-6xl lg:text-[4.5rem]`;
+
+/** Square buttons with bold spaced capitals, as on the WordPress pages. */
+const btn = `${sans} inline-flex min-h-12 items-center justify-center px-8 py-3.5 text-center text-[0.8rem] leading-[1.7] font-bold tracking-[4px] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-10 sm:text-[0.85rem]`;
+export const btnOrange = `${btn} bg-(--t1-orange) text-white hover:bg-(--t1-green) focus-visible:outline-(--t1-orange)`;
+export const btnGold = `${btn} bg-(--t1-gold) text-(--t1-green-deep) hover:bg-white focus-visible:outline-(--t1-gold)`;
+export const btnGreen = `${btn} bg-(--t1-green) text-white hover:bg-(--t1-orange) focus-visible:outline-white`;
 
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;

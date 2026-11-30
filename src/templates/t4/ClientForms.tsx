@@ -1,4 +1,3 @@
-import { ArrowUpRight, Upload } from "lucide-react";
 import type { TemplateProps } from "../types";
 import { btnNavy, container, display, externalProps, h2 } from "./theme";
 
@@ -20,18 +19,15 @@ export function ClientForms({ copy }: TemplateProps) {
                 >
                   {g.heading}
                 </h3>
-                <div className="mt-6 flex flex-col gap-3">
+                <div className="mt-6 flex flex-col items-center gap-3">
                   {g.links.map((l) => (
                     <a
                       key={l.label}
                       href={l.url}
                       {...externalProps(l.url)}
-                      className={`${display} group flex min-h-14 items-center justify-between gap-4 rounded-xl bg-(--t4-cyan) py-3 pr-3 pl-5 text-[0.95rem] leading-tight font-semibold tracking-[1.5px] text-white uppercase shadow-[0_10px_22px_-14px_rgba(0,0,0,0.6)] transition duration-200 hover:-translate-y-0.5 hover:bg-(--t4-crimson) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                      className={`${display} inline-flex min-h-12 max-w-full items-center justify-center bg-(--t4-cyan) px-6 py-2.5 text-center text-[0.9rem] leading-tight font-semibold tracking-[1.5px] text-white uppercase transition-colors hover:bg-(--t4-crimson) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                     >
-                      <span>{l.label}</span>
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/20 transition group-hover:bg-white group-hover:text-(--t4-crimson)">
-                        <ArrowUpRight className="size-5" aria-hidden />
-                      </span>
+                      {l.label}
                     </a>
                   ))}
                 </div>
@@ -39,12 +35,15 @@ export function ClientForms({ copy }: TemplateProps) {
             ))}
           </div>
 
-          <div className="flex justify-center bg-(--t4-mint) px-5 py-7">
-            <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnNavy} w-full sm:w-auto sm:min-w-[24rem]`}>
-              <Upload className="size-5 shrink-0" aria-hidden />
-              {forms.portalLink.label}
-            </a>
-          </div>
+          {forms.portalLink && (
+
+            <div className="flex justify-center bg-(--t4-mint) px-5 py-7">
+              <a href={forms.portalLink.url} {...externalProps(forms.portalLink.url)} className={`${btnNavy} w-full sm:w-auto sm:min-w-[24rem]`}>
+                {forms.portalLink.label}
+              </a>
+            </div>
+
+          )}
         </div>
       </div>
     </section>

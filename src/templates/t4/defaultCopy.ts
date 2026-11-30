@@ -2,25 +2,7 @@ import type { TemplateCopy } from "../types";
 
 const CHECKLIST_URL =
   "/files/Tax-Preparation-Client-Checklist.pdf";
-const CHECKLIST = `[Client Document Checklist](${CHECKLIST_URL})`;
 
-const DEDUCTIONS = [
-  "- Child Care Expenses",
-  "- 1098-T Education Tuition Expense",
-  "- Interest Paid on Student Loans",
-  "- Alimony Paid (need Social Security number of recipient)",
-  "- 1098 – Mortgage Interest Expense",
-  "- Medical savings account",
-  "- Moving expenses",
-  "- IRA contributions",
-  "- Rental Property Expense & cost basis",
-  "- Adoption expenses",
-  "- Medical Expenses (Health Care – Prescriptions, Doctors, Dentists, Eyeglasses, Medical Insurance, Long Term Health Care Insurance)",
-  "- Real Estate Taxes and other taxes paid",
-  "- List of Charitable Contributions",
-  "- Un-Reimbursed Job Expense",
-  "- Union/Professional Dues, Job related educational costs, Investment expenses, Job Search expense, Hobby expense, Work uniforms, Safe deposit box",
-];
 
 /** Verbatim copy from the Template 4 reference page (taxprep.me/template-4). Do not reword. */
 export const T4_DEFAULT_COPY: TemplateCopy = {
@@ -86,100 +68,35 @@ export const T4_DEFAULT_COPY: TemplateCopy = {
       },
     ],
   },
+  // Word for word from the WordPress Template 4 page, including its own spellings.
   faq: {
-    heading: "Frequently Asked Questions",
-    items: [
+    "heading": "Frequently Asked Questions",
+    "items": [
       {
-        question: "Where's My Refund? Where's My Check or Deposit?",
-        answer: [
-          "Here are the links to check your refund status:",
-          "",
-          "- [Check with IRS for Current Year Returns](https://sa.www4.irs.gov/irfof/lang/en/irfofgetstatus.jsp)",
-          "- [Check with IRS for Amended Returns](https://www.irs.gov/filing/wheres-my-amended-return)",
-          "- [Check with Refund Advantage – (866) 876-6648 or www.TaxPayerInfo.com](https://www.taxpayerinfo.com/)",
-        ].join("\n"),
+        "question": "Where's My Refund? Where's My Check or Deposit?",
+        "answer": "- Here are the links to check your refund status:\n- [Check with IRSS for Current Year Returns](https://sa.www4.irs.gov/irfof/lang/en/irfofgetstatus.jsp)\n- [Check with IRS for Amended Returns](https://www.irs.gov/filing/wheres-my-amended-return)\n- [Check with Refund Advantage - (866) 876-6648 or www.TaxPayerInfo.com](https://www.taxpayerinfo.com/)"
       },
       {
-        question: "What Proof of Identification Will I Need to Provide?",
-        answer: [
-          "- State-Issued or Federal-Issued picture ID",
-          "- Social Security Cards for everyone yourself and spouse/dependents (if applicable)",
-          "- Your Checking Account & Routing Number (to direct deposit your refund)",
-          "- Copy of your previous or most recently filed tax return",
-        ].join("\n"),
+        "question": "What Proof of Identification Will I Need to Provide?",
+        "answer": "- State-Issued or Federal-Issued picture ID\n- Social Security Cards for everyone yourself and spouse/dependents (if applicable)\n- Your Checking Account & Routing Number (to direct deposit your refund)\n- Copy of your previous or most recently filed tax return"
       },
       {
-        question: "What Proof of Income Will I Need to Provide?",
-        answer: [
-          CHECKLIST,
-          "",
-          "**No, taxpayers cannot use the last paycheck stub to file since it is in direct violation of IRS policy.**",
-          "",
-          "- W2s differ for many events, including (but not limited to ) benefit such as a cafeteria plan or insurance [non-medical] or deferred compensation or savings plan, such as a 401(k), 403(b) or the like.",
-          "- Using your check stub instead of the Form W-2 can cause tax overpayment, refund delay & an audit/inquiry correspondence trigger.",
-          "- Companies file W-2s and 1099s with the IRS, so make sure yours match up.",
-          "- Call your H.R. department to see if your company uses W-2 importing platform.",
-          "",
-          "Go to [IRS website](https://www.irs.gov/site-index-search?search=transcript&field_pup_historical_1=1&field_pup_historical=1) to request a transcript of income that has been reported under your SSN.",
-          "",
-          "**Not all will apply.**",
-          "",
-          "- **W-2 for you & spouse**",
-          "- Form 1099 and Form 1099-MISC for self-employment income",
-          "- Form 1099-A for foreclosure of a home",
-          "- Form 1099-B for proceeds from broker transactions",
-          "- Form 1099-C for cancellation of debt",
-          "- Form 1099-DIV for dividends and distributions",
-          "- Form 1099-G for unemployment income or a state tax refund",
-          "- Form 1099-INT or Form 1099-OID for interest income",
-          "- Form 1099-K for business or rental income processed by third-party networks",
-          "- Form 1099-LTC for Long Term Care reimbursements",
-          "- Form 1099-PATR for patronage dividends",
-          "- Form 1099-Q for payments from qualified education programs",
-          "- Form 1099-QA for distributions from an ABLE account",
-          "- Form 1099-S proceeds from the sales of property",
-          "- Form 1099-SA for Health Savings Account and Medical Savings Account distributions",
-          "- Form SSA-1099 for Social Security benefits",
-          "- Form RRB-1099 for railroad retirement benefits",
-          "- Alimony or Child Support received",
-          "- Gambling income and losses",
-          "- Cost Basis of Securities Sold",
-          "- For Small Business Owners – bank statements, complete the Schedule C Validation Form, a Profit & Loss Statement, contractors letter of engagement, summary of income and expenses, records of gross receipts and revenue, business license",
-        ].join("\n"),
+        "question": "What Proof of Income Will I Need to Provide?",
+        "answer": "[Client Document Checklist](/files/Tax-Preparation-Client-Checklist.pdf)\n\n**No, taxpayers cannot use the last paycheck stub to file since it is in direct violation of IRS policy.**\n\n- W2s differ for many events, including (but not limited to ) benefit such as a cafeteria plan or insurance [non-medical] or deferred compensation or savings plan, such as a 401(k), 403(b) or the like.\n- Using your check stub instead of the Form W-2 can cause tax overpayment, refund delay & an audit/inquiry correspondence trigger.\n- Companies file W-2s and 1099s with the IRS, so make sure yours match up.\n- Call your H.R. department to see if your company uses W-2 importing platform.\n\nGo to [IRS website](https://www.irs.gov/site-index-search?search=transcript&field_pup_historical_1=1&field_pup_historical=1) to request a transcript of income that has been reported under your SSN.\n\n**Not all will apply.**\n\n- **W-2 for you & spouse**\n- Form 1099 and Form 1099-MISC for self-employment income\n- Form 1099-A for foreclosure of a home\n- Form 1099-B for proceeds from broker transactions\n- Form 1099-C for cancellation of debt\n- Form 1099-DIV for dividends and distributions\n- Form 1099-G for unemployment income or a state tax refund\n- Form 1099-INT or Form 1099-OID for interest income\n- Form 1099-K for business or rental income processed by third-party networks\n- Form 1099-LTC for Long Term Care reimbursements\n- Form 1099-PATR for patronage dividends\n- Form 1099-Q for payments from qualified education programs\n- Form 1099-QA for distributions from an ABLE account\n- Form 1099-S proceeds from the sales of property\n- Form 1099-SA for Health Savings Account and Medical Savings Account distributions\n- Form SSA-1099 for Social Security benefits\n- Form RRB-1099 for railroad retirement benefits\n- Alimony or Child Support received\n- Gambling income and losses\n- Cost Basis of Securities Sold\n- For Small Business Owners - bank statements, complete the Schedule C Validation Form, a Profit & Loss Statement, contractors letter of engagement, summary of income and expenses, records of gross receipts and revenue, business license"
       },
       {
-        question: "What Tax Docs Should I Provide?",
-        answer: [
-          `- ${CHECKLIST}`,
-          "- Provide all documents mailed to you which indicate they’re for “Tax Purposes.”",
-          "",
-          "**Not all will apply.**",
-          "",
-          ...DEDUCTIONS,
-        ].join("\n"),
+        "question": "What Tax Docs Should I Provide?",
+        "answer": "- Provide all documents mailed to you which indicate they're for \"Tax Purposes.\"**Not all will apply.**\n- Child Care Expenses\n- 1098-T Education Tuition Expense\n- Interest Paid on Student Loans\n- Alimony Paid (need Social Security number of recipient)\n- 1098 – Mortgage Interest Expense\n- Medical savings account\n- Moving expenses\n- IRA contributions\n- Rental Property Expense & cost basis\n- Adoption expenses\n- Medical Expenses (Health Care – Prescriptions, Doctors, Dentists, Eyeglasses, Medical Insurance, Long Term Health Care Insurance)\n- Real Estate Taxes and other taxes paid\n- List of Charitable Contributions\n- Un-Reimbursed Job Expense\n- Union/Professional Dues, Job related educational costs, Investment expenses, Job Search expense, Hobby expense, Work uniforms, Safe deposit box"
       },
       {
-        question: "What Docs or Proof Do I Need to Provide for Credits/Deductions?",
-        answer: [CHECKLIST, "", "Not all will apply.", "", ...DEDUCTIONS].join("\n"),
+        "question": "What Docs or Proof Do I Need to Provide for Credits/Deductions?",
+        "answer": "[Client Document Checklist](/files/Tax-Preparation-Client-Checklist.pdf)\n\nNot all will apply.\n\n- Child Care Expenses\n- 1098-T Education Tuition Expense\n- Interest Paid on Student Loans\n- Alimony Paid (need Social Security number of recipient)\n- 1098 – Mortgage Interest Expense\n- Medical savings account\n- Moving expenses\n- IRA contributions\n- Rental Property Expense & cost basis\n- Adoption expenses\n- Medical Expenses (Health Care – Prescriptions, Doctors, Dentists, Eyeglasses, Medical Insurance, Long Term Health Care Insurance)\n- Real Estate Taxes and other taxes paid\n- List of Charitable Contributions\n- Un-Reimbursed Job Expense\n- Union/Professional Dues, Job related educational costs, Investment expenses, Job Search expense, Hobby expense, Work uniforms, Safe deposit box"
       },
       {
-        question: "What Forms Do I Need to Get Started/Sign for Compliance?",
-        answer: [
-          "Here are the forms that you need to submit BEFORE your return is complete:",
-          "",
-          "- [Client Intake form](https://form.jotform.com/70088014642148)",
-          "- [EIC Validation form](https://form.jotform.com/70088014642148)",
-          "- [Schedule C (Self-Employment) Validation form](https://form.jotform.com/70087171264151)",
-          `- ${CHECKLIST}`,
-          "",
-          "Here are the forms that you need to submit AFTER your return is complete and prior to filing (generated in tax software):",
-          "",
-          "- Bank Product (provides consent to have your tax prep fee deducted from your refund and/or apply for a cash advance)",
-          "- Consent Doc (provides consent for tax preparer to use the information you provided for the purpose of preparing your return)",
-          "- E-File Signature Authorization – provide consent for your tax preparer to E-File your tax return",
-        ].join("\n"),
-      },
-    ],
+        "question": "What Forms Do I Need to Get Started/Sign for Compliance?",
+        "answer": "Here are the forms that you need to submit BEFORE your return is complete:\n\n- [Client Intake form](https://form.jotform.com/70088014642148)\n- [EIC Validation form](https://form.jotform.com/70088014642148)\n- [Schedule C (Self-Employment) Validation form](https://form.jotform.com/70087171264151)\n- [Client Document Checklist](/files/Tax-Preparation-Client-Checklist.pdf)\n\nHere are the forms that you need to submit AFTER your return is complete and prior to filing (generated in tax software):\n\n- Bank Product (provides consent to have your tax prep fee deducted from your refund and/or apply for a cash advance)\n- Consent Doc (provides consent for tax preparer to use the information you provided for the purpose of preparing your return)\n- E-File Signature Authorization - provide consent for your tax preparer to E-File your tax return"
+      }
+    ]
   },
   forms: {
     heading: "Client Forms",
@@ -211,6 +128,8 @@ export const T4_DEFAULT_COPY: TemplateCopy = {
     promoBadge: "",
     partnerLogoUrl: "/templates/t1/refund-advantage.jpg",
     partnerName: "Refund Advantage",
+    // Template 4 on WordPress shows the current Pathward loan-offer picture instead of offer cards.
+    offersImageUrl: "/templates/wp/2025-12-image-1.png",
     cards: [
       { title: "No-Cost Taxpayer Refund Advance Loans", detail: "Loans of $250, $500, & $1,000" },
       {

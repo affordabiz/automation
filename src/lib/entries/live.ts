@@ -5,7 +5,7 @@ import { serviceClient } from "@/lib/supabase/service";
 import type { SiteData } from "@/templates/types";
 import { toSiteData, type LiveEntryRow } from "./mapping";
 
-const LIVE_COLUMNS = "id,slug,template_number,full_name,business_name,email,phone,address,serving_area,open_hours,logo_url,photo_url";
+const LIVE_COLUMNS = "id,slug,template_number,full_name,business_name,email,phone,address,serving_area,open_hours,page_copy,logo_url,photo_url";
 
 /** Only approved entries are public. Review actions expire this cache tag. */
 export async function getSiteBySlug(slug: string): Promise<SiteData | null> {

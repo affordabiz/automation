@@ -5,6 +5,7 @@ import { z } from "zod";
 import { requirePermission } from "@/lib/admin/auth";
 import { ENTRY_STATUS_LABELS, toSiteData } from "@/lib/entries/mapping";
 import { entryImages, getEntry } from "@/lib/entries/store";
+import { applyPageCopy } from "@/lib/pageCopy";
 import { getTemplateCopy } from "@/lib/sanity/queries";
 import { resolveTokens, siteTokenValues } from "@/lib/tokens";
 import { hasTemplateComponent, TemplateView } from "@/templates/registry";
@@ -32,7 +33,7 @@ async function Preview({ params }: Props) {
       <div className="bg-amber-400 px-4 py-2 text-center text-sm font-semibold text-slate-900">
         Private preview · {ENTRY_STATUS_LABELS[entry.status]} · /{entry.slug}
       </div>
-      <TemplateView templateNumber={site.templateNumber} site={site} copy={resolveTokens(copy, siteTokenValues(site))} />
+      <TemplateView templateNumber={site.templateNumber} site={site} copy={resolveTokens(applyPageCopy(copy, site.pageCopy), siteTokenValues(site))} />
     </>
   );
 }

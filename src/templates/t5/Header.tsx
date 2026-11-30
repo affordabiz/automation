@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Menu, PlayCircle, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useSiteHeader, visibleButtons } from "../shared/useSiteHeader";
 import type { TemplateProps } from "../types";
 import { btnNavy, btnRed, container, externalProps, isExternal, oswald } from "./theme";
@@ -9,32 +9,36 @@ import { btnNavy, btnRed, container, externalProps, isExternal, oswald } from ".
 export function Header({ site, copy }: TemplateProps) {
   const { open, setOpen, scrolled, active, go, panelRef, toggleRef } = useSiteHeader(copy.nav);
   const buttons = visibleButtons(copy.headerButtons);
+  // AffordaFinancial design: white bar, black Source Sans menu, navy text blocks on the right.
+  const afs = copy.look?.style === "afs";
 
   return (
     <>
       <header
-        className={`sticky top-0 z-50 bg-(--t5-sage)/95 backdrop-blur-md transition-shadow duration-300 ${
+        className={`sticky top-0 z-50 ${afs ? "bg-white/95" : "bg-(--t5-sage)/95"} backdrop-blur-md transition-shadow duration-300 ${
           scrolled ? "shadow-[0_8px_28px_-14px_rgba(0,0,0,0.35)]" : "shadow-[inset_0_-1px_0_rgba(0,0,0,0.06)]"
         }`}
       >
-        <div className={`${container} flex h-[72px] items-center gap-6 lg:h-[84px] xl:max-w-[1300px]`}>
-          <a
-            href="#home"
-            onClick={(e) => go(e, "#home")}
-            className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--t5-red)"
-          >
-            <Image
-              unoptimized
-              priority
-              src={site.logoUrl}
-              alt={`${site.businessName} logo`}
-              width={170}
-              height={44}
-              className="h-10 w-auto max-w-[9.5rem] object-contain lg:h-11 lg:max-w-[11rem]"
-            />
-          </a>
+        <div className={`${container} flex h-[76px] items-center gap-6 lg:h-[96px] xl:max-w-[1300px]`}>
+          {!copy.look?.hideLogo && (
+            <a
+              href="#home"
+              onClick={(e) => go(e, "#home")}
+              className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--t5-red)"
+            >
+              <Image
+                unoptimized
+                priority
+                src={site.logoUrl}
+                alt={`${site.businessName} logo`}
+                width={170}
+                height={72}
+                className="h-12 w-auto max-w-[10rem] object-contain lg:h-[4.5rem] lg:max-w-[12rem]"
+              />
+            </a>
+          )}
 
-          <nav aria-label="Primary" className={`${oswald} hidden items-center gap-5 xl:flex`}>
+          <nav aria-label="Primary" className={`${afs ? "font-(family-name:--t5-font-menu)" : oswald} hidden items-center gap-5 xl:flex`}>
             {copy.nav.map((l) => {
               const current = active === l.url;
               return (
@@ -45,13 +49,17 @@ export function Header({ site, copy }: TemplateProps) {
                   aria-current={current ? "true" : undefined}
                   {...externalProps(l.url)}
                   className={`relative py-2 text-[0.95rem] font-medium tracking-[1px] uppercase transition-colors ${
-                    current ? "text-(--t5-yellow)" : "text-white hover:text-(--t5-yellow)"
+                    afs
+                      ? "font-bold text-black hover:text-(--t5-slate)"
+                      : current
+                        ? "text-(--t5-yellow)"
+                        : "text-white hover:text-(--t5-yellow)"
                   }`}
                 >
                   {l.label}
                   <span
                     aria-hidden
-                    className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-(--t5-yellow) transition-transform duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-0.5 origin-left ${afs ? "bg-black" : "bg-(--t5-yellow)"} transition-transform duration-300 ${
                       current ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -66,9 +74,12 @@ export function Header({ site, copy }: TemplateProps) {
                 key={b.url + b.label}
                 href={b.url}
                 {...externalProps(b.url)}
-                className={`${btnNavy} min-h-11! px-5! py-2.5! text-xs! max-md:hidden`}
+                className={
+                  afs
+                    ? `${btnNavy} min-h-14! max-w-[9rem] px-3! py-2! font-(family-name:--t5-font-block) text-[0.95rem]! leading-[1.05]! font-black! tracking-normal! break-words normal-case! max-md:hidden`
+                    : `${btnNavy} min-h-11! px-6! py-2.5! text-[0.8rem]! max-md:hidden`
+                }
               >
-                <PlayCircle className="size-4" aria-hidden />
                 {b.label}
               </a>
             ))}
@@ -79,7 +90,7 @@ export function Header({ site, copy }: TemplateProps) {
               aria-expanded={open}
               aria-controls="t5-mobile-menu"
               aria-label="Open menu"
-              className="grid size-11 place-items-center rounded-md bg-(--t5-navy) text-white transition hover:bg-(--t5-red) xl:hidden"
+              className="grid size-11 place-items-center bg-(--t5-navy) text-white transition hover:bg-(--t5-red) xl:hidden"
             >
               <Menu className="size-5" aria-hidden />
             </button>
@@ -146,7 +157,6 @@ export function Header({ site, copy }: TemplateProps) {
             <div className="mt-auto space-y-3 border-t border-black/5 p-5">
               {buttons.map((b) => (
                 <a key={b.url + b.label} href={b.url} {...externalProps(b.url)} className={`${btnRed} w-full`}>
-                  <PlayCircle className="size-4" aria-hidden />
                   {b.label}
                 </a>
               ))}
