@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { CircleCheck, CreditCard, ExternalLink, LoaderCircle } from "lucide-react";
+import { ArrowRight, CircleCheck, CreditCard, ExternalLink, LoaderCircle } from "lucide-react";
+import { FunnelShell, funnelBtn, panel } from "@/components/site/FunnelShell";
 import { ownPages, resolveAccess } from "@/lib/payments/access";
 import { PRODUCTS } from "@/lib/payments/products";
 import { siteBase, siteUrl } from "@/lib/siteUrl";
@@ -14,22 +15,24 @@ type Search = Promise<{ access?: string }>;
 function Notice({ title, children, done = false }: { title: string; children: ReactNode; done?: boolean }) {
   const Icon = done ? CircleCheck : CreditCard;
   return (
-    <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 sm:p-10">
-      <span className={`grid size-12 place-items-center rounded-2xl ${done ? "bg-emerald-50 text-emerald-700" : "bg-teal-50 text-teal-800"}`}>
-        <Icon className="size-6" aria-hidden />
+    <div className={`${panel} mx-auto max-w-2xl text-center sm:p-12`}>
+      <span
+        className={`mx-auto grid size-14 place-items-center rounded-2xl ${done ? "bg-(--t1-green) text-white" : "bg-(--t1-pale) text-(--t1-green)"}`}
+      >
+        <Icon className="size-7" aria-hidden />
       </span>
-      <h2 className="mt-5 text-xl font-semibold text-slate-900">{title}</h2>
-      <div className="mt-2 space-y-4 text-slate-600">{children}</div>
+      <h2 className="mt-6 font-(family-name:--t1-font-serif) text-2xl font-bold tracking-tight text-(--t1-ink) sm:text-3xl">
+        {title}
+      </h2>
+      <div className="mt-3 flex flex-col items-center gap-5 leading-relaxed text-slate-600">{children}</div>
     </div>
   );
 }
 
 const payButton = (href = "/pay", label = "Choose and pay") => (
-  <Link
-    href={href}
-    className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
-  >
+  <Link href={href} className={funnelBtn}>
     {label}
+    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
   </Link>
 );
 
@@ -73,7 +76,7 @@ async function Content({ searchParams }: { searchParams: Search }) {
               href={siteUrl(access.entry.slug)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-semibold text-teal-800 underline"
+              className={funnelBtn}
             >
               View your webpage <ExternalLink className="size-4" aria-hidden />
             </a>
@@ -88,9 +91,11 @@ async function Content({ searchParams }: { searchParams: Search }) {
       const pages = await ownPages(payment.email);
       return (
         <>
-          <p className="mb-6 flex items-center gap-2 rounded-2xl bg-emerald-50 px-5 py-4 text-sm text-emerald-900 ring-1 ring-emerald-200">
-            <CircleCheck className="size-4 shrink-0" aria-hidden />
-            <span>
+          <p className="mb-6 flex items-start gap-3 rounded-2xl bg-white px-5 py-4 text-sm text-slate-700 shadow-[0_24px_60px_-34px_rgba(1,83,81,0.45)] ring-1 ring-(--t1-green)/15">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-(--t1-green) text-white">
+              <CircleCheck className="size-4" aria-hidden />
+            </span>
+            <span className="pt-0.5">
               Payment received for <strong>{PRODUCTS[payment.product].name}</strong>. Your invoice is on its way to{" "}
               {payment.email ?? "your email"}.
             </span>
@@ -110,25 +115,21 @@ async function Content({ searchParams }: { searchParams: Search }) {
 
 export default function CreatePage({ searchParams }: { searchParams: Search }) {
   return (
-    <div className="min-h-screen bg-slate-50 py-12 sm:py-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-5">
-        <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">Affordabiz</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Create your webpage</h1>
-        <p className="mt-3 max-w-2xl text-slate-600">
-          Fill in your details and submit. Your webpage goes live straight away, and we&apos;ll email you the link.
-        </p>
-        <div className="mt-10">
-          <Suspense
-            fallback={
-              <p className="flex items-center gap-2 text-sm text-slate-500">
-                <LoaderCircle className="size-4 animate-spin" aria-hidden /> Loading…
-              </p>
-            }
-          >
-            <Content searchParams={searchParams} />
-          </Suspense>
-        </div>
-      </div>
-    </div>
+    <FunnelShell
+      eyebrow="Almost there"
+      title="Create your webpage"
+      intro="Fill in your details and submit. Your webpage goes live straight away, and we'll email you the link."
+      step={2}
+    >
+      <Suspense
+        fallback={
+          <p className={`${panel} flex items-center justify-center gap-2 text-sm text-slate-500`}>
+            <LoaderCircle className="size-4 animate-spin text-(--t1-green)" aria-hidden /> Loading…
+          </p>
+        }
+      >
+        <Content searchParams={searchParams} />
+      </Suspense>
+    </FunnelShell>
   );
 }

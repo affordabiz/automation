@@ -8,6 +8,7 @@ import type { OwnPage } from "@/lib/payments/access";
 import type { ProductKey } from "@/lib/payments/products";
 import { slugify } from "@/lib/slug";
 import { getTemplateMeta, TEMPLATE_CATALOG } from "@/templates/catalog";
+import { funnelBtn, funnelInput, panel } from "@/components/site/FunnelShell";
 import { ImageInput } from "./ImageInput";
 import { useFormView } from "@/components/forms/useFormView";
 import { SubmittedView } from "./SubmittedView";
@@ -15,8 +16,23 @@ import { useSlugAvailability, type SlugStatus } from "./useSlugAvailability";
 
 type Errors = Partial<Record<string, string[]>>;
 
-const input =
-  "mt-2 block w-full rounded-xl border-0 px-4 py-3 text-sm text-slate-900 shadow-sm ring-1 ring-slate-300 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 aria-[invalid=true]:ring-red-500";
+const input = funnelInput;
+const heading = "font-(family-name:--t1-font-serif) text-xl font-bold tracking-tight text-(--t1-ink) sm:text-2xl";
+
+/** Numbered heading shared by every block of the form. */
+function Heading({ n, title, hint }: { n: number; title: string; hint?: ReactNode }) {
+  return (
+    <div className="flex items-start gap-4">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-(--t1-pale) font-(family-name:--t1-font-serif) text-sm font-bold text-(--t1-green)">
+        {n}
+      </span>
+      <div className="min-w-0 pt-0.5">
+        <h2 className={heading}>{title}</h2>
+        {hint && <p className="mt-1 text-sm leading-relaxed text-slate-600">{hint}</p>}
+      </div>
+    </div>
+  );
+}
 
 const TEXT_DEFS: readonly FieldDef[] = ONBOARDING_FIELDS.filter((f) =>
   ["text", "email", "tel", "textarea"].includes(f.type),
@@ -27,12 +43,12 @@ function formatAccept(accept: readonly string[]): string {
   return accept.map((a) => a.split("/")[1].replace("+xml", "").toUpperCase()).join(", ");
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ n, title, hint, children }: { n: number; title: string; hint?: ReactNode; children: ReactNode }) {
   return (
-    <fieldset className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+    <fieldset className={panel}>
       <legend className="sr-only">{title}</legend>
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">{children}</div>
+      <Heading n={n} title={title} hint={hint} />
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">{children}</div>
     </fieldset>
   );
 }
@@ -48,7 +64,7 @@ function SlugMessage({ status, onUseSuggestion }: { status: SlugStatus; onUseSug
       );
     case "available":
       return (
-        <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-emerald-600" aria-live="polite">
+        <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-(--t1-green)" aria-live="polite">
           <CircleCheck className="size-4" aria-hidden />
           Available
         </p>
@@ -151,8 +167,8 @@ export function OnboardingForm({
 
   if (renew && pages.length === 0) {
     return (
-      <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 sm:p-10">
-        <h2 className="text-xl font-semibold text-slate-900">We couldn&apos;t find last year&apos;s webpage</h2>
+      <div className={`${panel} mx-auto max-w-2xl sm:p-10`}>
+        <h2 className={heading}>We couldn&apos;t find last year&apos;s webpage</h2>
         <p className="mt-2 text-slate-600">
           There&apos;s no webpage for <strong>{paymentEmail ?? "the email you paid with"}</strong> yet. It may be under a
           different email. Reply to your payment email and we&apos;ll link it for you. Your payment is safe, and this
@@ -225,7 +241,7 @@ export function OnboardingForm({
     };
     return (
       <div key={def.name} className={def.type === "textarea" || def.name === "email" ? "sm:col-span-2" : ""}>
-        <label htmlFor={id} className="block text-sm font-semibold text-slate-800">
+        <label htmlFor={id} className="block text-sm font-semibold text-(--t1-ink)">
           {def.label}
         </label>
         {def.type === "textarea" ? (
@@ -255,39 +271,43 @@ export function OnboardingForm({
 
   const slugInvalid = !keepingAddress && (slugCheck.status.state === "taken" || slugCheck.status.state === "invalid");
   const optionClass = (on: boolean) =>
-    `flex cursor-pointer items-start gap-3 rounded-2xl p-4 ring-1 transition ${on ? "bg-teal-50/60 ring-2 ring-teal-700" : "ring-slate-200 hover:ring-slate-300"}`;
+    `flex cursor-pointer items-start gap-3 rounded-2xl p-4 transition ${on ? "bg-(--t1-pale)/60 ring-2 ring-(--t1-green)" : "ring-1 ring-slate-200 hover:ring-(--t1-green)/40"}`;
   const lockedTemplate = renew && current ? getTemplateMeta(current.templateNumber) : null;
+  const base = pages.length > 0 ? 1 : 0;
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {pages.length > 0 && (
-        <fieldset className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <fieldset className={panel}>
           <legend className="sr-only">Your current webpage</legend>
-          <h2 className="text-lg font-semibold text-slate-900">
-            {renew ? "Which webpage are you renewing?" : "Is this replacing your current webpage?"}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Your current webpage moves to draft and the new one goes live in its place. We&apos;ve filled in its details
-            below, so you only need to change what&apos;s new.
-          </p>
-          <div className="mt-5 grid gap-3">
+          <Heading
+            n={1}
+            title={renew ? "Which webpage are you renewing?" : "Is this replacing your current webpage?"}
+            hint={
+              <>
+                Your current webpage moves to draft and the new one goes live in its place. We&apos;ve filled in its
+                details below, so you only need to change what&apos;s new.
+              </>
+            }
+          />
+          <div className="mt-6 grid gap-3">
             {pages.map((p) => (
               <label key={p.id} className={optionClass(replaceId === p.id)}>
                 <input
                   type="radio"
                   name="replaceChoice"
-                  className="mt-1"
+                  className="mt-1 accent-(--t1-green)"
                   checked={replaceId === p.id}
                   onChange={() => choosePage(p)}
                 />
                 <span className="min-w-0">
-                  <span className="block font-semibold text-slate-900">{p.businessName || p.fullName}</span>
+                  <span className="block font-semibold text-(--t1-ink)">{p.businessName || p.fullName}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
                     <span className="inline-flex min-w-0 items-center gap-1 break-all font-mono text-xs">
                       <Globe className="size-3.5 shrink-0" aria-hidden /> {siteHost}/{p.slug}
                     </span>
                     <span>{getTemplateMeta(p.templateNumber)?.name ?? `Template ${p.templateNumber}`}</span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium">{PAGE_STATUS[p.status]}</span>
+                    <span className="rounded-full bg-(--t1-pale) px-2 py-0.5 text-xs font-semibold text-(--t1-green)">{PAGE_STATUS[p.status]}</span>
                   </span>
                 </span>
               </label>
@@ -297,12 +317,12 @@ export function OnboardingForm({
                 <input
                   type="radio"
                   name="replaceChoice"
-                  className="mt-1"
+                  className="mt-1 accent-(--t1-green)"
                   checked={replaceId === null}
                   onChange={() => choosePage(null)}
                 />
                 <span>
-                  <span className="block font-semibold text-slate-900">No, this is a separate new webpage</span>
+                  <span className="block font-semibold text-(--t1-ink)">No, this is a separate new webpage</span>
                   <span className="text-sm text-slate-600">My current webpage stays as it is.</span>
                 </span>
               </label>
@@ -312,16 +332,16 @@ export function OnboardingForm({
       )}
 
       <div key={replaceId ?? "fresh"} className="space-y-6">
-        <Section title="Your details">{TEXT_DEFS.map((d) => textField(d))}</Section>
+        <Section n={base + 1} title="Your details" hint="This is what visitors see on your webpage.">{TEXT_DEFS.map((d) => textField(d))}</Section>
 
-        <Section title="Your web address">
+        <Section n={base + 2} title="Your web address" hint="The link you share with your clients.">
           <div className="space-y-3 sm:col-span-2">
             {current && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className={optionClass(keepSlug)}>
-                  <input type="radio" name="slugChoice" className="mt-1" checked={keepSlug} onChange={() => setKeepSlug(true)} />
+                  <input type="radio" name="slugChoice" className="mt-1 accent-(--t1-green)" checked={keepSlug} onChange={() => setKeepSlug(true)} />
                   <span className="min-w-0">
-                    <span className="block font-semibold text-slate-900">Keep my web address</span>
+                    <span className="block font-semibold text-(--t1-ink)">Keep my web address</span>
                     <span className="block break-all font-mono text-xs text-slate-600">
                       {siteHost}/{current.slug}
                     </span>
@@ -331,7 +351,7 @@ export function OnboardingForm({
                   <input
                     type="radio"
                     name="slugChoice"
-                    className="mt-1"
+                    className="mt-1 accent-(--t1-green)"
                     checked={!keepSlug}
                     onChange={() => {
                       setKeepSlug(false);
@@ -339,7 +359,7 @@ export function OnboardingForm({
                     }}
                   />
                   <span>
-                    <span className="block font-semibold text-slate-900">Use a new web address</span>
+                    <span className="block font-semibold text-(--t1-ink)">Use a new web address</span>
                     <span className="text-sm text-slate-600">Your old address will stop working.</span>
                   </span>
                 </label>
@@ -347,13 +367,13 @@ export function OnboardingForm({
             )}
             {!keepingAddress && (
               <div>
-                <label htmlFor="field-slug" className="block text-sm font-semibold text-slate-800">
+                <label htmlFor="field-slug" className="block text-sm font-semibold text-(--t1-ink)">
                   {current ? "New web address" : "Web address"}
                 </label>
                 <div
-                  className={`mt-2 flex rounded-xl shadow-sm ring-1 focus-within:ring-2 ${slugInvalid ? "ring-red-500" : "ring-slate-300 focus-within:ring-slate-900"}`}
+                  className={`mt-2 flex overflow-hidden rounded-xl bg-white shadow-sm ring-1 focus-within:ring-2 ${slugInvalid ? "ring-red-500" : "ring-slate-300 focus-within:ring-(--t1-green)"}`}
                 >
-                  <span className="flex items-center rounded-l-xl bg-slate-50 px-3 text-sm text-slate-500">{siteHost}/</span>
+                  <span className="flex items-center border-r border-slate-200 bg-(--t1-pale)/60 px-3 text-sm font-medium text-(--t1-green)">{siteHost}/</span>
                   <input
                     id="field-slug"
                     name="slug"
@@ -385,9 +405,9 @@ export function OnboardingForm({
         </Section>
 
         {lockedTemplate ? (
-          <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-            <h2 className="text-lg font-semibold text-slate-900">Your template</h2>
-            <div className="mt-5 flex items-center gap-4 rounded-2xl p-4 ring-1 ring-slate-200">
+          <section className={panel}>
+            <Heading n={base + 3} title="Your template" />
+            <div className="mt-6 flex items-center gap-4 rounded-2xl bg-(--t1-pale)/50 p-4 ring-1 ring-(--t1-green)/15">
               <div className="flex h-14 w-24 shrink-0 overflow-hidden rounded-xl" aria-hidden>
                 <span className="flex-[2]" style={{ background: lockedTemplate.swatch[0] }} />
                 <span className="flex-1" style={{ background: lockedTemplate.swatch[1] }} />
@@ -401,27 +421,33 @@ export function OnboardingForm({
             </div>
           </section>
         ) : (
-          <fieldset className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <fieldset className={panel}>
             <legend className="sr-only">Template</legend>
-            <h2 className="text-lg font-semibold text-slate-900">Choose a template</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Heading n={base + 3} title="Choose a template" hint="Preview any template before you pick it." />
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {TEMPLATE_CATALOG.map((t) => {
                 const live = t.status === "live";
                 return (
                   <div
                     key={t.number}
-                    className={`rounded-2xl p-4 ring-1 transition ${template === t.number ? "ring-2 ring-slate-900" : "ring-slate-200"} ${live ? "" : "opacity-60"}`}
+                    className={`relative rounded-2xl p-3 transition duration-200 ${template === t.number ? "bg-(--t1-pale)/60 ring-2 ring-(--t1-green)" : "ring-1 ring-slate-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-(--t1-green)/40"} ${live ? "" : "opacity-60"}`}
                   >
-                    <div className="flex h-20 overflow-hidden rounded-xl" aria-hidden>
+                    <div className="relative flex h-24 overflow-hidden rounded-xl" aria-hidden>
                       <span className="flex-[2]" style={{ background: t.swatch[0] }} />
                       <span className="flex-1" style={{ background: t.swatch[1] }} />
+                      {template === t.number && (
+                        <span className="absolute top-2 right-2 grid size-6 place-items-center rounded-full bg-(--t1-orange) text-white shadow">
+                          <CircleCheck className="size-4" />
+                        </span>
+                      )}
                     </div>
                     <label
-                      className={`mt-3 flex items-center gap-2 text-sm font-semibold ${live ? "cursor-pointer" : "cursor-not-allowed"}`}
+                      className={`mt-3 flex items-center gap-2 px-1 text-sm font-semibold text-(--t1-ink) after:absolute after:inset-0 after:rounded-2xl ${live ? "cursor-pointer" : "cursor-not-allowed"}`}
                     >
                       <input
                         type="radio"
                         name="templateNumber"
+                        className="accent-(--t1-green)"
                         value={t.number}
                         disabled={!live}
                         required
@@ -431,19 +457,19 @@ export function OnboardingForm({
                       {t.name}
                     </label>
                     {current?.templateNumber === t.number && (
-                      <p className="mt-1 text-xs text-slate-500">Your current template</p>
+                      <p className="mt-1 px-1 text-xs font-medium text-(--t1-green)">Your current template</p>
                     )}
                     {live ? (
                       <a
                         href={`/templates/${t.number}/preview`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-slate-600 underline"
+                        className="relative z-10 mt-2 ml-1 inline-flex items-center gap-1 text-xs font-semibold text-(--t1-green) underline-offset-2 hover:underline"
                       >
                         Preview <ExternalLink className="size-3" aria-hidden />
                       </a>
                     ) : (
-                      <p className="mt-2 text-xs text-slate-500">Coming soon</p>
+                      <p className="mt-2 px-1 text-xs text-slate-500">Coming soon</p>
                     )}
                   </div>
                 );
@@ -453,7 +479,7 @@ export function OnboardingForm({
           </fieldset>
         )}
 
-        <Section title="Branding">
+        <Section n={base + 4} title="Branding" hint="Your logo and a photo of you.">
           {IMAGE_DEFS.map((def) => {
             const existing = current ? (def.name === "logo" ? current.logoUrl : current.photoUrl) : null;
             return (
@@ -474,7 +500,7 @@ export function OnboardingForm({
 
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-      <div className="flex flex-col items-start gap-4">
+      <div className={`${panel} flex flex-col items-start gap-4`}>
         <Turnstile
           ref={turnstile}
           siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
@@ -489,9 +515,9 @@ export function OnboardingForm({
         <button
           type="submit"
           disabled={!canSubmit}
-          className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className={funnelBtn}
         >
-          {submitting && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
+          {submitting ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Globe className="size-4" aria-hidden />}
           {submitting ? "Publishing…" : "Publish my webpage"}
         </button>
         {!keepingAddress && slugCheck.status.state !== "available" && slug !== "" && (
