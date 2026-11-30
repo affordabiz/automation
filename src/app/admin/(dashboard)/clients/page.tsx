@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/admin/data";
 import { hasPermission } from "@/lib/admin/permissions";
 import { ENTRY_TABS, type EntryStatus } from "@/lib/entries/mapping";
 import { getAutoPublish, listEntryRows } from "@/lib/entries/store";
+import { siteBase } from "@/lib/siteUrl";
 import { ClientsWorkspace } from "./ClientsWorkspace";
 
 export const metadata: Metadata = { title: "Clients" };
@@ -23,6 +24,7 @@ export default async function EntriesPage({ searchParams }: { searchParams: Prom
       canSetAuto={canSetAuto}
       canReview={hasPermission(actor, "entries.review")}
       canDelete={hasPermission(actor, "entries.delete")}
+      siteBase={siteBase()}
     />
   );
 }

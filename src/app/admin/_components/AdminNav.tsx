@@ -1,6 +1,6 @@
 "use client";
 
-import { Contact, CreditCard, FileText, Globe, LayoutDashboard, ScrollText, ShieldCheck, Users, Workflow } from "lucide-react";
+import { Contact, CreditCard, FileText, LayoutDashboard, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { hasPermission, type Permission } from "@/lib/admin/permissions";
@@ -9,12 +9,9 @@ const ITEMS: { label: string; href?: string; icon: typeof Users; permission?: Pe
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
   { label: "Forms", href: "/admin/forms", icon: FileText, permission: "forms.view" },
   { label: "Clients", href: "/admin/clients", icon: Contact, permission: "entries.view" },
-  { label: "Webpages", href: "/admin/webpages", icon: Globe, permission: "webpages.view" },
   { label: "Payments", href: "/admin/payments", icon: CreditCard, permission: "payments.view" },
-  { label: "Automations", href: "/admin/automations", icon: Workflow, permission: "automations.view" },
   { label: "Team", href: "/admin/team", icon: Users, permission: "team.view" },
   { label: "Roles", href: "/admin/roles", icon: ShieldCheck, permission: "roles.manage" },
-  { label: "Audit log", href: "/admin/audit", icon: ScrollText, permission: "audit.view" },
 ];
 
 export function AdminNav({ isOwner, permissions }: { isOwner: boolean; permissions: Permission[] }) {

@@ -43,10 +43,6 @@ export const PERMISSION_GROUPS = [
       { key: "roles.manage", label: "Create and edit roles" },
     ],
   },
-  {
-    feature: "Security",
-    permissions: [{ key: "audit.view", label: "View the audit log" }],
-  },
 ] as const;
 
 export type Permission = (typeof PERMISSION_GROUPS)[number]["permissions"][number]["key"];

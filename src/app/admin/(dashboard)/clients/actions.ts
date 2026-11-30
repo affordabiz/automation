@@ -8,6 +8,8 @@ import type { ActionState } from "@/lib/admin/actionState";
 import { recordAudit } from "@/lib/admin/audit";
 import { requirePermission } from "@/lib/admin/auth";
 import { entryMessageEmail } from "@/lib/emails/entryStatus";
+import { renewalEmail } from "@/lib/emails/renewal";
+import { siteBase, siteUrl } from "@/lib/siteUrl";
 import {
   getEntry,
   isSlugTaken,
@@ -362,4 +364,55 @@ export async function suspendWebpageAction(id: string): Promise<ActionState> {
 
 export async function restoreWebpageAction(id: string): Promise<ActionState> {
   return setLiveState(id, "suspended", "approved");
+}
+
+/** Most clients a single renewal send can include. */
+const MAX_RENEWAL = 50;
+const renewalIdsSchema = z.array(z.uuid()).min(1).max(MAX_RENEWAL);
+
+export async function sendRenewalEmailsAction(ids: string[]): Promise<ActionState> {
+  const actor = await requirePermission("entries.review");
+  const parsed = renewalIdsSchema.safeParse(ids);
+  if (!parsed.success) {
+    return { error: ids.length > MAX_RENEWAL ? `Select up to ${MAX_RENEWAL} clients at a time.` : "Select at least one client." };
+  }
+
+  const payUrl = `${siteBase()}/pay?product=renew`;
+  let sent = 0;
+  let dryRun = 0;
+  let failed = 0;
+  let skipped = 0;
+  for (const id of parsed.data) {
+    const entry = await getEntry(id);
+    if (!entry?.email) {
+      skipped++;
+      continue;
+    }
+    const pageUrl = siteUrl(entry.slug);
+    const status = await emailClient(
+      entry,
+      renewalEmail({ fullName: entry.full_name, businessName: entry.business_name, pageUrl, payUrl }),
+      `Renewal reminder sent. Renew here: ${payUrl}`,
+      { id: actor.id, name: actor.fullName },
+    );
+    if (status === "sent") sent++;
+    else if (status === "not_sent") dryRun++;
+    else failed++;
+  }
+
+  await recordAudit({
+    actor,
+    action: "entries.renewal_sent",
+    targetType: "entry",
+    targetId: parsed.data[0],
+    details: { count: parsed.data.length, sent, failed, skipped, dryRun },
+  });
+  refresh();
+
+  const parts: string[] = [];
+  if (sent) parts.push(`Renewal email sent to ${sent} ${sent === 1 ? "client" : "clients"}.`);
+  if (dryRun) parts.push(`${dryRun} saved to history only (email dry-run is on).`);
+  if (skipped) parts.push(`${skipped} skipped (no email address).`);
+  if (failed) return { error: [...parts, `${failed} failed to send.`].join(" ") };
+  return { message: parts.join(" ") || "Nothing was sent." };
 }

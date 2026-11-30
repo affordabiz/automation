@@ -14,7 +14,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const member = await requireMember();
   return (
     <div className="lg:flex lg:min-h-screen">
-      <aside className="bg-teal-950 px-4 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-52 lg:shrink-0 lg:flex-col lg:px-3 lg:py-5">
+      <aside className="bg-teal-950 px-4 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-44 lg:shrink-0 lg:flex-col lg:px-2.5 lg:py-5">
         <p className="mb-3 px-3 text-lg font-bold tracking-tight lg:mb-5">Affordabiz</p>
         <AdminNav isOwner={member.isOwner} permissions={[...member.permissions]} />
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 px-2 pt-3 lg:mt-auto">
@@ -37,7 +37,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
             </Suspense>
           </div>
         ) : null}
-        <main className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</main>
+        <main className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );
