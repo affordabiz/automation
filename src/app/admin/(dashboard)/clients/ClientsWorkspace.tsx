@@ -1,12 +1,16 @@
 "use client";
 
-import { ChevronRight, EllipsisVertical, FileText, Globe, LoaderCircle, Search, Trash2, X } from "lucide-react";
+import { ChevronRight, EllipsisVertical, FileText, Globe, LoaderCircle, Mail, Search, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition } from "react";
 import type { ActionState } from "@/lib/admin/actionState";
 import { ENTRY_STATUS_LABELS, ENTRY_TABS, type EntryListItem, type EntryStatus } from "@/lib/entries/mapping";
 import { StatusBadge } from "../../_components/StatusBadge";
-import { deleteEntriesAction, draftEntriesAction, publishEntriesAction, setAutoPublishAction } from "./actions";
+import { renewalEmail } from "@/lib/emails/renewal";
+import { deleteEntriesAction, draftEntriesAction, publishEntriesAction, sendRenewalEmailsAction, setAutoPublishAction } from "./actions";
+
+/** Most clients that can be selected (and emailed) at once. */
+const MAX_SELECTED = 50;
 
 type Row = EntryListItem & { dateLabel: string };
 
@@ -218,6 +222,83 @@ function DeleteDialog({ count, onCancel, onConfirm }: { count: number; onCancel:
   );
 }
 
+function RenewalDialog({
+  rows,
+  siteBase,
+  onCancel,
+  onConfirm,
+}: {
+  rows: Row[];
+  siteBase: string;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  const cancel = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    cancel.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCancel();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onCancel]);
+  const withEmail = rows.filter((r) => r.email);
+  const sample = withEmail[0] ?? rows[0];
+  const preview = renewalEmail({
+    fullName: sample?.full_name ?? "",
+    businessName: sample?.business_name ?? "",
+    pageUrl: `${siteBase}/${sample?.slug ?? ""}`,
+    payUrl: `${siteBase}/pay?product=renew`,
+  });
+  const missing = rows.length - withEmail.length;
+  return (
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-slate-950/40 p-4" onClick={onCancel}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="renewal-title"
+        onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[calc(100vh-2rem)] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-xl"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 p-5">
+          <div>
+            <h2 id="renewal-title" className="text-lg font-semibold">Send renewal email</h2>
+            <p className="mt-0.5 text-sm text-slate-600">
+              To {withEmail.length} {withEmail.length === 1 ? "client" : "clients"}. Each one gets a button to the renewal payment page.
+              {missing ? ` ${missing} without an email address will be skipped.` : ""}
+            </p>
+          </div>
+          <button type="button" aria-label="Close" onClick={onCancel} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50 p-5">
+          <p className="mb-2 text-xs font-medium text-slate-500">
+            Subject: <span className="text-slate-800">{preview.subject}</span>
+          </p>
+          <iframe title="Email preview" srcDoc={preview.html} sandbox="" className="h-[420px] w-full rounded-lg border border-slate-200 bg-white" />
+          <p className="mt-2 text-xs text-slate-500">
+            Preview for {sample?.business_name || "the first client"}. The name and web address change for each client.
+          </p>
+        </div>
+        <div className="flex justify-end gap-2 border-t border-slate-200 p-4">
+          <button ref={cancel} type="button" onClick={onCancel} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={withEmail.length === 0}
+            onClick={onConfirm}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+          >
+            <Mail className="size-4" aria-hidden /> Send to {withEmail.length}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ClientsWorkspace(props: {
   rows: Row[];
   initialStatus: EntryStatus;
@@ -225,12 +306,14 @@ export function ClientsWorkspace(props: {
   canSetAuto: boolean;
   canReview: boolean;
   canDelete: boolean;
+  siteBase: string;
 }) {
   const [rows, applyOptimistic] = useOptimistic(props.rows, applyOperation);
   const [autoPublish, setOptimisticAuto] = useOptimistic(props.autoPublish);
   const [status, setStatus] = useState<EntryStatus>(props.initialStatus);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [deleteIds, setDeleteIds] = useState<string[] | null>(null);
+  const [renewalRows, setRenewalRows] = useState<Row[] | null>(null);
   const [notice, setNotice] = useState<ActionState | null>(null);
   const [pending, startTransition] = useTransition();
   const [query, setQuery] = useState("");
@@ -245,7 +328,9 @@ export function ClientsWorkspace(props: {
   }, [matched]);
   const visible = useMemo(() => matched.filter((r) => r.status === status), [matched, status]);
   const selectedRows = visible.filter((r) => selected.has(r.id));
-  const allSelected = visible.length > 0 && selectedRows.length === visible.length;
+  const selectable = visible.slice(0, MAX_SELECTED);
+  const allSelected = selectable.length > 0 && selectable.every((r) => selected.has(r.id));
+  const atLimit = selected.size >= MAX_SELECTED;
 
   function changeFilter(next: EntryStatus) {
     setStatus(next);
@@ -257,7 +342,7 @@ export function ClientsWorkspace(props: {
     setSelected((current) => {
       const next = new Set(current);
       if (next.has(id)) next.delete(id);
-      else next.add(id);
+      else if (next.size < MAX_SELECTED) next.add(id);
       return next;
     });
   }
@@ -278,6 +363,18 @@ export function ClientsWorkspace(props: {
   const publish = (ids: string[]) => run({ type: "status", ids, status: "approved" }, publishEntriesAction);
   const draft = (ids: string[]) => run({ type: "status", ids, status: "draft" }, draftEntriesAction);
 
+  function sendRenewal(ids: string[]) {
+    setSelected(new Set());
+    setNotice(null);
+    startTransition(async () => {
+      try {
+        setNotice(await sendRenewalEmailsAction(ids));
+      } catch {
+        setNotice({ error: "Couldn't send the renewal emails. Please try again." });
+      }
+    });
+  }
+
   function toggleAuto() {
     const next = !autoPublish;
     setNotice(null);
@@ -295,7 +392,7 @@ export function ClientsWorkspace(props: {
   const bulkButton = "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-white/10";
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 pb-20">
+    <div className="mx-auto max-w-7xl space-y-5 pb-20">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Clients</h1>
@@ -407,23 +504,30 @@ export function ClientsWorkspace(props: {
         </div>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white md:block">
-            <table className="w-full text-left text-sm">
+          <div className="hidden rounded-2xl border border-slate-200 bg-white md:block">
+            <table className="w-full table-fixed text-left text-sm">
+              <colgroup>
+                <col className="w-10" />
+                <col />
+                <col />
+                <col className="w-28" />
+                <col className="w-36" />
+                <col className="w-36" />
+              </colgroup>
               <thead className="border-b border-slate-200 text-xs font-medium text-slate-500">
                 <tr>
-                  <th scope="col" className="w-10 py-3 pl-4">
+                  <th scope="col" className="py-3 pl-4">
                     <input
                       type="checkbox"
-                      aria-label="Select all clients"
+                      aria-label={visible.length > MAX_SELECTED ? `Select the first ${MAX_SELECTED} clients` : "Select all clients"}
+                      title={visible.length > MAX_SELECTED ? `Selects the first ${MAX_SELECTED}` : undefined}
                       checked={allSelected}
-                      onChange={() => setSelected(allSelected ? new Set() : new Set(visible.map((r) => r.id)))}
+                      onChange={() => setSelected(allSelected ? new Set() : new Set(selectable.map((r) => r.id)))}
                       className="size-4 rounded accent-teal-700"
                     />
                   </th>
                   <th scope="col" className="px-3 py-3 font-medium">Client</th>
-                  <th scope="col" className="px-3 py-3 font-medium">Business</th>
-                  <th scope="col" className="px-3 py-3 font-medium">Phone</th>
-                  <th scope="col" className="px-3 py-3 font-medium">Webpage</th>
+                  <th scope="col" className="px-3 py-3 font-medium">Business &amp; webpage</th>
                   <th scope="col" className="px-3 py-3 font-medium">Date</th>
                   <th scope="col" className="px-3 py-3 font-medium">Status</th>
                   <th scope="col" className="py-3 pr-3"><span className="sr-only">Actions</span></th>
@@ -433,31 +537,39 @@ export function ClientsWorkspace(props: {
                 {visible.map((r) => (
                   <tr key={r.id} className={`transition-colors ${selected.has(r.id) ? "bg-teal-50/60" : "hover:bg-slate-50"}`}>
                     <td className="py-3 pl-4">
-                      <input type="checkbox" aria-label={`Select ${r.business_name}`} checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="size-4 rounded accent-teal-700" />
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${r.business_name}`}
+                        checked={selected.has(r.id)}
+                        disabled={atLimit && !selected.has(r.id)}
+                        title={atLimit && !selected.has(r.id) ? `Up to ${MAX_SELECTED} at a time` : undefined}
+                        onChange={() => toggle(r.id)}
+                        className="size-4 rounded accent-teal-700 disabled:opacity-40"
+                      />
                     </td>
                     <td className="px-3 py-3">
-                      <div className="flex max-w-56 items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <Thumb url={r.photo_url} label="Photo" rounded />
                         <div className="min-w-0">
                           <p className="truncate font-medium text-slate-900">{r.full_name || "—"}</p>
-                          <p className="truncate text-xs text-slate-500">{r.email || "No email"}</p>
+                          <p className="truncate text-xs text-slate-500" title={r.email || undefined}>{r.email || "No email"}</p>
+                          {r.phone ? <p className="truncate text-xs text-slate-500">{r.phone}</p> : null}
                         </div>
                       </div>
                     </td>
                     <td className="px-3 py-3">
-                      <div className="flex max-w-56 items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <Thumb url={r.logo_url} label="Logo" />
-                        <span className="truncate text-slate-700">{r.business_name || "—"}</span>
+                        <div className="min-w-0">
+                          <p className="truncate text-slate-800" title={r.business_name || undefined}>{r.business_name || "—"}</p>
+                          <p className="truncate font-mono text-xs text-slate-500" title={`/${r.slug}`}>/{r.slug}</p>
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs whitespace-nowrap text-slate-500">
+                            T{r.template_number} <SourceTag source={r.source} />
+                          </p>
+                        </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">{r.phone || "—"}</td>
-                    <td className="px-3 py-3">
-                      <p className="max-w-40 truncate font-mono text-xs text-slate-700">/{r.slug}</p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-xs whitespace-nowrap text-slate-500">
-                        Template {r.template_number} <SourceTag source={r.source} />
-                      </p>
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">{r.dateLabel.split(",").slice(0, 2).join(",")}</td>
+                    <td className="px-3 py-3 text-xs text-slate-600">{r.dateLabel.split(",").slice(0, 2).join(",")}</td>
                     <td className="px-3 py-3"><StatusBadge status={r.status} /></td>
                     <td className="py-3 pr-3">
                       <div className="flex items-center justify-end gap-1">
@@ -475,7 +587,7 @@ export function ClientsWorkspace(props: {
             {visible.map((r) => (
               <li key={r.id} className={`rounded-2xl border bg-white p-4 ${selected.has(r.id) ? "border-teal-600" : "border-slate-200"}`}>
                 <div className="flex items-start gap-3">
-                  <input type="checkbox" aria-label={`Select ${r.business_name}`} checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="mt-1 size-4 shrink-0 rounded accent-teal-700" />
+                  <input type="checkbox" aria-label={`Select ${r.business_name}`} checked={selected.has(r.id)} disabled={atLimit && !selected.has(r.id)} onChange={() => toggle(r.id)} className="mt-1 size-4 shrink-0 rounded accent-teal-700 disabled:opacity-40" />
                   <Thumb url={r.logo_url} label="Logo" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-slate-900">{r.business_name || "—"}</p>
@@ -501,8 +613,15 @@ export function ClientsWorkspace(props: {
 
       {selectedIds.length > 0 ? (
         <div className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-1 rounded-xl bg-slate-900 px-3 py-2 text-white shadow-xl" style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}>
-          <span className="px-2 text-sm font-medium">{selectedIds.length} selected</span>
+          <span className="px-2 text-sm font-medium">
+            {selectedIds.length} selected{atLimit ? <span className="ml-1 text-xs text-slate-400">(max {MAX_SELECTED})</span> : null}
+          </span>
           <div className="flex flex-wrap items-center">
+            {props.canReview ? (
+              <button type="button" onClick={() => setRenewalRows(selectedRows)} className={bulkButton}>
+                <Mail className="size-4" aria-hidden /> Send renewal
+              </button>
+            ) : null}
             {props.canReview && selectedRows.some((r) => r.status !== "approved") ? (
               <button type="button" onClick={() => publish(selectedRows.filter((r) => r.status !== "approved").map((r) => r.id))} className={bulkButton}>
                 <Globe className="size-4" aria-hidden /> Publish
@@ -527,8 +646,21 @@ export function ClientsWorkspace(props: {
 
       {pending ? (
         <div role="status" className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-medium text-white shadow-lg">
-          <LoaderCircle className="size-3.5 animate-spin" aria-hidden /> Saving
+          <LoaderCircle className="size-3.5 animate-spin" aria-hidden /> Working
         </div>
+      ) : null}
+
+      {renewalRows ? (
+        <RenewalDialog
+          rows={renewalRows}
+          siteBase={props.siteBase}
+          onCancel={() => setRenewalRows(null)}
+          onConfirm={() => {
+            const ids = renewalRows.filter((r) => r.email).map((r) => r.id);
+            setRenewalRows(null);
+            sendRenewal(ids);
+          }}
+        />
       ) : null}
 
       {deleteIds ? (

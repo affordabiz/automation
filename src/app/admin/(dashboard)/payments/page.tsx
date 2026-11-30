@@ -53,7 +53,11 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const collected = all
     .filter((p) => p.status === "paid")
     .reduce((sum, p) => sum + p.amount_cents - p.amount_refunded_cents, 0);
-  const waiting = all.filter((p) => p.status === "paid" && !p.used_at).length;
+  const now = new Date();
+  const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+  const collectedThisMonth = all
+    .filter((p) => p.status === "paid" && (p.paid_at ?? p.created_at) >= monthStart)
+    .reduce((sum, p) => sum + p.amount_cents - p.amount_refunded_cents, 0);
 
   const tabs: { label: string; value: PaymentStatus | null; n: number }[] = [
     { label: "All", value: null, n: all.length },
@@ -70,17 +74,12 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 divide-slate-200 rounded-xl border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x">
         <Stat label="Collected" value={formatMoney(collected)} />
-        <Stat label="Paid" value={String(count("paid"))} hint={waiting ? `${waiting} haven't filled in the form` : undefined} />
-        <Stat
-          label="Failed"
-          value={String(openFailures)}
-          tone={openFailures ? "bad" : undefined}
-          hint={resolved.size ? `${resolved.size} more paid later` : undefined}
-        />
-        <Stat label="Refunded or disputed" value={String(count("refunded") + count("disputed"))} />
-      </div>
+        <Stat label="This month" value={formatMoney(collectedThisMonth)} />
+        <Stat label="Paid" value={String(count("paid"))} />
+        <Stat label="Failed" value={String(openFailures)} tone={openFailures ? "bad" : undefined} />
+      </dl>
 
       <nav aria-label="Filter payments" className="flex gap-1 overflow-x-auto">
         {tabs.map((t) => {
@@ -179,12 +178,11 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   );
 }
 
-function Stat({ label, value, hint, tone }: { label: string; value: string; hint?: string; tone?: "bad" }) {
+function Stat({ label, value, tone }: { label: string; value: string; tone?: "bad" }) {
   return (
-    <div className={`rounded-xl border bg-white p-5 ${tone === "bad" ? "border-red-200" : "border-slate-200"}`}>
-      <p className="text-sm font-medium text-slate-600">{label}</p>
-      <p className={`mt-2 text-3xl font-bold tracking-tight ${tone === "bad" ? "text-red-700" : ""}`}>{value}</p>
-      {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
+    <div className="px-5 py-4">
+      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
+      <dd className={`mt-1 text-2xl font-semibold tracking-tight tabular-nums ${tone === "bad" ? "text-red-700" : "text-slate-900"}`}>{value}</dd>
     </div>
   );
 }

@@ -24,3 +24,15 @@ describe("emails", () => {
     expect(e.text).toContain("Phone: —");
   });
 });
+
+describe("renewal email", () => {
+  it("links to the pay page and escapes client details", async () => {
+    const { renewalEmail } = await import("./renewal");
+    const e = renewalEmail({ fullName: "Jane", businessName: "Jane <Tax>", pageUrl: "https://x.com/jane", payUrl: "https://x.com/pay?product=renew" });
+    expect(e.subject).toBe("Time to renew your webpage — Jane <Tax>");
+    expect(e.html).toContain('href="https://x.com/pay?product=renew"');
+    expect(e.html).toContain("Jane &lt;Tax&gt;");
+    expect(e.html).toContain("$32.99");
+    expect(e.text).toContain("https://x.com/pay?product=renew");
+  });
+});
