@@ -2,25 +2,7 @@ import type { TemplateCopy } from "../types";
 
 const CHECKLIST_URL =
   "/files/Tax-Preparation-Client-Checklist.pdf";
-const CHECKLIST = `[Client Document Checklist](${CHECKLIST_URL})`;
 
-const DEDUCTIONS = [
-  "- Child Care Expenses",
-  "- 1098-T Education Tuition Expense",
-  "- Interest Paid on Student Loans",
-  "- Alimony Paid (need Social Security number of recipient)",
-  "- 1098 – Mortgage Interest Expense",
-  "- Medical savings account",
-  "- Moving expenses",
-  "- IRA contributions",
-  "- Rental Property Expense & cost basis",
-  "- Adoption expenses",
-  "- Medical Expenses (Health Care – Prescriptions, Doctors, Dentists, Eyeglasses, Medical Insurance, Long Term Health Care Insurance)",
-  "- Real Estate Taxes and other taxes paid",
-  "- List of Charitable Contributions",
-  "- Un-Reimbursed Job Expense",
-  "- Union/Professional Dues, Job related educational costs, Investment expenses, Job Search expense, Hobby expense, Work uniforms, Safe deposit box",
-];
 
 /** Verbatim copy from the Template 4 reference page (taxprep.me/template-4). Do not reword. */
 export const T4_DEFAULT_COPY: TemplateCopy = {
