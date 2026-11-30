@@ -97,6 +97,8 @@ export interface TemplateCopy {
     nameLine?: string;
     /** Label/value rows a WordPress page listed in its contact block, in order (Serving Area, Address, Email, Phone). */
     details?: { label: string; value: string }[];
+    /** Template 7: the form's field labels and button as the WordPress page had them. */
+    form?: { fields: string[]; submit: string };
   };
   footer: { text: string; links: LinkItem[] };
   /** Layout details that differ between WordPress pages built from older versions of a template. */
@@ -119,6 +121,11 @@ export interface TemplateCopy {
     style?: "afs";
     /** Template 5 custom pages: the logo shown under the specialty list in the contact block. */
     contactLogo?: boolean;
+    /** Template 7 top bar: phone and email exactly as the WordPress page showed them. */
+    headerPhone?: string;
+    headerEmail?: string;
+    /** Template 7 hero background picture. */
+    heroImage?: string;
   };
 }
 
