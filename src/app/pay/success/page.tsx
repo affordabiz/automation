@@ -5,6 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { Clock, LoaderCircle } from "lucide-react";
 import { syncCheckoutSession } from "@/lib/payments/service";
 import { stripe } from "@/lib/payments/stripe";
+import { FunnelShell, panel } from "@/components/site/FunnelShell";
 
 export const metadata: Metadata = { title: "Payment — Affordabiz", robots: { index: false } };
 
@@ -12,12 +13,14 @@ type Search = Promise<{ session_id?: string }>;
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200 sm:p-10">
-      <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-teal-50 text-teal-800">
-        <Clock className="size-6" aria-hidden />
+    <div className={`${panel} mx-auto max-w-2xl text-center sm:p-12`}>
+      <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-(--t1-pale) text-(--t1-green)">
+        <Clock className="size-7" aria-hidden />
       </span>
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
-      <div className="mt-3 space-y-3 text-slate-600">{children}</div>
+      <h2 className="mt-6 font-(family-name:--t1-font-serif) text-2xl font-bold tracking-tight text-(--t1-ink) sm:text-3xl">
+        {title}
+      </h2>
+      <div className="mt-3 space-y-3 leading-relaxed text-slate-600">{children}</div>
     </div>
   );
 }
@@ -48,7 +51,7 @@ async function Result({ searchParams }: { searchParams: Search }) {
       </p>
       <p className="text-sm">
         Didn&apos;t pay yet?{" "}
-        <Link href="/pay" className="font-semibold text-teal-800 underline">
+        <Link href="/pay" className="font-semibold text-(--t1-green) underline underline-offset-2 hover:text-(--t1-orange-deep)">
           Go back to payment
         </Link>
       </p>
@@ -58,16 +61,16 @@ async function Result({ searchParams }: { searchParams: Search }) {
 
 export default function PaySuccessPage({ searchParams }: { searchParams: Search }) {
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-16 sm:py-24">
+    <FunnelShell eyebrow="Thank you" title="Confirming your payment" step={1}>
       <Suspense
         fallback={
-          <p className="flex items-center justify-center gap-2 text-sm text-slate-500">
-            <LoaderCircle className="size-4 animate-spin" aria-hidden /> Confirming your payment…
+          <p className={`${panel} mx-auto flex max-w-2xl items-center justify-center gap-2 text-sm text-slate-500`}>
+            <LoaderCircle className="size-4 animate-spin text-(--t1-green)" aria-hidden /> Confirming your payment…
           </p>
         }
       >
         <Result searchParams={searchParams} />
       </Suspense>
-    </div>
+    </FunnelShell>
   );
 }
