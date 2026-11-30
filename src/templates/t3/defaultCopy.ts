@@ -160,7 +160,7 @@ export const T3_DEFAULT_COPY: TemplateCopy = {
         question: "What Tax Docs Should I Provide?",
         answer: [
           `- ${CHECKLIST}`,
-          "- Provide all documents mailed to you which indicate they’re for “Tax Purposes.” **Not all will apply.**",
+          "- Provide all documents mailed to you which indicate they’re for “Tax Purposes.”**Not all will apply.**",
           "",
           ...DEDUCTIONS,
         ].join("\n"),
@@ -218,6 +218,8 @@ export const T3_DEFAULT_COPY: TemplateCopy = {
     promoBadge: "",
     partnerLogoUrl: "/templates/t1/refund-advantage.jpg",
     partnerName: "Refund Advantage",
+    // Template 3 on WordPress shows the current Pathward loan-offer picture instead of offer cards.
+    offersImageUrl: "/templates/wp/2025-12-image-1.png",
     cards: [
       { title: "No-Cost Taxpayer Refund Advance Loans", detail: "Loans of $250, $500, & $1,000" },
       {

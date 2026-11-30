@@ -14,6 +14,10 @@ export interface ContactFormStyle {
   successIcon: string;
   /** Placeholder text per field, matching each template's reference. Omit `phone` to hide that field. */
   labels?: { name: string; email: string; phone?: string; message: string; submit: string };
+  /** Wrapper around the submit button (e.g. "flex justify-end" to right-align it). */
+  buttonRow?: string;
+  /** Leave out the paper-plane icon. */
+  plainButton?: boolean;
 }
 
 const DEFAULT_LABELS = { name: "Full Name", email: "Email Address", phone: "Phone", message: "Message", submit: "Submit" };
@@ -67,6 +71,16 @@ export function ContactForm({ slug, styles }: { slug: string | null; styles: Con
   }
 
   const field = styles.field;
+  const submit = (
+    <button
+      type="submit"
+      disabled={!slug || !token || status === "sending"}
+      className={`${styles.button} w-full disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:px-10`}
+    >
+      {status === "sending" ? "Sending…" : labels.submit}
+      {!styles.plainButton && <Send className="size-4" aria-hidden />}
+    </button>
+  );
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -110,14 +124,7 @@ export function ContactForm({ slug, styles }: { slug: string | null; styles: Con
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={!slug || !token || status === "sending"}
-        className={`${styles.button} w-full disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:px-10`}
-      >
-        {status === "sending" ? "Sending…" : labels.submit}
-        <Send className="size-4" aria-hidden />
-      </button>
+      {styles.buttonRow ? <div className={styles.buttonRow}>{submit}</div> : submit}
     </form>
   );
 }

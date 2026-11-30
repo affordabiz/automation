@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Menu, PlayCircle, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useSiteHeader, visibleButtons } from "../shared/useSiteHeader";
 import type { TemplateProps } from "../types";
 import { btnRed, container, externalProps, isExternal, oswald } from "./theme";
@@ -17,22 +17,24 @@ export function Header({ site, copy }: TemplateProps) {
           scrolled ? "shadow-[0_8px_28px_-14px_rgba(0,0,0,0.35)]" : "shadow-[inset_0_-1px_0_rgba(0,0,0,0.06)]"
         }`}
       >
-        <div className={`${container} flex h-[72px] items-center gap-6 lg:h-[84px] xl:max-w-[1300px]`}>
-          <a
-            href="#home"
-            onClick={(e) => go(e, "#home")}
-            className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--t3-red)"
-          >
-            <Image
-              unoptimized
-              priority
-              src={site.logoUrl}
-              alt={`${site.businessName} logo`}
-              width={170}
-              height={44}
-              className="h-10 w-auto max-w-[9.5rem] object-contain lg:h-11 lg:max-w-[11rem]"
-            />
-          </a>
+        <div className={`${container} flex h-[76px] items-center gap-6 lg:h-[96px] xl:max-w-[1300px]`}>
+          {!copy.look?.hideLogo && (
+            <a
+              href="#home"
+              onClick={(e) => go(e, "#home")}
+              className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--t3-red)"
+            >
+              <Image
+                unoptimized
+                priority
+                src={site.logoUrl}
+                alt={`${site.businessName} logo`}
+                width={170}
+                height={72}
+                className="h-12 w-auto max-w-[10rem] object-contain lg:h-[4.5rem] lg:max-w-[12rem]"
+              />
+            </a>
+          )}
 
           <nav aria-label="Primary" className={`${oswald} hidden items-center gap-5 xl:flex`}>
             {copy.nav.map((l) => {
@@ -66,9 +68,8 @@ export function Header({ site, copy }: TemplateProps) {
                 key={b.url + b.label}
                 href={b.url}
                 {...externalProps(b.url)}
-                className={`${btnRed} min-h-11! px-5! py-2.5! text-xs! max-md:hidden`}
+                className={`${btnRed} min-h-11! px-6! py-2.5! text-[0.8rem]! max-md:hidden`}
               >
-                <PlayCircle className="size-4" aria-hidden />
                 {b.label}
               </a>
             ))}
@@ -79,7 +80,7 @@ export function Header({ site, copy }: TemplateProps) {
               aria-expanded={open}
               aria-controls="t3-mobile-menu"
               aria-label="Open menu"
-              className="grid size-11 place-items-center rounded-md bg-(--t3-blue) text-white transition hover:bg-(--t3-red) xl:hidden"
+              className="grid size-11 place-items-center bg-(--t3-blue) text-white transition hover:bg-(--t3-red) xl:hidden"
             >
               <Menu className="size-5" aria-hidden />
             </button>
@@ -146,7 +147,6 @@ export function Header({ site, copy }: TemplateProps) {
             <div className="mt-auto space-y-3 border-t border-black/5 p-5">
               {buttons.map((b) => (
                 <a key={b.url + b.label} href={b.url} {...externalProps(b.url)} className={`${btnRed} w-full`}>
-                  <PlayCircle className="size-4" aria-hidden />
                   {b.label}
                 </a>
               ))}

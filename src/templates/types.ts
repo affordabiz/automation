@@ -38,6 +38,8 @@ export interface TemplateCopy {
     notes: string[];
     /** Colours a WordPress page gave its hero subtitle button; caps = spaced-out bold capitals (Darker Grotesque). */
     subtitleStyle?: { background: string; color?: string; caps?: boolean };
+    /** Template 3: the two boxes above the booking form, as the WordPress page wrote them (e.g. "Call for Inquiry"). */
+    infoBoxes?: { label: string; value: string }[];
   };
   highlights: string[];
   /** Heading above the highlights list (Template 2 "Why Us?"). */
@@ -98,6 +100,12 @@ export interface TemplateCopy {
     photo?: "overlap" | "panel";
     /** Photo beside the loan disclaimers. */
     loansPhotoUrl?: string;
+    /** Template 3 hero photo width as the WordPress page set it ("150px", "71%" of the column, or "auto" = its own size). */
+    photoWidth?: string;
+    /** Template 3: the WordPress page rounded the hero photo into a circle. */
+    photoRound?: boolean;
+    /** Template 3 hero title size on large screens, in px (WordPress pages used 56–100). */
+    titleSize?: number;
   };
 }
 
