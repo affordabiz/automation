@@ -6,7 +6,6 @@ const msg = { to: { email: "o@x.com", name: "Owner" }, subject: "S", html: "<p>h
 beforeEach(() => {
   vi.stubEnv("BREVO_API_KEY", "key");
   vi.stubEnv("BREVO_SENDER_EMAIL", "noreply@affordabiz.com");
-  vi.stubEnv("BREVO_SENDER_NAME", "Affordabiz");
   vi.stubEnv("BREVO_DRY_RUN", "");
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
@@ -20,10 +19,16 @@ describe("sendEmail", () => {
     expect(url).toBe("https://api.brevo.com/v3/smtp/email");
     expect(init.headers["api-key"]).toBe("key");
     expect(JSON.parse(init.body)).toEqual({
-      sender: { email: "noreply@affordabiz.com", name: "Affordabiz" },
+      sender: { email: "noreply@affordabiz.com", name: "AffordaTax-Biz-in-a-Box" },
       to: [{ email: "o@x.com", name: "Owner" }],
       subject: "S", htmlContent: "<p>h</p>", textContent: "t", replyTo: { email: "v@x.com" },
     });
+  });
+  it("replies go to support unless the message names someone else", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 201 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await sendEmail({ ...msg, replyTo: undefined });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).replyTo).toEqual({ email: "support@taxbizinbox.com", name: "AffordaTax-Biz-in-a-Box" });
   });
   it("returns ok:false on non-2xx", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("bad", { status: 400 })));

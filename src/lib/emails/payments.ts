@@ -1,5 +1,6 @@
+import { BRAND } from "./brand";
 import { escapeHtml } from "./escape";
-import { emailLayout, type EmailContent } from "./layout";
+import { emailLayout, emailText, signOffHtml, signOffText, type EmailContent } from "./layout";
 
 const button = (url: string, label: string) =>
   `<p style="margin:28px 0"><a href="${escapeHtml(url)}" style="background:#F7931E;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">${escapeHtml(label)}</a></p>`;
@@ -24,16 +25,19 @@ ${invoiceHtml}
 <p>If you haven't filled in your webpage details yet, use the button below. Your webpage goes live as soon as you submit the form.</p>
 ${button(p.formUrl, "Fill in your webpage details")}
 <p>Or copy this link: <a href="${escapeHtml(p.formUrl)}" style="color:#0E5A4E">${escapeHtml(p.formUrl)}</a></p>
-<p style="font-size:13px;color:#52606d">This link is personal and works once. Please don't share it.</p>`,
+<p style="font-size:13px;color:#52606d">This link is personal and works once. Please don't share it.</p>
+${signOffHtml}`,
   );
-  const text = `${greeting(p.name)}
+  const text = emailText(`${greeting(p.name)}
 
 Thank you for your payment of ${p.amount} for ${p.productName}.
 ${p.invoiceUrl ? `\nYour invoice: ${p.invoiceUrl}\n` : ""}
 If you haven't filled in your webpage details yet, use this link. Your webpage goes live as soon as you submit the form:
 ${p.formUrl}
 
-This link is personal and works once. Please don't share it.`;
+This link is personal and works once. Please don't share it.
+
+${signOffText}`);
   return { subject: "Payment received — fill in your webpage details", html, text };
 }
 
@@ -52,14 +56,20 @@ export function paymentFailedEmail(p: {
 ${reason}
 <p>Please try again using the new link below. You can use a different card if you need to.</p>
 ${button(p.retryUrl, "Try again")}
-<p>Or copy this link: <a href="${escapeHtml(p.retryUrl)}" style="color:#0E5A4E">${escapeHtml(p.retryUrl)}</a></p>`,
+<p>Or copy this link: <a href="${escapeHtml(p.retryUrl)}" style="color:#0E5A4E">${escapeHtml(p.retryUrl)}</a></p>
+<p>If you need any help, simply reply to this email.</p>
+${signOffHtml}`,
   );
-  const text = `${greeting(p.name)}
+  const text = emailText(`${greeting(p.name)}
 
 We couldn't take your payment of ${p.amount} for ${p.productName}, so you have not been charged.
 ${p.reason ? `\nReason given by your bank or card provider: ${p.reason}\n` : ""}
 Please try again using this new link. You can use a different card if you need to:
-${p.retryUrl}`;
+${p.retryUrl}
+
+If you need any help, simply reply to this email.
+
+${signOffText}`);
   return { subject: "Your payment didn't go through — please try again", html, text };
 }
 
@@ -92,10 +102,10 @@ export function adminPaymentEmail(p: {
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${rows}</table>
 ${button(p.dashboardUrl, "Open payments")}`,
   );
-  const text = `${p.note}
+  const text = emailText(`${p.note}
 
 ${p.details.map(([k, v]) => `${k}: ${v}`).join("\n")}
 
-Open payments: ${p.dashboardUrl}`;
-  return { subject: `[Affordabiz] ${title}`, html, text };
+Open payments: ${p.dashboardUrl}`);
+  return { subject: `[${BRAND.name}] ${title}`, html, text };
 }

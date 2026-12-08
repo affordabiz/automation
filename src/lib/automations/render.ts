@@ -1,5 +1,5 @@
 import { escapeHtml } from "@/lib/emails/escape";
-import { emailLayout, type EmailContent } from "@/lib/emails/layout";
+import { emailLayout, emailText, type EmailContent } from "@/lib/emails/layout";
 import { ruleMatches } from "@/lib/forms/engine";
 import type { FormField, FormValue, LogicRule, SubmissionAnswer } from "@/lib/forms/types";
 import { BUILT_IN_TOKENS } from "./types";
@@ -29,7 +29,7 @@ export function renderSubject(template: string, context: RenderContext): string 
 
 export function automationEmail(subject: string, body: string): EmailContent {
   const safeBody = escapeHtml(body).replace(/\r?\n/g, "<br>");
-  return { subject, html: emailLayout(subject, `<p style="margin:0">${safeBody}</p>`), text: body };
+  return { subject, html: emailLayout(subject, `<p style="margin:0">${safeBody}</p>`), text: emailText(body) };
 }
 
 export function conditionsMatch(

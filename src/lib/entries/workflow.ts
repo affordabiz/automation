@@ -2,6 +2,7 @@ import "server-only";
 import { revalidateTag } from "next/cache";
 import { recordAudit } from "@/lib/admin/audit";
 import { sendEmail } from "@/lib/brevo";
+import { BRAND } from "@/lib/emails/brand";
 import { entryReceivedEmail } from "@/lib/emails/entryStatus";
 import type { EmailContent } from "@/lib/emails/layout";
 import { siteReadyEmail } from "@/lib/emails/siteReady";
@@ -35,7 +36,7 @@ export async function emailClient(
   const replyTo = replyAddress(entry);
   const result = await sendEmail({
     to: { email: entry.email, name: entry.full_name },
-    ...(replyTo ? { replyTo: { email: replyTo, name: "Affordabiz" } } : {}),
+    ...(replyTo ? { replyTo: { email: replyTo, name: BRAND.name } } : {}),
     ...content,
   });
   if (!result.ok) console.error("[entries] client email failed", entry.id, result.error);
@@ -72,7 +73,7 @@ export async function finishNewEntry(entry: Entry): Promise<string | null> {
     entry,
     entryReceivedEmail({ fullName: entry.full_name, businessName: entry.business_name }),
     "We received your request. Our team will review your webpage and email you the link once it's approved.",
-    { name: "Affordabiz" },
+    { name: BRAND.name },
   );
   return null;
 }
@@ -136,7 +137,7 @@ export async function publishEntry(entry: Entry, actor: Actor | null): Promise<P
     entry,
     siteReadyEmail({ fullName: entry.full_name, businessName: entry.business_name, url }),
     `Your webpage is live: ${url}`,
-    { id: actor?.id, name: actor?.fullName ?? "Affordabiz" },
+    { id: actor?.id, name: actor?.fullName ?? BRAND.name },
   );
   return { ok: true, emailStatus };
 }
