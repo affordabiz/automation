@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, EllipsisVertical, FileText, Globe, LoaderCircle, Mail, Search, Trash2, X } from "lucide-react";
+import { ChevronRight, EllipsisVertical, FileText, Globe, LoaderCircle, Mail, Plus, Search, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useOptimistic, useRef, useState, useTransition } from "react";
 import type { ActionState } from "@/lib/admin/actionState";
@@ -400,24 +400,34 @@ export function ClientsWorkspace(props: {
             {rows.length} {rows.length === 1 ? "client" : "clients"}. Review, edit and publish their webpages.
           </p>
         </div>
-        {props.canSetAuto ? (
-          <div className="flex w-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 py-2.5 sm:w-auto">
-            <div>
-              <p id="auto-publish-label" className="text-sm font-semibold">Auto-publish</p>
-              <p className="text-xs text-slate-500">{autoPublish ? "New clients go live instantly" : "Manual review required"}</p>
+        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+          {props.canSetAuto ? (
+            <div className="flex w-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 py-2.5 sm:w-auto">
+              <div>
+                <p id="auto-publish-label" className="text-sm font-semibold">Auto-publish</p>
+                <p className="text-xs text-slate-500">{autoPublish ? "New clients go live instantly" : "Manual review required"}</p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={autoPublish}
+                aria-labelledby="auto-publish-label"
+                onClick={toggleAuto}
+                className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${autoPublish ? "bg-teal-600" : "bg-slate-300"}`}
+              >
+                <span className={`absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform ${autoPublish ? "translate-x-5" : ""}`} />
+              </button>
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={autoPublish}
-              aria-labelledby="auto-publish-label"
-              onClick={toggleAuto}
-              className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${autoPublish ? "bg-teal-600" : "bg-slate-300"}`}
+          ) : null}
+          {props.canReview ? (
+            <Link
+              href="/admin/clients/new"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:w-auto"
             >
-              <span className={`absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform ${autoPublish ? "translate-x-5" : ""}`} />
-            </button>
-          </div>
-        ) : null}
+              <Plus className="size-4" aria-hidden /> Add client
+            </Link>
+          ) : null}
+        </div>
       </header>
 
       <div role="tablist" aria-label="Filter clients by status" className="-mx-1 flex gap-1 overflow-x-auto border-b border-slate-200 px-1">
