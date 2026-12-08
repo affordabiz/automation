@@ -20,7 +20,7 @@ Implementation plan: `docs/superpowers/plans/2026-11-22-affordabiz-site-generato
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET` | sanity.io/manage (datasets `production` and `test`, both public) |
 | `SANITY_API_WRITE_TOKEN` | Sanity API token with Editor rights |
 | `SANITY_REVALIDATE_SECRET` | Any random string. Set the same value on the Sanity webhook. |
-| `BREVO_API_KEY` / `BREVO_SENDER_EMAIL` / `BREVO_SENDER_NAME` | Brevo → SMTP & API. The sender address must be verified. |
+| `BREVO_API_KEY` / `BREVO_SENDER_EMAIL` | Brevo → SMTP & API. The sender address must be verified. The sender name and Reply-To are set in `src/lib/emails/brand.ts`. |
 | `BREVO_DRY_RUN` | `1` logs emails instead of sending them |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile. The defaults are Cloudflare's always-pass test keys. |
 

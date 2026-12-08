@@ -1,3 +1,5 @@
+import { BRAND } from "./emails/brand";
+
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 
 export interface EmailAddress { email: string; name?: string }
@@ -29,12 +31,12 @@ export async function sendEmail(msg: EmailMessage): Promise<SendResult> {
       method: "POST",
       headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
-        sender: { email: senderEmail, name: process.env.BREVO_SENDER_NAME || "Affordabiz" },
+        sender: { email: senderEmail, name: BRAND.name },
         to: [msg.to],
         subject: msg.subject,
         htmlContent: msg.html,
         textContent: msg.text,
-        ...(msg.replyTo ? { replyTo: msg.replyTo } : {}),
+        replyTo: msg.replyTo ?? { email: BRAND.supportEmail, name: BRAND.name },
       }),
     });
     if (!res.ok) return { ok: false, error: `Brevo ${res.status}: ${await res.text()}` };

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/emails/brand";
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { parseOnboarding } from "@/forms/onboarding.schema";
@@ -38,7 +39,7 @@ async function leaveForReview(entry: Entry, payment: Parameters<typeof alertRepl
     entry,
     entryReceivedEmail({ fullName: entry.full_name, businessName: entry.business_name }),
     "We received your request. Our team will finish setting up your webpage and email you the link.",
-    { name: "Affordabiz" },
+    { name: BRAND.name },
   );
   return json({ status: "pending" }, 201);
 }

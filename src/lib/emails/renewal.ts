@@ -1,6 +1,6 @@
 import { formatMoney, PRODUCTS } from "@/lib/payments/products";
 import { escapeHtml } from "./escape";
-import { emailLayout, type EmailContent } from "./layout";
+import { emailLayout, emailText, signOffHtml, signOffText, type EmailContent } from "./layout";
 
 /** Yearly reminder asking a client to renew their webpage through the /pay page. */
 export function renewalEmail(p: { fullName: string; businessName: string; pageUrl: string; payUrl: string }): EmailContent {
@@ -14,7 +14,7 @@ export function renewalEmail(p: { fullName: string; businessName: string; pageUr
   const html = emailLayout(
     "Time to renew your webpage",
     `<p>${escapeHtml(greeting)}</p>
-<p>It's that time of year again. Your personalized webpage for <strong>${escapeHtml(business)}</strong> is due for its yearly renewal.</p>
+<p>Thank you for being a valued client. Your personalized webpage for <strong>${escapeHtml(business)}</strong> is due for its yearly renewal.</p>
 <p>Renewing keeps your page online at <a href="${pageUrl}" style="color:#0E5A4E">${pageUrl}</a> and lets you update your details, logo and photo for the new season.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;width:100%;border:1px solid #D9E6E2;border-radius:10px">
 <tr><td style="padding:16px 18px">
@@ -23,12 +23,13 @@ export function renewalEmail(p: { fullName: string; businessName: string; pageUr
 </td></tr></table>
 <p style="margin:28px 0"><a href="${payUrl}" style="background:#F7931E;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">Renew my webpage</a></p>
 <p>Or copy this link: <a href="${payUrl}" style="color:#0E5A4E">${payUrl}</a></p>
-<p style="font-size:13px;color:#52606d">Want a new template instead? You can choose that option on the same page. Questions? Just reply to this email.</p>`,
+<p style="font-size:13px;color:#52606d">Want a new template instead? You can choose that option on the same page. Questions? Just reply to this email.</p>
+${signOffHtml}`,
   );
 
-  const text = `${greeting}
+  const text = emailText(`${greeting}
 
-It's that time of year again. Your personalized webpage for ${business} is due for its yearly renewal.
+Thank you for being a valued client. Your personalized webpage for ${business} is due for its yearly renewal.
 
 Renewing keeps your page online at ${p.pageUrl} and lets you update your details, logo and photo for the new season.
 
@@ -36,7 +37,9 @@ Renewal (same template as last year): ${price} for one year
 
 Renew here: ${p.payUrl}
 
-Want a new template instead? You can choose that option on the same page. Questions? Just reply to this email.`;
+Want a new template instead? You can choose that option on the same page. Questions? Just reply to this email.
+
+${signOffText}`);
 
   return { subject: `Time to renew your webpage — ${business}`, html, text };
 }

@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     ];
   },
   /* config options here */
+  experimental: {
+    // Admin forms upload a logo and photo through Server Actions (the default limit is 1 MB).
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
