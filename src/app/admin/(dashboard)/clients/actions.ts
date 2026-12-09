@@ -9,6 +9,7 @@ import { recordAudit } from "@/lib/admin/audit";
 import { requirePermission } from "@/lib/admin/auth";
 import { entryMessageEmail } from "@/lib/emails/entryStatus";
 import { renewalEmail } from "@/lib/emails/renewal";
+import { firstPackageOfKind } from "@/lib/payments/packages";
 import { siteBase, siteUrl } from "@/lib/siteUrl";
 import {
   getEntry,
@@ -378,6 +379,7 @@ export async function sendRenewalEmailsAction(ids: string[]): Promise<ActionStat
   }
 
   const payUrl = `${siteBase()}/pay?product=renew`;
+  const priceCents = (await firstPackageOfKind("renew"))?.amountCents;
   let sent = 0;
   let dryRun = 0;
   let failed = 0;
@@ -391,7 +393,7 @@ export async function sendRenewalEmailsAction(ids: string[]): Promise<ActionStat
     const pageUrl = siteUrl(entry.slug);
     const status = await emailClient(
       entry,
-      renewalEmail({ fullName: entry.full_name, businessName: entry.business_name, pageUrl, payUrl }),
+      renewalEmail({ fullName: entry.full_name, businessName: entry.business_name, pageUrl, payUrl, priceCents }),
       `Renewal reminder sent. Renew here: ${payUrl}`,
       { id: actor.id, name: actor.fullName },
     );

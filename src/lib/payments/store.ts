@@ -5,6 +5,9 @@ import type { PaymentStatus, ProductKey } from "./products";
 export interface Payment {
   id: string;
   product: ProductKey;
+  /** Name of what was bought, as it was when the payment was created. */
+  product_name: string | null;
+  link_id: string | null;
   amount_cents: number;
   currency: string;
   status: PaymentStatus;
@@ -33,15 +36,27 @@ export interface Payment {
 }
 
 const COLUMNS =
-  "id,product,amount_cents,currency,status,email,customer_name,stripe_session_id,stripe_payment_intent_id,stripe_customer_id,stripe_invoice_id,invoice_url,invoice_pdf,livemode,failure_reason,failed_attempts,failure_notified_at,access_token,access_email_sent_at,entry_id,previous_entry_id,used_at,paid_at,amount_refunded_cents,refunded_at,disputed_at,created_at";
+  "id,product,product_name,link_id,amount_cents,currency,status,email,customer_name,stripe_session_id,stripe_payment_intent_id,stripe_customer_id,stripe_invoice_id,invoice_url,invoice_pdf,livemode,failure_reason,failed_attempts,failure_notified_at,access_token,access_email_sent_at,entry_id,previous_entry_id,used_at,paid_at,amount_refunded_cents,refunded_at,disputed_at,created_at";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (value: unknown): value is string => typeof value === "string" && UUID.test(value);
 
-export async function createPayment(input: { product: ProductKey; amountCents: number; currency: string }): Promise<Payment> {
+export async function createPayment(input: {
+  product: ProductKey;
+  productName: string;
+  linkId: string | null;
+  amountCents: number;
+  currency: string;
+}): Promise<Payment> {
   const { data, error } = await serviceClient()
     .from("payments")
-    .insert({ product: input.product, amount_cents: input.amountCents, currency: input.currency })
+    .insert({
+      product: input.product,
+      product_name: input.productName,
+      link_id: input.linkId,
+      amount_cents: input.amountCents,
+      currency: input.currency,
+    })
     .select(COLUMNS)
     .single<Payment>();
   if (error) throw new Error(`Could not create payment: ${error.message}`);
@@ -111,6 +126,7 @@ export async function listPayments(limit = 500): Promise<Payment[]> {
   const { data, error } = await serviceClient()
     .from("payments")
     .select(COLUMNS)
+    .eq("livemode", true) // test-mode payments are kept in the database but hidden from the dashboard
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw new Error(`Could not load payments: ${error.message}`);
@@ -135,6 +151,7 @@ export async function countFailedPayments(): Promise<number> {
   const { data, error } = await serviceClient()
     .from("payments")
     .select("email,status,created_at")
+    .eq("livemode", true)
     .in("status", ["failed", "paid", "refunded", "disputed"])
     .order("created_at", { ascending: false })
     .limit(2000);

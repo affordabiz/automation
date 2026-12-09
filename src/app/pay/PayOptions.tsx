@@ -3,24 +3,38 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, CircleAlert, CreditCard, LoaderCircle, Lock, Mail, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { funnelBtn, funnelInput, panel } from "@/components/site/FunnelShell";
-import { formatMoney, PRODUCT_LIST, PRODUCTS, type ProductKey } from "@/lib/payments/products";
+import { formatMoney, type ProductKey } from "@/lib/payments/products";
+
+/** The parts of a package the public pay page needs. */
+export interface PackageCard {
+  id: string;
+  kind: ProductKey;
+  title: string;
+  summary: string;
+  amountCents: number;
+}
 
 const ICONS: Record<ProductKey, typeof RefreshCw> = { renew: RefreshCw, new: Sparkles };
-const LABELS: Record<ProductKey, { tag: string; title: string }> = {
-  renew: { tag: "Returning clients", title: "Renew my webpage" },
-  new: { tag: "New or new look", title: "New webpage" },
-};
+const TAGS: Record<ProductKey, string> = { renew: "Returning clients", new: "New or new look" };
 const POINTS: Record<ProductKey, string[]> = {
   renew: ["Same template as last year", "Update your details, logo and photo", "Keep your web address"],
   new: ["Choose any template", "A brand-new webpage, or a new look for yours", "Pick a new web address if you like"],
 };
 
-export function PayOptions({ initialProduct, notice }: { initialProduct: ProductKey | null; notice?: string }) {
-  const [product, setProduct] = useState<ProductKey | null>(initialProduct);
+export function PayOptions({
+  packages,
+  initialPackageId,
+  notice,
+}: {
+  packages: PackageCard[];
+  initialPackageId: string | null;
+  notice?: string;
+}) {
+  const [product, setProduct] = useState<string | null>(initialPackageId);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const chosen = product ? PRODUCTS[product] : null;
+  const chosen = packages.find((p) => p.id === product) ?? null;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -31,7 +45,7 @@ export function PayOptions({ initialProduct, notice }: { initialProduct: Product
       const res = await fetch("/api/payments/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ product, email }),
+        body: JSON.stringify({ package: product, email }),
       });
       const body = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (res.ok && body.url) {
@@ -62,12 +76,12 @@ export function PayOptions({ initialProduct, notice }: { initialProduct: Product
             Choose your webpage
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {PRODUCT_LIST.map((p) => {
-              const Icon = ICONS[p.key];
-              const selected = product === p.key;
+            {packages.map((p) => {
+              const Icon = ICONS[p.kind];
+              const selected = product === p.id;
               return (
                 <label
-                  key={p.key}
+                  key={p.id}
                   className={`relative flex cursor-pointer flex-col rounded-2xl p-5 transition duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--t1-green) sm:p-6 ${
                     selected
                       ? "bg-(--t1-pale)/60 ring-2 ring-(--t1-green)"
@@ -77,9 +91,9 @@ export function PayOptions({ initialProduct, notice }: { initialProduct: Product
                   <input
                     type="radio"
                     name="product"
-                    value={p.key}
+                    value={p.id}
                     checked={selected}
-                    onChange={() => setProduct(p.key)}
+                    onChange={() => setProduct(p.id)}
                     className="sr-only"
                   />
                   <span className="flex items-start justify-between gap-4">
@@ -95,18 +109,19 @@ export function PayOptions({ initialProduct, notice }: { initialProduct: Product
                       {selected && <Check className="size-3.5" strokeWidth={3} />}
                     </span>
                   </span>
-                  <span className="mt-5 text-xs font-bold tracking-widest text-(--t1-green) uppercase">{LABELS[p.key].tag}</span>
+                  <span className="mt-5 text-xs font-bold tracking-widest text-(--t1-green) uppercase">{TAGS[p.kind]}</span>
                   <span className="mt-1 font-(family-name:--t1-font-serif) text-lg font-bold text-(--t1-ink)">
-                    {LABELS[p.key].title}
+                    {p.title}
                   </span>
+                  {p.summary && <span className="mt-1 text-sm text-slate-600">{p.summary}</span>}
                   <span className="mt-3 flex items-baseline gap-1.5">
                     <span className="text-4xl font-bold tracking-tight text-(--t1-ink)">
-                      {formatMoney(p.amountCents, p.currency)}
+                      {formatMoney(p.amountCents)}
                     </span>
                     <span className="text-sm font-medium text-slate-500">USD · one-time</span>
                   </span>
                   <ul className="mt-5 space-y-2.5 border-t border-slate-200/80 pt-5 text-sm text-slate-600">
-                    {POINTS[p.key].map((point) => (
+                    {POINTS[p.kind].map((point) => (
                       <li key={point} className="flex gap-2.5">
                         <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-(--t1-green)/10 text-(--t1-green)">
                           <Check className="size-3" strokeWidth={3} aria-hidden />
@@ -148,13 +163,13 @@ export function PayOptions({ initialProduct, notice }: { initialProduct: Product
         {chosen ? (
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
-              <dt className="text-slate-600">{LABELS[chosen.key].title}</dt>
-              <dd className="font-semibold text-slate-900">{formatMoney(chosen.amountCents, chosen.currency)}</dd>
+              <dt className="text-slate-600">{chosen.title}</dt>
+              <dd className="font-semibold text-slate-900">{formatMoney(chosen.amountCents)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
               <dt className="font-semibold text-(--t1-ink)">Total</dt>
               <dd className="text-2xl font-bold text-(--t1-ink)">
-                {formatMoney(chosen.amountCents, chosen.currency)}
+                {formatMoney(chosen.amountCents)}
               </dd>
             </div>
           </dl>

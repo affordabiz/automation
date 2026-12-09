@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/admin/data";
 import { hasPermission } from "@/lib/admin/permissions";
 import { ENTRY_TABS, type EntryStatus } from "@/lib/entries/mapping";
 import { getAutoPublish, listEntryRows } from "@/lib/entries/store";
+import { firstPackageOfKind } from "@/lib/payments/packages";
 import { siteBase } from "@/lib/siteUrl";
 import { ClientsWorkspace } from "./ClientsWorkspace";
 
@@ -13,7 +14,11 @@ export default async function EntriesPage({ searchParams }: { searchParams: Prom
   const { status: requested } = await searchParams;
   const actor = await requirePermission("entries.view");
   const canSetAuto = hasPermission(actor, "settings.manage");
-  const [rows, autoPublish] = await Promise.all([listEntryRows(), canSetAuto ? getAutoPublish() : false]);
+  const [rows, autoPublish, renewPackage] = await Promise.all([
+    listEntryRows(),
+    canSetAuto ? getAutoPublish() : false,
+    firstPackageOfKind("renew"),
+  ]);
   const initialStatus: EntryStatus = ENTRY_TABS.includes(requested as EntryStatus) ? (requested as EntryStatus) : "pending";
 
   return (
@@ -25,6 +30,7 @@ export default async function EntriesPage({ searchParams }: { searchParams: Prom
       canReview={hasPermission(actor, "entries.review")}
       canDelete={hasPermission(actor, "entries.delete")}
       siteBase={siteBase()}
+      renewPriceCents={renewPackage?.amountCents}
     />
   );
 }

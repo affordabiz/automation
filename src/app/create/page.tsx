@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { ArrowRight, CircleCheck, CreditCard, ExternalLink, LoaderCircle } from "lucide-react";
 import { FunnelShell, funnelBtn, panel } from "@/components/site/FunnelShell";
 import { ownPages, resolveAccess } from "@/lib/payments/access";
-import { PRODUCTS } from "@/lib/payments/products";
+import { paymentName } from "@/lib/payments/products";
 import { siteBase, siteUrl } from "@/lib/siteUrl";
 import { OnboardingForm } from "./OnboardingForm";
 
@@ -57,7 +57,7 @@ async function Content({ searchParams }: { searchParams: Search }) {
       return (
         <Notice title="Your payment isn't complete">
           <p>We haven&apos;t received your payment yet, so this form is locked. You can try paying again below.</p>
-          {payButton(`/pay?product=${access.payment.product}`, "Try payment again")}
+          {payButton(retryPath(access.payment), "Try payment again")}
         </Notice>
       );
     case "revoked":
@@ -96,7 +96,7 @@ async function Content({ searchParams }: { searchParams: Search }) {
               <CircleCheck className="size-4" aria-hidden />
             </span>
             <span className="pt-0.5">
-              Payment received for <strong>{PRODUCTS[payment.product].name}</strong>. Your invoice is on its way to{" "}
+              Payment received for <strong>{paymentName(payment)}</strong>. Your invoice is on its way to{" "}
               {payment.email ?? "your email"}.
             </span>
           </p>
@@ -112,6 +112,9 @@ async function Content({ searchParams }: { searchParams: Search }) {
     }
   }
 }
+
+const retryPath = (p: { product: string; link_id: string | null }) =>
+  p.link_id ? `/pay/link/${p.link_id}` : `/pay?product=${p.product}`;
 
 export default function CreatePage({ searchParams }: { searchParams: Search }) {
   return (

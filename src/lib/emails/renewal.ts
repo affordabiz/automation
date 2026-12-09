@@ -3,8 +3,8 @@ import { escapeHtml } from "./escape";
 import { emailLayout, emailText, signOffHtml, signOffText, type EmailContent } from "./layout";
 
 /** Yearly reminder asking a client to renew their webpage through the /pay page. */
-export function renewalEmail(p: { fullName: string; businessName: string; pageUrl: string; payUrl: string }): EmailContent {
-  const price = formatMoney(PRODUCTS.renew.amountCents);
+export function renewalEmail(p: { fullName: string; businessName: string; pageUrl: string; payUrl: string; priceCents?: number }): EmailContent {
+  const price = formatMoney(p.priceCents ?? PRODUCTS.renew.amountCents);
   const name = p.fullName.trim();
   const greeting = name ? `Hi ${name},` : "Hi,";
   const business = p.businessName.trim() || "your business";

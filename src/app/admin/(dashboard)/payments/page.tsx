@@ -8,9 +8,10 @@ import {
   formatMoney,
   PAYMENT_STATUS_LABELS,
   PAYMENT_STATUSES,
-  PRODUCTS,
+  paymentName,
   type PaymentStatus,
 } from "@/lib/payments/products";
+import { PaymentsTabs } from "./PaymentsTabs";
 import { isResolvedFailure, listPayments, type Payment } from "@/lib/payments/store";
 
 export const metadata: Metadata = { title: "Payments" };
@@ -43,6 +44,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const { status: requested } = await searchParams;
   const actor = await requirePermission("payments.view");
   const canOpenEntry = hasPermission(actor, "entries.view");
+  const canManage = hasPermission(actor, "payments.manage");
   const all = await listPayments();
   const filter = PAYMENT_STATUSES.includes(requested as PaymentStatus) ? (requested as PaymentStatus) : null;
   const rows = filter ? all.filter((p) => p.status === filter) : all;
@@ -73,6 +75,8 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           payments take their webpage offline.
         </p>
       </header>
+
+      <PaymentsTabs current="payments" canManage={canManage} />
 
       <dl className="grid grid-cols-2 divide-slate-200 rounded-xl border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x">
         <Stat label="Collected" value={formatMoney(collected)} />
@@ -122,7 +126,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                     <p className="font-medium">{p.customer_name ?? "—"}</p>
                     <p className="text-slate-500">{p.email ?? "No email yet"}</p>
                   </td>
-                  <td className="px-4 py-3 text-slate-700" title={PRODUCTS[p.product].name}>{SHORT_PRODUCT[p.product]}</td>
+                  <td className="px-4 py-3 text-slate-700" title={paymentName(p)}>{p.product_name ?? SHORT_PRODUCT[p.product]}</td>
                   <td className="whitespace-nowrap px-4 py-3 font-medium">
                     {formatMoney(p.amount_cents, p.currency)}
                     {p.amount_refunded_cents > 0 ? (

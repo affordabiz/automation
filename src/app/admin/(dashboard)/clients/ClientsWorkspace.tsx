@@ -23,7 +23,7 @@ function matches(row: Row, terms: string[]): boolean {
 type SourceFilter = "all" | "wordpress" | "new";
 const SOURCE_FILTERS: { key: SourceFilter; label: string }[] = [
   { key: "all", label: "All sources" },
-  { key: "wordpress", label: "From WordPress" },
+  { key: "wordpress", label: "Imported" },
   { key: "new", label: "New sign-ups" },
 ];
 const matchesSource = (row: Row, filter: SourceFilter) =>
@@ -54,7 +54,7 @@ function Thumb({ url, label, rounded }: { url: string | null; label: string; rou
 
 function SourceTag({ source }: { source: Row["source"] }) {
   return source === "wordpress" ? (
-    <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700">WordPress</span>
+    <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700">Imported</span>
   ) : (
     <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">Sign-up</span>
   );
@@ -225,11 +225,13 @@ function DeleteDialog({ count, onCancel, onConfirm }: { count: number; onCancel:
 function RenewalDialog({
   rows,
   siteBase,
+  renewPriceCents,
   onCancel,
   onConfirm,
 }: {
   rows: Row[];
   siteBase: string;
+  renewPriceCents?: number;
   onCancel: () => void;
   onConfirm: () => void;
 }) {
@@ -249,6 +251,7 @@ function RenewalDialog({
     businessName: sample?.business_name ?? "",
     pageUrl: `${siteBase}/${sample?.slug ?? ""}`,
     payUrl: `${siteBase}/pay?product=renew`,
+    priceCents: renewPriceCents,
   });
   const missing = rows.length - withEmail.length;
   return (
@@ -307,6 +310,7 @@ export function ClientsWorkspace(props: {
   canReview: boolean;
   canDelete: boolean;
   siteBase: string;
+  renewPriceCents?: number;
 }) {
   const [rows, applyOptimistic] = useOptimistic(props.rows, applyOperation);
   const [autoPublish, setOptimisticAuto] = useOptimistic(props.autoPublish);
@@ -664,6 +668,7 @@ export function ClientsWorkspace(props: {
         <RenewalDialog
           rows={renewalRows}
           siteBase={props.siteBase}
+          renewPriceCents={props.renewPriceCents}
           onCancel={() => setRenewalRows(null)}
           onConfirm={() => {
             const ids = renewalRows.filter((r) => r.email).map((r) => r.id);

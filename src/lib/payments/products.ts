@@ -48,3 +48,6 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   refunded: "Refunded",
   disputed: "Disputed",
 };
+
+/** What to call a payment in emails and screens; older payments have no stored name. */
+export const paymentName = (p: { product: ProductKey; product_name: string | null }) => p.product_name ?? PRODUCTS[p.product].name;

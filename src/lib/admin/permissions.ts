@@ -25,7 +25,10 @@ export const PERMISSION_GROUPS = [
   },
   {
     feature: "Payments",
-    permissions: [{ key: "payments.view", label: "View payments" }],
+    permissions: [
+      { key: "payments.view", label: "View payments" },
+      { key: "payments.manage", label: "Create payment links and change prices" },
+    ],
   },
   {
     feature: "Automations",

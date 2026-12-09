@@ -6,7 +6,6 @@ import { formatDate } from "@/lib/admin/data";
 import { hasPermission } from "@/lib/admin/permissions";
 import { entryImages, getEntry, listContactMessages, listEntryMessages } from "@/lib/entries/store";
 import { replyAddress } from "@/lib/entries/workflow";
-import { wordpressPageUrl } from "@/lib/wordpressArchive";
 import { TEMPLATE_CATALOG } from "@/templates/catalog";
 import { Conversation } from "./Conversation";
 import { EntryDetail } from "./EntryDetail";
@@ -44,7 +43,6 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
           slug: entry.slug,
           templateNumber: entry.template_number,
           submitted: formatDate(entry.created_at),
-          wordpressUrl: entry.wordpress_id ? wordpressPageUrl(entry.wordpress_id) : null,
         }}
         images={images}
         templates={TEMPLATE_CATALOG.filter((t) => t.status === "live" || t.number === entry.template_number).map((t) => ({

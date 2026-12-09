@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, ExternalLink, Eye, Globe, LoaderCircle, Pencil, X } from "lucide-react";
+import { ArrowLeft, Check, Eye, Globe, LoaderCircle, Pencil, X } from "lucide-react";
 import Link from "next/link";
 import { startTransition as startFormTransition, useActionState, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import type { ActionState } from "@/lib/admin/actionState";
@@ -24,8 +24,6 @@ interface EntryView {
   slug: string;
   templateNumber: number;
   submitted: string;
-  /** Original page on the WordPress archive, for clients copied from it. */
-  wordpressUrl: string | null;
 }
 
 interface Enquiry {
@@ -232,17 +230,6 @@ export function EntryDetail({
                   <Field label="Template" value={`Template ${entry.templateNumber}`} />
                   {entry.openHours ? <Field label="Open hours" value={entry.openHours} /> : null}
                 </dl>
-                {entry.wordpressUrl ? (
-                  <a
-                    href={entry.wordpressUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:underline"
-                  >
-                    View the original page on WordPress
-                    <ExternalLink className="size-3.5" aria-hidden />
-                  </a>
-                ) : null}
               </section>
 
               <section className="rounded-2xl border border-slate-200 bg-white p-5">

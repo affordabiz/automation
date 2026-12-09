@@ -6,7 +6,8 @@ import { sendEmail } from "@/lib/brevo";
 import { adminPaymentEmail, paymentFailedEmail, paymentReceivedEmail, type AdminPaymentAlert } from "@/lib/emails/payments";
 import { siteBase } from "@/lib/siteUrl";
 import { serviceClient } from "@/lib/supabase/service";
-import { formatMoney, PRODUCTS, type ProductKey } from "./products";
+import { formatMoney, paymentName, type ProductKey } from "./products";
+import type { Sellable } from "./packages";
 import { stripe } from "./stripe";
 import {
   adminRecipients,
@@ -24,14 +25,22 @@ import {
 const CHECKOUT_LIFETIME_SECONDS = 60 * 60;
 
 export const formUrl = (p: Pick<Payment, "access_token">) => `${siteBase()}/create?access=${p.access_token}`;
-export const retryUrl = (product: ProductKey) => `${siteBase()}/pay?product=${product}`;
+export const retryUrl = (p: { product: ProductKey; link_id?: string | null }) =>
+  p.link_id ? `${siteBase()}/pay/link/${p.link_id}` : `${siteBase()}/pay?product=${p.product}`;
 const dashboardUrl = () => `${siteBase()}/admin/payments`;
 const amountOf = (p: Pick<Payment, "amount_cents" | "currency">) => formatMoney(p.amount_cents, p.currency);
 const idOf = (value: string | { id: string } | null | undefined) => (typeof value === "string" ? value : (value?.id ?? null));
 
-export async function startCheckout(product: ProductKey, email?: string | null): Promise<string> {
-  const item = PRODUCTS[product];
-  const payment = await createPayment({ product, amountCents: item.amountCents, currency: item.currency });
+export async function startCheckout(item: Sellable, email?: string | null): Promise<string> {
+  const product = item.kind;
+  const currency = "usd";
+  const payment = await createPayment({
+    product,
+    productName: item.name,
+    linkId: item.linkId,
+    amountCents: item.amountCents,
+    currency,
+  });
   const metadata = { payment_id: payment.id, product };
   const session = await stripe().checkout.sessions.create(
     {
@@ -44,9 +53,9 @@ export async function startCheckout(product: ProductKey, email?: string | null):
         {
           quantity: 1,
           price_data: {
-            currency: item.currency,
+            currency,
             unit_amount: item.amountCents,
-            product_data: { name: item.name, description: item.summary },
+            product_data: { name: item.name, ...(item.summary ? { description: item.summary } : {}) },
           },
         },
       ],
@@ -58,7 +67,7 @@ export async function startCheckout(product: ProductKey, email?: string | null):
       metadata,
       expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_LIFETIME_SECONDS,
       success_url: `${siteBase()}/pay/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteBase()}/pay?product=${product}&cancelled=1`,
+      cancel_url: item.linkId ? `${siteBase()}/pay/link/${item.linkId}?cancelled=1` : `${siteBase()}/pay?product=${product}&cancelled=1`,
     },
     { idempotencyKey: `checkout-${payment.id}` },
   );
@@ -140,7 +149,7 @@ async function sendAccessEmail(payment: Payment): Promise<void> {
     to: { email: payment.email, ...(payment.customer_name ? { name: payment.customer_name } : {}) },
     ...paymentReceivedEmail({
       name: payment.customer_name,
-      productName: PRODUCTS[payment.product].name,
+      productName: paymentName(payment),
       amount: amountOf(payment),
       formUrl: formUrl(payment),
       invoiceUrl: payment.invoice_url,
@@ -160,7 +169,7 @@ async function alertAdmins(kind: AdminPaymentAlert, payment: Payment, note: stri
   }
   const details: [string, string][] = [
     ["Client", [payment.customer_name, payment.email].filter(Boolean).join(" — ") || "Unknown"],
-    ["Product", PRODUCTS[payment.product].name],
+    ["Product", paymentName(payment)],
     ["Amount", amountOf(payment)],
     ...extra,
     ["Stripe payment", payment.stripe_payment_intent_id ?? payment.stripe_session_id ?? "—"],
@@ -206,10 +215,10 @@ export async function notifyFailure(payment: Payment): Promise<void> {
       to: { email: payment.email, ...(payment.customer_name ? { name: payment.customer_name } : {}) },
       ...paymentFailedEmail({
         name: payment.customer_name,
-        productName: PRODUCTS[payment.product].name,
+        productName: paymentName(payment),
         amount: amountOf(payment),
         reason: payment.failure_reason,
-        retryUrl: retryUrl(payment.product),
+        retryUrl: retryUrl(payment),
       }),
     });
     if (!result.ok) console.error("[payments] failure email failed", payment.id, result.error);
