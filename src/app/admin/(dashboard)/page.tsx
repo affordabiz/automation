@@ -5,11 +5,9 @@ import { requireMember } from "@/lib/admin/auth";
 import { hasPermission } from "@/lib/admin/permissions";
 import { countEntries } from "@/lib/entries/store";
 import { formatMoney } from "@/lib/payments/products";
-import { listPayments, type Payment } from "@/lib/payments/store";
+import { paymentStatsForMonth } from "@/lib/payments/store";
 
 export const metadata: Metadata = { title: "Overview" };
-
-const net = (p: Payment) => p.amount_cents - p.amount_refunded_cents;
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -20,18 +18,6 @@ function recentMonths(): { key: string; label: string }[] {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
     return { key: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`, label: `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}` };
   });
-}
-
-function paymentStats(all: Payment[], month: string) {
-  const paid = all.filter((p) => p.status === "paid" && p.livemode);
-  const when = (p: Payment) => p.paid_at ?? p.created_at;
-  const inRange = month === "all" ? paid : paid.filter((p) => when(p).startsWith(month));
-  return {
-    total: inRange.reduce((s, p) => s + net(p), 0),
-    count: inRange.length,
-    renewals: inRange.filter((p) => p.product === "renew").length,
-    newPages: inRange.filter((p) => p.product === "new").length,
-  };
 }
 
 export default async function OverviewPage({ searchParams }: { searchParams: Promise<{ denied?: string; month?: string }> }) {
@@ -47,7 +33,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
     canSeeClients ? countEntries("approved") : null,
     canSeeClients ? countEntries("pending") : null,
     canSeeClients ? countEntries("draft") : null,
-    canSeePayments ? listPayments(5000).then((all) => paymentStats(all, month)).catch(() => null) : null,
+    canSeePayments ? paymentStatsForMonth(month).catch(() => null) : null,
   ]);
 
   return (

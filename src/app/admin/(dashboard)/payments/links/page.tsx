@@ -4,7 +4,7 @@ import { requirePermission } from "@/lib/admin/auth";
 import { formatDate } from "@/lib/admin/data";
 import { listLinks, listPackages } from "@/lib/payments/packages";
 import { formatMoney } from "@/lib/payments/products";
-import { listPayments } from "@/lib/payments/store";
+import { paidCountsByLink } from "@/lib/payments/store";
 import { siteBase } from "@/lib/siteUrl";
 import { SubmitButton } from "@/app/admin/_components/forms";
 import { setLinkActiveAction } from "../actions";
@@ -16,9 +16,7 @@ export const metadata: Metadata = { title: "Payment links" };
 
 export default async function PaymentLinksPage() {
   await requirePermission("payments.manage");
-  const [links, packages, payments] = await Promise.all([listLinks(), listPackages({ activeOnly: true }), listPayments(5000)]);
-  const paidByLink = new Map<string, number>();
-  for (const p of payments) if (p.link_id && p.status === "paid") paidByLink.set(p.link_id, (paidByLink.get(p.link_id) ?? 0) + 1);
+  const [links, packages, paidByLink] = await Promise.all([listLinks(), listPackages({ activeOnly: true }), paidCountsByLink()]);
   const base = siteBase();
 
   return (

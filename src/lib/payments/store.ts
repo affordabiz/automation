@@ -133,6 +133,53 @@ export async function listPayments(limit = 500): Promise<Payment[]> {
   return (data ?? []) as Payment[];
 }
 
+export interface PaymentStats {
+  total: number;
+  count: number;
+  renewals: number;
+  newPages: number;
+}
+
+/** Live paid payments for the Overview, computed from five narrow columns instead of 5000 full rows. */
+export async function paymentStatsForMonth(month: string): Promise<PaymentStats> {
+  let query = serviceClient()
+    .from("payments")
+    .select("product,amount_cents,amount_refunded_cents")
+    .eq("livemode", true)
+    .eq("status", "paid");
+  if (month !== "all") {
+    const [y, m] = month.split("-").map(Number);
+    const from = new Date(Date.UTC(y, m - 1, 1)).toISOString();
+    const to = new Date(Date.UTC(y, m, 1)).toISOString();
+    // A payment counts in the month it was paid, or was created when no paid date was stored.
+    query = query.or(`and(paid_at.gte.${from},paid_at.lt.${to}),and(paid_at.is.null,created_at.gte.${from},created_at.lt.${to})`);
+  }
+  const { data, error } = await query.limit(20000);
+  if (error) throw new Error(`Could not load payment totals: ${error.message}`);
+  const rows = (data ?? []) as Pick<Payment, "product" | "amount_cents" | "amount_refunded_cents">[];
+  return {
+    total: rows.reduce((sum, p) => sum + p.amount_cents - p.amount_refunded_cents, 0),
+    count: rows.length,
+    renewals: rows.filter((p) => p.product === "renew").length,
+    newPages: rows.filter((p) => p.product === "new").length,
+  };
+}
+
+/** How many paid payments each payment link has, without loading whole payment rows. */
+export async function paidCountsByLink(): Promise<Map<string, number>> {
+  const { data, error } = await serviceClient()
+    .from("payments")
+    .select("link_id")
+    .eq("livemode", true)
+    .eq("status", "paid")
+    .not("link_id", "is", null)
+    .limit(20000);
+  if (error) throw new Error(`Could not load link payments: ${error.message}`);
+  const counts = new Map<string, number>();
+  for (const row of (data ?? []) as { link_id: string }[]) counts.set(row.link_id, (counts.get(row.link_id) ?? 0) + 1);
+  return counts;
+}
+
 /** A failed payment is resolved once the same email pays successfully afterwards. */
 export function isResolvedFailure(
   failed: Pick<Payment, "email" | "created_at">,
