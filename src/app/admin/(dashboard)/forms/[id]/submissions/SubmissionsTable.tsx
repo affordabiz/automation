@@ -37,7 +37,7 @@ function DetailDrawer({ row, canOpenEntry, onClose }: { row: Row; canOpenEntry: 
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
             <h2 id="response-title" className="font-semibold">Response</h2>
-            <p className="text-xs text-slate-500">{row.dateLabel} UTC · via {row.source === "embed" ? "embed" : "public link"}</p>
+            <p className="text-xs text-slate-500">{row.dateLabel} · via {row.source === "embed" ? "embed" : "public link"}</p>
           </div>
           <button type="button" autoFocus aria-label="Close" onClick={onClose} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">
             <X className="size-5" aria-hidden />
@@ -184,7 +184,7 @@ export function SubmissionsTable({ formId, rows: serverRows, canDelete, canOpenE
                 ))}
                 <td className="whitespace-nowrap px-3 py-3 text-slate-600">{row.dateLabel.split(",").slice(0, 2).join(",")}</td>
                 <td className="py-3 pr-4 text-right">
-                  <button type="button" onClick={() => setOpenId(row.id)} className="rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-teal-800">View</button>
+                  <button type="button" onClick={() => setOpenId(row.id)} className="rounded-lg bg-[#5DE5F0] px-3 py-1.5 text-sm font-semibold text-slate-900 transition hover:bg-[#38c9d6]">View</button>
                 </td>
               </tr>
             ))}

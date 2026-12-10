@@ -75,7 +75,7 @@ function ReviewLink({ id, status, className = "" }: { id: string; status: EntryS
       onMouseEnter={() => setIntent(true)}
       onFocus={() => setIntent(true)}
       onTouchStart={() => setIntent(true)}
-      className={`inline-flex items-center justify-center gap-1 rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${className}`}
+      className={`inline-flex items-center justify-center gap-1 rounded-lg bg-[#5DE5F0] px-3.5 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#38c9d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${className}`}
     >
       {status === "pending" ? "Review" : "Open"}
       <ChevronRight className="size-4" aria-hidden />
@@ -292,7 +292,7 @@ function RenewalDialog({
             type="button"
             disabled={withEmail.length === 0}
             onClick={onConfirm}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#5DE5F0] px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-[#38c9d6] disabled:opacity-50"
           >
             <Mail className="size-4" aria-hidden /> Send to {withEmail.length}
           </button>
@@ -426,7 +426,7 @@ export function ClientsWorkspace(props: {
           {props.canReview ? (
             <Link
               href="/admin/clients/new"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#5DE5F0] px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#38c9d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:w-auto"
             >
               <Plus className="size-4" aria-hidden /> Add client
             </Link>

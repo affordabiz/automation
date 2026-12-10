@@ -345,7 +345,7 @@ export function AutomationEditor(props: {
             <button type="button" onClick={runSave} disabled={pending || !dirty} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 sm:flex-none">
               {pending ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Save className="size-4" aria-hidden />} Save
             </button>
-            <button type="button" onClick={toggle} disabled={pending} className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm transition disabled:opacity-50 sm:flex-none ${isActive ? "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100" : "bg-teal-700 text-white hover:bg-teal-800"}`}>
+            <button type="button" onClick={toggle} disabled={pending} className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm transition disabled:opacity-50 sm:flex-none ${isActive ? "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100" : "bg-[#5DE5F0] text-slate-900 hover:bg-[#38c9d6]"}`}>
               <Power className="size-4" aria-hidden /> {isActive ? "Pause" : "Turn on"}
             </button>
           </div>
@@ -364,7 +364,7 @@ export function AutomationEditor(props: {
         <fieldset disabled={!props.canManage} className="min-w-0">
           <div className="rounded-2xl border border-teal-200 bg-teal-50/50 p-4 sm:p-5">
             <h3 className="flex items-center gap-2 font-semibold">
-              <span className="grid size-7 place-items-center rounded-lg bg-teal-700 text-white"><Zap className="size-4" aria-hidden /></span>
+              <span className="grid size-7 place-items-center rounded-lg bg-[#5DE5F0] text-slate-900"><Zap className="size-4" aria-hidden /></span>
               When a form is submitted
             </h3>
             <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-700"><FileText className="size-4 text-slate-500" aria-hidden /> {props.formName}</p>
@@ -419,7 +419,7 @@ export function AutomationEditor(props: {
                       <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${style.style}`}>{style.label}</span>
                     </div>
                     <p className="truncate text-xs text-slate-500">{job.toEmail}</p>
-                    <p className="text-xs text-slate-500">{job.dateLabel} UTC</p>
+                    <p className="text-xs text-slate-500">{job.dateLabel}</p>
                     {job.error && job.status !== "sent" ? <p className="mt-0.5 text-xs text-slate-600">{job.error}</p> : null}
                   </li>
                 );

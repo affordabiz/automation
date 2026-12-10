@@ -7,7 +7,7 @@ import { schemaTypes } from "./src/sanity/schemaTypes";
 
 export default defineConfig({
   name: "default",
-  title: "Affordabiz",
+  title: "AffordaTax",
   projectId,
   dataset,
   basePath: "/studio",

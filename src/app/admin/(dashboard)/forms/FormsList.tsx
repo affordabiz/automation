@@ -73,7 +73,7 @@ export function FormsList({ forms, canManage }: { forms: Row[]; canManage: boole
           <p className="mt-0.5 text-sm text-slate-500">Build forms, share them anywhere and collect responses.</p>
         </div>
         {canManage ? (
-          <button type="button" onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800">
+          <button type="button" onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-lg bg-[#5DE5F0] px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#38c9d6]">
             <Plus className="size-4" aria-hidden /> New form
           </button>
         ) : null}
@@ -130,7 +130,7 @@ export function FormsList({ forms, canManage }: { forms: Row[]; canManage: boole
                     </Link>
                   ) : (
                     <>
-                      <Link href={`/admin/forms/${form.id}`} className="flex-1 rounded-lg bg-teal-700 px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-800">
+                      <Link href={`/admin/forms/${form.id}`} className="flex-1 rounded-lg bg-[#5DE5F0] px-3 py-2 text-center text-sm font-semibold text-slate-900 transition hover:bg-[#38c9d6]">
                         {canManage ? "Edit" : "Open"}
                       </Link>
                       <Link href={`/admin/forms/${form.id}/submissions`} aria-label={`Responses for ${form.name}`} title="Responses" className="grid size-9 place-items-center rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50">

@@ -20,7 +20,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
           setFailed(true);
         }
       }}
-      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-teal-800"
+      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#5DE5F0] px-3.5 py-2 text-sm font-semibold text-slate-900 transition hover:bg-[#38c9d6]"
     >
       {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       {failed ? "Select and copy" : copied ? "Copied" : "Copy"}

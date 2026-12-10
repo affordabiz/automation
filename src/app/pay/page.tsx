@@ -5,7 +5,7 @@ import { isProductKey } from "@/lib/payments/products";
 import { listPackages } from "@/lib/payments/packages";
 import { PayOptions } from "./PayOptions";
 
-export const metadata: Metadata = { title: "Get your webpage — Affordabiz" };
+export const metadata: Metadata = { title: "Get your webpage — AffordaTax" };
 
 type Search = Promise<{ product?: string; package?: string; cancelled?: string }>;
 

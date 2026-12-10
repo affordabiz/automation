@@ -9,7 +9,7 @@ export const inputClass =
 export const labelClass = "block text-sm font-medium text-slate-700";
 
 const VARIANTS = {
-  primary: "bg-teal-800 text-white hover:bg-teal-900",
+  primary: "bg-[#5DE5F0] text-slate-900 hover:bg-[#38c9d6]",
   secondary: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
   danger: "bg-red-600 text-white hover:bg-red-700",
 } as const;

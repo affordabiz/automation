@@ -8,7 +8,7 @@ import { paymentName } from "@/lib/payments/products";
 import { siteBase, siteUrl } from "@/lib/siteUrl";
 import { OnboardingForm } from "./OnboardingForm";
 
-export const metadata: Metadata = { title: "Create your webpage — Affordabiz", robots: { index: false } };
+export const metadata: Metadata = { title: "Create your webpage — AffordaTax", robots: { index: false } };
 
 type Search = Promise<{ access?: string }>;
 

@@ -39,7 +39,7 @@ interface Enquiry {
 const secondaryButton =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#5DE5F0] px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#38c9d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60";
 
 function Field({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
@@ -179,7 +179,7 @@ export function EntryDetail({
             <h1 className="min-w-0 break-words text-2xl font-semibold tracking-tight">{entry.businessName}</h1>
             <StatusBadge status={entry.status} />
           </div>
-          <p className="mt-1 text-sm text-slate-500">Submitted {entry.submitted} UTC</p>
+          <p className="mt-1 text-sm text-slate-500">Submitted {entry.submitted}</p>
         </div>
         <div className="grid grid-cols-3 gap-2 sm:flex">
           <a href={`/admin/preview/${entry.id}`} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
@@ -264,7 +264,7 @@ export function EntryDetail({
                   <li key={m.id} className="py-3 text-sm">
                     <p className="font-medium">{m.name} · {m.email}{m.phone ? ` · ${m.phone}` : ""}</p>
                     <p className="mt-1 whitespace-pre-wrap text-slate-700">{m.message}</p>
-                    <p className="mt-1 text-xs text-slate-500">{m.dateLabel} UTC · Email {m.email_status}</p>
+                    <p className="mt-1 text-xs text-slate-500">{m.dateLabel} · Email {m.email_status}</p>
                   </li>
                 ))}
               </ul>

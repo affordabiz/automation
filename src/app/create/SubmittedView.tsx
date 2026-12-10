@@ -167,7 +167,7 @@ export function SubmittedView({ email, url }: Props) {
       <div className="relative mx-auto flex min-h-full max-w-3xl flex-col px-5 py-8 sm:py-10">
         <header className="flex items-center justify-between">
           <Link href="/" className="font-(family-name:--t1-font-serif) text-lg font-bold text-(--t1-green)">
-            Affordabiz
+            AffordaTax
           </Link>
           <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur">
             <span className="relative flex size-2">
@@ -251,7 +251,7 @@ export function SubmittedView({ email, url }: Props) {
           </div>
         </div>
 
-        <footer className="pt-4 text-center text-xs text-slate-400">© Affordabiz</footer>
+        <footer className="pt-4 text-center text-xs text-slate-400">© AffordaTax</footer>
       </div>
     </main>
   );

@@ -105,7 +105,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         <table className="w-full min-w-[880px] text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
-              <th scope="col" className="px-4 py-3 font-semibold">Date (UTC)</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Date (Eastern)</th>
               <th scope="col" className="px-4 py-3 font-semibold">Client</th>
               <th scope="col" className="px-4 py-3 font-semibold">Product</th>
               <th scope="col" className="px-4 py-3 font-semibold">Amount</th>

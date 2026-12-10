@@ -77,7 +77,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
                 <option value="all">All time</option>
                 {months.map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}
               </select>
-              <button type="submit" className="rounded-lg bg-teal-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-800">Apply</button>
+              <button type="submit" className="rounded-lg bg-teal-900 px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-[#38c9d6]">Apply</button>
             </form>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

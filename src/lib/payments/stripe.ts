@@ -10,7 +10,7 @@ export function isStripeConfigured(): boolean {
 export function stripe(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
-  client ??= new Stripe(key, { appInfo: { name: "Affordabiz" }, maxNetworkRetries: 2 });
+  client ??= new Stripe(key, { appInfo: { name: "AffordaTax" }, maxNetworkRetries: 2 });
   return client;
 }
 

@@ -15,7 +15,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lg:flex lg:min-h-screen">
       <aside className="bg-teal-950 px-4 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-44 lg:shrink-0 lg:flex-col lg:px-2.5 lg:py-5">
-        <p className="mb-3 px-3 text-lg font-bold tracking-tight lg:mb-5">Affordabiz</p>
+        <p className="mb-3 px-3 text-lg font-bold tracking-tight lg:mb-5">AffordaTax</p>
         <AdminNav isOwner={member.isOwner} permissions={[...member.permissions]} />
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 px-2 pt-3 lg:mt-auto">
           <div className="min-w-0">

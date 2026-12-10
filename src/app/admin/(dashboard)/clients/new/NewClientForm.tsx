@@ -48,7 +48,7 @@ function Created({ created, onAnother }: { created: NonNullable<CreateClientStat
       ) : null}
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         {!publishError ? (
-          <a href={created.url} target="_blank" rel="noopener noreferrer" className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>
+          <a href={created.url} target="_blank" rel="noopener noreferrer" className={`${button} bg-[#5DE5F0] text-slate-900 hover:bg-[#38c9d6]`}>
             View webpage <ExternalLink className="size-4" aria-hidden />
           </a>
         ) : null}
@@ -219,7 +219,7 @@ function ClientForm({ siteHost, onCreated }: { siteHost: string; onCreated: (c: 
         <button
           type="submit"
           disabled={saving || slugBad || status.state === "checking"}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#5DE5F0] px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm hover:bg-[#38c9d6] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Globe className="size-4" aria-hidden />}
           {saving ? "Publishing…" : "Add and publish"}

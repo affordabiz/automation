@@ -7,7 +7,7 @@ import { syncCheckoutSession } from "@/lib/payments/service";
 import { stripe } from "@/lib/payments/stripe";
 import { FunnelShell, panel } from "@/components/site/FunnelShell";
 
-export const metadata: Metadata = { title: "Payment — Affordabiz", robots: { index: false } };
+export const metadata: Metadata = { title: "Payment — AffordaTax", robots: { index: false } };
 
 type Search = Promise<{ session_id?: string }>;
 

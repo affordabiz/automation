@@ -5,7 +5,7 @@ import { FunnelShell, funnelBtn, panel } from "@/components/site/FunnelShell";
 import { getLink, sellableForLink } from "@/lib/payments/packages";
 import { LinkCheckout } from "./LinkCheckout";
 
-export const metadata: Metadata = { title: "Payment — Affordabiz", robots: { index: false } };
+export const metadata: Metadata = { title: "Payment — AffordaTax", robots: { index: false } };
 
 type Params = Promise<{ id: string }>;
 type Search = Promise<{ cancelled?: string }>;

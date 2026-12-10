@@ -32,7 +32,7 @@ export default async function WebpagesPage() {
               <th scope="col" className="px-4 py-3 font-semibold">Business</th>
               <th scope="col" className="px-4 py-3 font-semibold">Web address</th>
               <th scope="col" className="px-4 py-3 font-semibold">Template</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Published (UTC)</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Published (Eastern)</th>
               <th scope="col" className="px-4 py-3 font-semibold">Status</th>
               <th scope="col" className="px-4 py-3"><span className="sr-only">Actions</span></th>
             </tr>

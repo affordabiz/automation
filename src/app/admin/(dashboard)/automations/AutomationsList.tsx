@@ -77,7 +77,7 @@ export function AutomationsList({ automations, forms, canManage }: { automations
           <p className="mt-0.5 text-sm text-slate-500">Send emails automatically when a form is submitted.</p>
         </div>
         {canManage ? (
-          <button type="button" disabled={forms.length === 0} onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:opacity-50">
+          <button type="button" disabled={forms.length === 0} onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-lg bg-[#5DE5F0] px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#38c9d6] disabled:opacity-50">
             <Plus className="size-4" aria-hidden /> New automation
           </button>
         ) : null}
@@ -121,7 +121,7 @@ export function AutomationsList({ automations, forms, canManage }: { automations
                   ))}
                 </dl>
                 <div className="mt-4 flex items-center gap-2">
-                  <Link href={`/admin/automations/${a.id}`} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-teal-800">
+                  <Link href={`/admin/automations/${a.id}`} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#5DE5F0] px-3 py-2 text-sm font-semibold text-slate-900 transition hover:bg-[#38c9d6]">
                     <Mail className="size-4" aria-hidden /> {canManage ? "Edit" : "View"}
                   </Link>
                   {canManage ? (

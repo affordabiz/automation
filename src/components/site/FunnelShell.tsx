@@ -68,7 +68,7 @@ export function FunnelShell({
         <div className={`${container} flex h-16 items-center justify-between gap-4`}>
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-white">
             <span aria-hidden className={`${serif} grid size-9 place-items-center rounded-md bg-white text-xl font-bold text-(--t1-green)`}>A</span>
-            <span className={`${serif} text-xl font-bold text-white`}>Affordabiz</span>
+            <span className={`${serif} text-xl font-bold text-white`}>AffordaTax</span>
           </Link>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-(--t1-ink)/15 px-3 py-1.5 text-xs font-bold tracking-wider text-white uppercase">
             <Lock className="size-3.5" aria-hidden />

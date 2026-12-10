@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Affordabiz Admin", template: "%s | Affordabiz Admin" },
+  title: { default: "AffordaTax Admin", template: "%s | AffordaTax Admin" },
   robots: { index: false, follow: false },
 };
 

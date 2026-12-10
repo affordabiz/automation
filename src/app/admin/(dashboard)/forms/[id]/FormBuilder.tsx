@@ -85,7 +85,7 @@ const chipOf = (type: FieldType) => GROUP_COLORS[metaOf(type).group] ?? "bg-slat
 const secondaryButton =
   "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-50";
 const primaryButton =
-  "inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:opacity-50";
+  "inline-flex items-center gap-1.5 rounded-lg bg-[#5DE5F0] px-3.5 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#38c9d6] disabled:opacity-50";
 
 type Drag = { kind: "new"; type: FieldType } | { kind: "move"; id: string };
 

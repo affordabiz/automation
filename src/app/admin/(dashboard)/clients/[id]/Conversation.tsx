@@ -15,7 +15,7 @@ function SendButton({ pending }: { pending: boolean }) {
       type="submit"
       disabled={pending}
       aria-label="Send email to client"
-      className="grid size-10 shrink-0 place-items-center rounded-lg bg-teal-700 text-white transition hover:bg-teal-800 disabled:opacity-60"
+      className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#5DE5F0] text-slate-900 transition hover:bg-[#38c9d6] disabled:opacity-60"
     >
       {pending ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Send className="size-4" aria-hidden />}
     </button>
@@ -70,11 +70,11 @@ export function Conversation(props: {
             const outbound = m.direction === "outbound";
             return (
               <div key={m.id} className={`flex flex-col ${outbound ? "items-end" : "items-start"}`}>
-                <div className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm ${outbound ? "rounded-br-md bg-teal-700 text-white" : "rounded-bl-md border border-slate-200 bg-white text-slate-800"}`}>
+                <div className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm ${outbound ? "rounded-br-md bg-[#5DE5F0] text-slate-900" : "rounded-bl-md border border-slate-200 bg-white text-slate-800"}`}>
                   {m.body}
                 </div>
                 <p className={`mt-1 px-1 text-[11px] ${m.email_status === "failed" ? "text-red-600" : "text-slate-500"}`}>
-                  {m.author_name} · {m.dateLabel} UTC{outbound && m.email_status ? ` · ${STATUS_NOTE[m.email_status]}` : ""}
+                  {m.author_name} · {m.dateLabel}{outbound && m.email_status ? ` · ${STATUS_NOTE[m.email_status]}` : ""}
                 </p>
               </div>
             );
