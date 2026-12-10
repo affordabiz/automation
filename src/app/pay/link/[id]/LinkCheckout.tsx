@@ -11,6 +11,7 @@ export function LinkCheckout({
   summary,
   amountCents,
   email: presetEmail,
+  custom = false,
   notice,
 }: {
   linkId: string;
@@ -18,6 +19,7 @@ export function LinkCheckout({
   summary: string;
   amountCents: number;
   email: string | null;
+  custom?: boolean;
   notice?: string;
 }) {
   const [email, setEmail] = useState(presetEmail ?? "");
@@ -81,7 +83,7 @@ export function LinkCheckout({
             placeholder="you@business.com"
             className={funnelInput}
           />
-          <p className="mt-2 text-xs leading-relaxed text-slate-500">We&apos;ll send your invoice and form link here.</p>
+          <p className="mt-2 text-xs leading-relaxed text-slate-500">{custom ? "We'll send your invoice here." : "We'll send your invoice and form link here."}</p>
         </div>
       </div>
 

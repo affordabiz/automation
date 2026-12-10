@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 import type Stripe from "stripe";
 import { recordAudit } from "@/lib/admin/audit";
 import { sendEmail } from "@/lib/brevo";
-import { adminPaymentEmail, paymentFailedEmail, paymentReceivedEmail, type AdminPaymentAlert } from "@/lib/emails/payments";
+import { adminPaymentEmail, customPaymentReceiptEmail, paymentFailedEmail, paymentReceivedEmail, type AdminPaymentAlert } from "@/lib/emails/payments";
 import { siteBase } from "@/lib/siteUrl";
 import { serviceClient } from "@/lib/supabase/service";
 import { formatMoney, paymentName, type ProductKey } from "./products";
@@ -137,7 +137,13 @@ export async function syncCheckoutSession(session: Stripe.Checkout.Session): Pro
   if (current.status === "paid") await sendAccessEmail(current);
   // Only on the change to paid, so a redelivered webhook doesn't alert twice.
   if (updated) {
-    await alertAdmins("paid", updated, "A client paid. They've been emailed a link to fill in their webpage details.");
+    await alertAdmins(
+      "paid",
+      updated,
+      updated.product === "custom"
+        ? "A custom payment was received. The payer was emailed a receipt."
+        : "A client paid. They've been emailed a link to fill in their webpage details.",
+    );
   }
   return current;
 }
@@ -145,15 +151,13 @@ export async function syncCheckoutSession(session: Stripe.Checkout.Session): Pro
 async function sendAccessEmail(payment: Payment): Promise<void> {
   if (!payment.email || payment.used_at) return;
   if (!(await claimOnce(payment.id, "access_email_sent_at"))) return;
+  const base = { name: payment.customer_name, productName: paymentName(payment), amount: amountOf(payment), invoiceUrl: payment.invoice_url };
   const result = await sendEmail({
     to: { email: payment.email, ...(payment.customer_name ? { name: payment.customer_name } : {}) },
-    ...paymentReceivedEmail({
-      name: payment.customer_name,
-      productName: paymentName(payment),
-      amount: amountOf(payment),
-      formUrl: formUrl(payment),
-      invoiceUrl: payment.invoice_url,
-    }),
+    // A custom payment is just a receipt; only webpage payments get the link to the details form.
+    ...(payment.product === "custom"
+      ? customPaymentReceiptEmail(base)
+      : paymentReceivedEmail({ ...base, formUrl: formUrl(payment) })),
   });
   if (!result.ok) {
     console.error("[payments] access email failed", payment.id, result.error);

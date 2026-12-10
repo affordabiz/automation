@@ -25,7 +25,7 @@ const BADGE: Record<PaymentStatus, string> = {
   disputed: "bg-orange-50 text-orange-800 ring-orange-600/20",
 };
 
-const SHORT_PRODUCT = { renew: "Renew", new: "New webpage" } as const;
+const SHORT_PRODUCT = { renew: "Renew", new: "New webpage", custom: "Custom payment" } as const;
 
 function stripeLink(p: Payment): string | null {
   const base = `https://dashboard.stripe.com${p.livemode ? "" : "/test"}`;

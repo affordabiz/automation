@@ -1,11 +1,11 @@
 import "server-only";
 import { serviceClient } from "@/lib/supabase/service";
-import { PRODUCTS, type ProductKey } from "./products";
+import { PRODUCTS, type ProductKey, type WebpageProduct } from "./products";
 
 /** A thing a client can buy. `kind` decides how the form after payment behaves (renew vs new). */
 export interface Package {
   id: string;
-  kind: ProductKey;
+  kind: WebpageProduct;
   /** Short name shown on the pay page card. */
   title: string;
   /** Full name on the invoice, Stripe and emails. */
@@ -40,7 +40,7 @@ export interface Sellable {
 
 interface PackageRow {
   id: string;
-  kind: ProductKey;
+  kind: WebpageProduct;
   title: string;
   name: string;
   summary: string;
@@ -88,7 +88,7 @@ const toLink = (r: LinkRow): PaymentLink => ({
 });
 
 /** Used until the packages table exists, so the pay page keeps working. */
-const DEFAULT_TITLES: Record<ProductKey, string> = { renew: "Renew my webpage", new: "New webpage" };
+const DEFAULT_TITLES: Record<WebpageProduct, string> = { renew: "Renew my webpage", new: "New webpage" };
 const DEFAULTS: Package[] = (["renew", "new"] as const).map((kind, i) => ({
   id: `default-${kind}`,
   kind,
@@ -120,7 +120,7 @@ export async function getPackage(id: string): Promise<Package | null> {
 }
 
 /** The package that old links (`/pay?product=renew`) point to: the first active one of that kind. */
-export async function firstPackageOfKind(kind: ProductKey): Promise<Package | null> {
+export async function firstPackageOfKind(kind: WebpageProduct): Promise<Package | null> {
   return (await listPackages({ activeOnly: true })).find((p) => p.kind === kind) ?? null;
 }
 

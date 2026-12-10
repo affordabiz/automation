@@ -3,20 +3,20 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, CircleAlert, CreditCard, LoaderCircle, Lock, Mail, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { funnelBtn, funnelInput, panel } from "@/components/site/FunnelShell";
-import { formatMoney, type ProductKey } from "@/lib/payments/products";
+import { formatMoney, type WebpageProduct } from "@/lib/payments/products";
 
 /** The parts of a package the public pay page needs. */
 export interface PackageCard {
   id: string;
-  kind: ProductKey;
+  kind: WebpageProduct;
   title: string;
   summary: string;
   amountCents: number;
 }
 
-const ICONS: Record<ProductKey, typeof RefreshCw> = { renew: RefreshCw, new: Sparkles };
-const TAGS: Record<ProductKey, string> = { renew: "Returning clients", new: "New or new look" };
-const POINTS: Record<ProductKey, string[]> = {
+const ICONS: Record<WebpageProduct, typeof RefreshCw> = { renew: RefreshCw, new: Sparkles };
+const TAGS: Record<WebpageProduct, string> = { renew: "Returning clients", new: "New or new look" };
+const POINTS: Record<WebpageProduct, string[]> = {
   renew: ["Same template as last year", "Update your details, logo and photo", "Keep your web address"],
   new: ["Choose any template", "A brand-new webpage, or a new look for yours", "Pick a new web address if you like"],
 };

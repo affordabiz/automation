@@ -22,6 +22,7 @@ async function LinkContent({ params, searchParams }: { params: Params; searchPar
       summary={item.summary}
       amountCents={item.amountCents}
       email={link.email}
+      custom={link.kind === "custom"}
       notice={cancelled ? "Your payment wasn't completed, and you haven't been charged. You can try again below." : undefined}
     />
   ) : (
@@ -38,7 +39,7 @@ export default function PaymentLinkPage({ params, searchParams }: { params: Para
     <FunnelShell
       eyebrow="Your PTIN-certified tax business, online"
       title="Complete your payment"
-      intro="Pay securely. Straight after payment you'll fill in your details, and your webpage goes live as soon as you submit them."
+      intro="Pay securely by card. Your invoice is emailed to you straight after payment."
       step={1}
     >
       <Suspense fallback={null}>

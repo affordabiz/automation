@@ -29,19 +29,29 @@ async function Result({ searchParams }: { searchParams: Search }) {
   const { session_id: sessionId } = await searchParams;
   let destination: string | null = null;
   let failed = false;
+  let custom = false;
 
   if (sessionId?.startsWith("cs_")) {
     try {
       const session = await stripe().checkout.sessions.retrieve(sessionId);
       const payment = await syncCheckoutSession(session);
       // /create shows the form, or the finished webpage if this payment was already used.
-      if (payment?.status === "paid") destination = `/create?access=${payment.access_token}`;
+      if (payment?.status === "paid" && payment.product === "custom") custom = true;
+      else if (payment?.status === "paid") destination = `/create?access=${payment.access_token}`;
     } catch (e) {
       console.error("[pay] success lookup failed", sessionId, e);
       failed = true;
     }
   }
   if (destination) redirect(destination);
+
+  if (custom) {
+    return (
+      <Card title="Payment received">
+        <p>Thank you. Your payment went through, and we&apos;re emailing you the invoice now.</p>
+      </Card>
+    );
+  }
 
   return (
     <Card title={failed ? "We're confirming your payment" : "Your payment is processing"}>

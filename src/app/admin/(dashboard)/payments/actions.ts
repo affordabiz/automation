@@ -11,7 +11,7 @@ import {
   setLinkActive,
   updatePackage,
 } from "@/lib/payments/packages";
-import { formatMoney } from "@/lib/payments/products";
+import { formatMoney, type ProductKey } from "@/lib/payments/products";
 import { siteBase } from "@/lib/siteUrl";
 
 export interface PaymentActionState {
@@ -52,15 +52,13 @@ export async function createLinkAction(_: PaymentActionState, form: FormData): P
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the form." };
   const { source, note, email } = parsed.data;
 
-  let input: { packageId: string | null; kind: "renew" | "new"; name: string; amountCents: number };
+  let input: { packageId: string | null; kind: ProductKey; name: string; amountCents: number };
   if (source === "custom") {
-    const kind = kindSchema.safeParse(form.get("kind"));
-    if (!kind.success) return { error: kind.error.issues[0].message };
     const name = text("a description", 120).safeParse(form.get("name"));
     if (!name.success) return { error: name.error.issues[0].message };
     const amountCents = toCents(form.get("amount"));
     if (amountCents === null) return { error: AMOUNT_ERROR };
-    input = { packageId: null, kind: kind.data, name: name.data, amountCents };
+    input = { packageId: null, kind: "custom", name: name.data, amountCents };
   } else {
     const pkg = await getPackage(source).catch(() => null);
     if (!pkg || !pkg.active) return { error: "That package isn't available." };

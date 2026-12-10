@@ -1,15 +1,17 @@
 /** The two things a client can pay for. Prices are in cents (USD). */
-export type ProductKey = "renew" | "new";
+export type WebpageProduct = "renew" | "new";
+/** "custom" is a payment link for anything else: it collects money and never leads to a webpage form. */
+export type ProductKey = WebpageProduct | "custom";
 
 export interface Product {
-  key: ProductKey;
+  key: WebpageProduct;
   name: string;
   summary: string;
   amountCents: number;
   currency: "usd";
 }
 
-export const PRODUCTS: Record<ProductKey, Product> = {
+export const PRODUCTS: Record<WebpageProduct, Product> = {
   renew: {
     key: "renew",
     name: "Renew Personalized Webpage (same template as last year)",
@@ -28,7 +30,8 @@ export const PRODUCTS: Record<ProductKey, Product> = {
 
 export const PRODUCT_LIST: readonly Product[] = [PRODUCTS.renew, PRODUCTS.new];
 
-export function isProductKey(value: unknown): value is ProductKey {
+/** The two webpage products only; a custom payment cannot be picked from the public pay page. */
+export function isProductKey(value: unknown): value is WebpageProduct {
   return value === "renew" || value === "new";
 }
 
@@ -50,4 +53,4 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
 };
 
 /** What to call a payment in emails and screens; older payments have no stored name. */
-export const paymentName = (p: { product: ProductKey; product_name: string | null }) => p.product_name ?? PRODUCTS[p.product].name;
+export const paymentName = (p: { product: ProductKey; product_name: string | null }) => p.product_name ?? (p.product === "custom" ? "Payment" : PRODUCTS[p.product].name);

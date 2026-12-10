@@ -14,7 +14,7 @@ export type Access =
 export async function resolveAccess(token: string | null | undefined): Promise<Access> {
   if (!token) return { state: "missing" };
   const payment = await getPaymentByToken(token);
-  if (!payment) return { state: "invalid" };
+  if (!payment || payment.product === "custom") return { state: "invalid" };
   if (payment.status === "refunded" || payment.status === "disputed") return { state: "revoked", payment };
   if (payment.status !== "paid") return { state: "unpaid", payment };
   if (payment.used_at) return { state: "used", payment, entry: payment.entry_id ? await getEntry(payment.entry_id) : null };

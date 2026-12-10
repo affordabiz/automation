@@ -41,6 +41,33 @@ ${signOffText}`);
   return { subject: "Payment received — fill in your webpage details", html, text };
 }
 
+export function customPaymentReceiptEmail(p: {
+  name: string | null;
+  productName: string;
+  amount: string;
+  invoiceUrl: string | null;
+}): EmailContent {
+  const invoiceHtml = p.invoiceUrl
+    ? `<p>Your invoice: <a href="${escapeHtml(p.invoiceUrl)}" style="color:#0E5A4E">view or download it here</a>.</p>`
+    : "";
+  const html = emailLayout(
+    "Payment received",
+    `<p>${escapeHtml(greeting(p.name))}</p>
+<p>Thank you. We received your payment of <strong>${escapeHtml(p.amount)}</strong> for <strong>${escapeHtml(p.productName)}</strong>.</p>
+${invoiceHtml}
+<p>If you have any questions, simply reply to this email.</p>
+${signOffHtml}`,
+  );
+  const text = emailText(`${greeting(p.name)}
+
+Thank you. We received your payment of ${p.amount} for ${p.productName}.
+${p.invoiceUrl ? `\nYour invoice: ${p.invoiceUrl}\n` : ""}
+If you have any questions, simply reply to this email.
+
+${signOffText}`);
+  return { subject: "Payment received — thank you", html, text };
+}
+
 export function paymentFailedEmail(p: {
   name: string | null;
   productName: string;

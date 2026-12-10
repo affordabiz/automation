@@ -21,7 +21,7 @@ export function LinkForm({ packages }: { packages: PackageOption[] }) {
     <form action={action} className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
       <div>
         <h2 className="font-semibold">Create a payment link</h2>
-        <p className="mt-1 text-sm text-slate-600">Send the link to a client. They pay, then fill in their webpage details.</p>
+        <p className="mt-1 text-sm text-slate-600">Send the link to anyone. Webpage packages lead to the details form after payment; a custom payment just collects the money.</p>
       </div>
 
       <fieldset>
@@ -30,7 +30,7 @@ export function LinkForm({ packages }: { packages: PackageOption[] }) {
           {packages.map((p) => (
             <Choice key={p.id} value={p.id} selected={source === p.id} onSelect={setSource} title={p.title} detail={formatMoney(p.amountCents)} />
           ))}
-          <Choice value="custom" selected={custom} onSelect={setSource} title="Custom payment" detail="Set your own amount" />
+          <Choice value="custom" selected={custom} onSelect={setSource} title="Custom payment" detail="Any amount, for anything" />
         </div>
       </fieldset>
 
@@ -44,13 +44,9 @@ export function LinkForm({ packages }: { packages: PackageOption[] }) {
             <label htmlFor="link-amount" className={labelClass}>Amount (USD)</label>
             <input id="link-amount" name="amount" required inputMode="decimal" placeholder="49.00" className={inputClass} />
           </div>
-          <div>
-            <label htmlFor="link-kind" className={labelClass}>After payment, the client…</label>
-            <select id="link-kind" name="kind" defaultValue="new" className={inputClass}>
-              <option value="renew">Renews a page (same template)</option>
-              <option value="new">Creates a new page (any template)</option>
-            </select>
-          </div>
+          <p className="self-end pb-2 text-xs text-slate-500">
+            For anything, not only webpages. The payer gets an invoice by email. No webpage form follows.
+          </p>
         </div>
       ) : null}
 
