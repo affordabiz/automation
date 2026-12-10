@@ -81,7 +81,7 @@ export async function listAudit(limit = 100): Promise<AuditEntry[]> {
 }
 
 export function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York", timeZoneName: "short" }).format(
+  return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" }).format(
     new Date(value),
   );
 }

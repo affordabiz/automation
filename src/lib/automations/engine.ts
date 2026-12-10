@@ -29,7 +29,7 @@ interface JobRow {
 }
 
 const dateLabel = (value: string) =>
-  `${new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York", timeZoneName: "short" }).format(new Date(value))}`;
+  `${new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" }).format(new Date(value))}`;
 
 async function recentRespondentEmails(address: string): Promise<number> {
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();

@@ -30,9 +30,9 @@ export function AdminNav({ isOwner, permissions }: { isOwner: boolean; permissio
         const base = "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium";
         if (!href) {
           return (
-            <span key={label} className={`${base} cursor-not-allowed text-teal-100/50`} title="Coming soon">
+            <span key={label} className={`${base} cursor-not-allowed text-slate-700/60`} title="Coming soon">
               {content}
-              <span className="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10px] uppercase">Soon</span>
+              <span className="ml-auto rounded bg-white/40 px-1.5 py-0.5 text-[10px] uppercase">Soon</span>
             </span>
           );
         }
@@ -42,7 +42,7 @@ export function AdminNav({ isOwner, permissions }: { isOwner: boolean; permissio
             key={label}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`${base} ${active ? "bg-white/15 text-white" : "text-teal-50 hover:bg-white/10"}`}
+            className={`${base} ${active ? "bg-white/60 text-slate-900" : "text-slate-800 hover:bg-white/40"}`}
           >
             {content}
           </Link>

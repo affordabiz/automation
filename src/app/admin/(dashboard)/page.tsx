@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { requireMember } from "@/lib/admin/auth";
 import { hasPermission } from "@/lib/admin/permissions";
 import { countEntries } from "@/lib/entries/store";
@@ -34,6 +35,7 @@ function paymentStats(all: Payment[], month: string) {
 }
 
 export default async function OverviewPage({ searchParams }: { searchParams: Promise<{ denied?: string; month?: string }> }) {
+  await connection();
   const { denied, month: requested } = await searchParams;
   const months = recentMonths();
   const month = requested === "all" || months.some((m) => m.key === requested) ? (requested as string) : months[0].key;
