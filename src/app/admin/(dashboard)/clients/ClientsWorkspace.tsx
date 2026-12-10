@@ -12,6 +12,9 @@ import { deleteEntriesAction, draftEntriesAction, publishEntriesAction, sendRene
 /** Most clients that can be selected (and emailed) at once. */
 const MAX_SELECTED = 50;
 
+/** Rows drawn at once; "Show more" adds another page. Keeps a 1,000-client list from rendering all at once. */
+const PAGE_SIZE = 50;
+
 type Row = EntryListItem & { dateLabel: string };
 
 function matches(row: Row, terms: string[]): boolean {
@@ -331,6 +334,10 @@ export function ClientsWorkspace(props: {
     return totals;
   }, [matched]);
   const visible = useMemo(() => matched.filter((r) => r.status === status), [matched, status]);
+  const listKey = `${status}|${query}|${source}`;
+  const [shown, setShown] = useState({ key: listKey, count: PAGE_SIZE });
+  const pageCount = shown.key === listKey ? shown.count : PAGE_SIZE;
+  const page = useMemo(() => visible.slice(0, pageCount), [visible, pageCount]);
   const selectedRows = visible.filter((r) => selected.has(r.id));
   const selectable = visible.slice(0, MAX_SELECTED);
   const allSelected = selectable.length > 0 && selectable.every((r) => selected.has(r.id));
@@ -548,7 +555,7 @@ export function ClientsWorkspace(props: {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {visible.map((r) => (
+                {page.map((r) => (
                   <tr key={r.id} className={`transition-colors ${selected.has(r.id) ? "bg-teal-50/60" : "hover:bg-slate-50"}`}>
                     <td className="py-3 pl-4">
                       <input
@@ -598,7 +605,7 @@ export function ClientsWorkspace(props: {
           </div>
 
           <ul className="space-y-3 md:hidden">
-            {visible.map((r) => (
+            {page.map((r) => (
               <li key={r.id} className={`rounded-2xl border bg-white p-4 ${selected.has(r.id) ? "border-teal-600" : "border-slate-200"}`}>
                 <div className="flex items-start gap-3">
                   <input type="checkbox" aria-label={`Select ${r.business_name}`} checked={selected.has(r.id)} disabled={atLimit && !selected.has(r.id)} onChange={() => toggle(r.id)} className="mt-1 size-4 shrink-0 rounded accent-teal-700 disabled:opacity-40" />
@@ -622,6 +629,18 @@ export function ClientsWorkspace(props: {
               </li>
             ))}
           </ul>
+
+          {visible.length > page.length ? (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShown({ key: listKey, count: pageCount + PAGE_SIZE })}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Show more ({visible.length - page.length} left)
+              </button>
+            </div>
+          ) : null}
         </>
       )}
 

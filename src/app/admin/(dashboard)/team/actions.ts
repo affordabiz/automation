@@ -6,7 +6,7 @@ import { z } from "zod";
 import { deliverAccessLink, type Delivery } from "@/lib/admin/accessLinks";
 import type { ActionState } from "@/lib/admin/actionState";
 import { recordAudit } from "@/lib/admin/audit";
-import { loadMember, requirePermission, type Member } from "@/lib/admin/auth";
+import { clearMemberCache, loadMember, requirePermission, type Member } from "@/lib/admin/auth";
 import { getRole } from "@/lib/admin/data";
 import {
   ALL_PERMISSIONS,
@@ -77,6 +77,7 @@ export async function inviteMemberAction(_: ActionState, form: FormData): Promis
     details: { email, role: role.name },
   });
   const delivery = await deliverAccessLink({ email, fullName }, data.properties.hashed_token, "invite");
+  clearMemberCache();
   revalidatePath("/admin/team");
   return deliveryMessage(delivery, `Invitation sent to ${email}.`);
 }
@@ -133,6 +134,7 @@ export async function updateMemberAction(targetId: string, _: ActionState, form:
       revoked,
     },
   });
+  clearMemberCache();
   revalidatePath("/admin/team");
   revalidatePath(`/admin/team/${target.id}`);
   return { message: "Changes saved. They apply immediately." };
@@ -175,6 +177,7 @@ export async function removeMemberAction(targetId: string): Promise<ActionState>
     targetId: target.id,
     details: { email: target.email, role: target.roleName },
   });
+  clearMemberCache();
   revalidatePath("/admin/team");
   redirect("/admin/team");
 }

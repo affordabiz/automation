@@ -54,6 +54,25 @@ export function toMember(row: MemberRow): Member {
   };
 }
 
+/** Access changes reach other servers within this many milliseconds; this server applies them at once. */
+const MEMBER_TTL_MS = 30_000;
+const memberCache = new Map<string, { member: Member; expires: number }>();
+
+/** Call after any change to a team member or role so this server stops using a stale copy. */
+export function clearMemberCache(): void {
+  memberCache.clear();
+}
+
+/** Used for the per-request access check only. Pages and actions that edit members read fresh data. */
+async function loadMemberCached(userId: string): Promise<Member | null> {
+  const cached = memberCache.get(userId);
+  if (cached && cached.expires > Date.now()) return cached.member;
+  const member = await loadMember(userId);
+  if (member) memberCache.set(userId, { member, expires: Date.now() + MEMBER_TTL_MS });
+  else memberCache.delete(userId);
+  return member;
+}
+
 export async function loadMember(userId: string): Promise<Member | null> {
   const { data, error } = await serviceClient()
     .from("team_members")
@@ -79,7 +98,7 @@ export const getAccess = cache(async (): Promise<AccessState> => {
   const userId = data?.claims.sub;
   if (!userId) return { state: "signed-out" };
 
-  const member = await loadMember(userId);
+  const member = await loadMemberCached(userId);
   if (!member || member.status !== "active") return { state: "denied" };
   return { state: "ready", member };
 });

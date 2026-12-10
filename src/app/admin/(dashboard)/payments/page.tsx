@@ -25,6 +25,8 @@ const BADGE: Record<PaymentStatus, string> = {
   disputed: "bg-orange-50 text-orange-800 ring-orange-600/20",
 };
 
+const PAGE_SIZE = 50;
+
 const SHORT_PRODUCT = { renew: "Renew", new: "New webpage", custom: "Custom payment" } as const;
 
 function stripeLink(p: Payment): string | null {
@@ -40,14 +42,23 @@ function formState(p: Payment): string {
   return "Not filled in yet";
 }
 
-export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status: requested } = await searchParams;
+export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ status?: string; page?: string }> }) {
+  const { status: requested, page: requestedPage } = await searchParams;
   const actor = await requirePermission("payments.view");
   const canOpenEntry = hasPermission(actor, "entries.view");
   const canManage = hasPermission(actor, "payments.manage");
   const all = await listPayments();
   const filter = PAYMENT_STATUSES.includes(requested as PaymentStatus) ? (requested as PaymentStatus) : null;
-  const rows = filter ? all.filter((p) => p.status === filter) : all;
+  const filtered = filter ? all.filter((p) => p.status === filter) : all;
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, Math.floor(Number(requestedPage)) || 1));
+  const rows = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageHref = (n: number) => {
+    const qs = new URLSearchParams();
+    if (filter) qs.set("status", filter);
+    if (n > 1) qs.set("page", String(n));
+    return `/admin/payments${qs.size ? `?${qs}` : ""}`;
+  };
 
   const count = (s: PaymentStatus) => all.filter((p) => p.status === s).length;
   const resolved = new Set(all.filter((p) => p.status === "failed" && isResolvedFailure(p, all)).map((p) => p.id));
@@ -178,6 +189,16 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           </tbody>
         </table>
       </div>
+
+      {pages > 1 ? (
+        <nav aria-label="Pages" className="flex items-center justify-between text-sm text-slate-600">
+          <span>Page {page} of {pages}</span>
+          <span className="flex gap-2">
+            {page > 1 ? <Link href={pageHref(page - 1)} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium hover:bg-slate-50">Previous</Link> : null}
+            {page < pages ? <Link href={pageHref(page + 1)} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium hover:bg-slate-50">Next</Link> : null}
+          </span>
+        </nav>
+      ) : null}
     </div>
   );
 }

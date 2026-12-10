@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/lib/admin/actionState";
 import { recordAudit } from "@/lib/admin/audit";
-import { requirePermission } from "@/lib/admin/auth";
+import { clearMemberCache, requirePermission } from "@/lib/admin/auth";
 import { getRole } from "@/lib/admin/data";
 import { canGrantAll, onlyKnownPermissions } from "@/lib/admin/permissions";
 import { serviceClient } from "@/lib/supabase/service";
@@ -47,6 +47,7 @@ export async function saveRoleAction(roleId: string | null, _: ActionState, form
     targetId: result.data.id,
     details: { name: parsed.data.name, permissions, previous: existing?.permissions },
   });
+  clearMemberCache();
   revalidatePath("/admin/roles");
   revalidatePath("/admin/team");
   return { message: existing ? "Role saved. Changes apply immediately." : "Role created." };
@@ -66,6 +67,7 @@ export async function deleteRoleAction(roleId: string): Promise<ActionState> {
     return { error: "Couldn't delete the role." };
   }
   await recordAudit({ actor, action: "roles.deleted", targetType: "role", targetId: role.id, details: { name: role.name } });
+  clearMemberCache();
   revalidatePath("/admin/roles");
   return { message: "Role deleted." };
 }
