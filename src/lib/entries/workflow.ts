@@ -83,7 +83,7 @@ export type PublishResult =
   | { ok: false; error: string };
 
 /** Makes an entry live. The client link email is sent only the first time a page is published. */
-export async function publishEntry(entry: Entry, actor: Actor | null): Promise<PublishResult> {
+export async function publishEntry(entry: Entry, actor: Actor | null, options: { notify?: boolean } = {}): Promise<PublishResult> {
   if (entry.status === "approved") return { ok: false, error: "This webpage is already active." };
   if (!isLiveTemplate(entry.template_number)) return { ok: false, error: "This entry's template isn't available yet." };
   if (!(entry.logo_url || entry.logo_path)) return { ok: false, error: "Add a logo before publishing." };
@@ -131,7 +131,7 @@ export async function publishEntry(entry: Entry, actor: Actor | null): Promise<P
     details: { slug: entry.slug, business: entry.business_name },
   });
 
-  if (!firstPublish) return { ok: true, emailStatus: null };
+  if (!firstPublish || options.notify === false) return { ok: true, emailStatus: null };
   const url = siteUrl(entry.slug);
   const emailStatus = await emailClient(
     entry,

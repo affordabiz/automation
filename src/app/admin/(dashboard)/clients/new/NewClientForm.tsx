@@ -30,14 +30,14 @@ function Created({ created, onAnother }: { created: NonNullable<CreateClientStat
   const secondary = `${button} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
   return (
     <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center">
-      {publishError ? <CircleX className="mx-auto size-10 text-amber-600" aria-hidden /> : <CircleCheck className="mx-auto size-10 text-teal-700" aria-hidden />}
+      {publishError || created.savedAsDraft ? <CircleX className="mx-auto size-10 text-amber-600" aria-hidden /> : <CircleCheck className="mx-auto size-10 text-teal-700" aria-hidden />}
       <h1 className="mt-4 text-xl font-semibold">
-        {publishError ? `${created.businessName} was saved, but isn't live yet` : `${created.businessName} is live`}
+        {created.savedAsDraft ? `${created.businessName} was saved as a draft` : publishError ? `${created.businessName} was saved, but isn't live yet` : `${created.businessName} is live`}
       </h1>
       <p className="mt-2 break-all text-sm text-slate-600">
-        {publishError ?? created.url}
+        {created.savedAsDraft ? "Add a template, logo and photo from the client page, then publish." : (publishError ?? created.url)}
       </p>
-      {!publishError ? (
+      {!publishError && !created.savedAsDraft ? (
         <p className="mt-1 text-sm text-slate-500">
           {emailStatus === "sent"
             ? "The client was emailed their link."
@@ -47,7 +47,7 @@ function Created({ created, onAnother }: { created: NonNullable<CreateClientStat
         </p>
       ) : null}
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        {!publishError ? (
+        {!publishError && !created.savedAsDraft ? (
           <a href={created.url} target="_blank" rel="noopener noreferrer" className={`${button} bg-[#5DE5F0] text-slate-900 hover:bg-[#38c9d6]`}>
             View webpage <ExternalLink className="size-4" aria-hidden />
           </a>
@@ -78,8 +78,7 @@ function ClientForm({ siteHost, onCreated }: { siteHost: string; onCreated: (c: 
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const files = IMAGES.map(({ name }) => data.get(name));
-    if (files.some((f) => !(f instanceof File) || f.size === 0)) return setState({ error: "Upload both a logo and a photo." });
-    if (files.reduce((total, f) => total + (f as File).size, 0) > MAX_UPLOAD_BYTES) {
+    if (files.reduce((total, f) => total + (f instanceof File ? f.size : 0), 0) > MAX_UPLOAD_BYTES) {
       return setState({ error: "The logo and photo are too large. Together they must be 4 MB or smaller." });
     }
     setState({});
@@ -102,7 +101,7 @@ function ClientForm({ siteHost, onCreated }: { siteHost: string; onCreated: (c: 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Add client</h1>
         <p className="mt-0.5 text-sm text-slate-500">
-          The webpage is published straight away and the client is emailed the link. No payment is taken.
+          Every field is optional. With a template, logo and photo the webpage is published straight away and the client is emailed the link; otherwise the client is saved as a draft. No payment is taken.
         </p>
       </header>
 
@@ -113,7 +112,6 @@ function ClientForm({ siteHost, onCreated }: { siteHost: string; onCreated: (c: 
             const common = {
               id: `new-${def.name}`,
               name: def.name,
-              required: true,
               maxLength: def.maxLength,
               placeholder: def.placeholder,
               "aria-invalid": err(def.name) ? true : undefined,
@@ -153,8 +151,8 @@ function ClientForm({ siteHost, onCreated }: { siteHost: string; onCreated: (c: 
             <input
               id="new-slug"
               name="slug"
-              required
               maxLength={50}
+              placeholder="Made from the business name if left blank"
               value={slug}
               autoComplete="off"
               spellCheck={false}
@@ -180,8 +178,8 @@ function ClientForm({ siteHost, onCreated }: { siteHost: string; onCreated: (c: 
         </div>
         <div>
           <label htmlFor="new-template" className={labelClass}>Template</label>
-          <select id="new-template" name="templateNumber" required defaultValue="" className={inputClass}>
-            <option value="" disabled>Choose a template</option>
+          <select id="new-template" name="templateNumber" defaultValue="" className={inputClass}>
+            <option value="">No template yet</option>
             {TEMPLATE_CATALOG.filter((t) => t.status === "live").map((t) => (
               <option key={t.number} value={t.number}>{t.name}</option>
             ))}

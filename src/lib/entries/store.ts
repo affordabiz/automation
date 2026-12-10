@@ -43,10 +43,10 @@ export interface ExistingImage {
 
 export async function createPendingEntry(
   input: OnboardingData,
-  logo: File | ExistingImage,
-  photo: File | ExistingImage,
+  logo: File | ExistingImage | null,
+  photo: File | ExistingImage | null,
   formId?: string,
-  options: { paymentId?: string } = {},
+  options: { paymentId?: string; status?: "pending" | "draft" } = {},
 ): Promise<{ result: "created"; entry: Entry } | { result: "conflict" }> {
   const service = serviceClient();
   let resolvedFormId = formId;
@@ -63,7 +63,8 @@ export async function createPendingEntry(
   const id = crypto.randomUUID();
   const uploaded: string[] = [];
   try {
-    const store = async (image: File | ExistingImage): Promise<ExistingImage> => {
+    const store = async (image: File | ExistingImage | null): Promise<ExistingImage> => {
+      if (!image) return { path: null, url: null };
       if (!(image instanceof File)) return image;
       const path = await uploadEntryImage(image);
       uploaded.push(path);
@@ -75,6 +76,7 @@ export async function createPendingEntry(
       .insert({
         id,
         form_id: resolvedFormId,
+        ...(options.status ? { status: options.status } : {}),
         slug: input.slug,
         template_number: input.templateNumber,
         full_name: input.fullName,

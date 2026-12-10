@@ -70,15 +70,22 @@ export function checkImage(def: FieldDef, value: FormDataEntryValue | null): str
 }
 
 /** With `imagesOptional`, a missing logo or photo is allowed (an earlier webpage's image is reused). */
-export function parseOnboarding(form: FormData, options: { imagesOptional?: boolean } = {}): OnboardingParseResult {
+export function parseOnboarding(
+  form: FormData,
+  options: { imagesOptional?: boolean; allOptional?: boolean } = {},
+): OnboardingParseResult {
   const raw = Object.fromEntries(TEXT_FIELDS.map((f) => [f.name, String(form.get(f.name) ?? "")]));
-  const parsed = textSchema.safeParse(raw);
+  // With `allOptional` a blank field is accepted (stored empty, template 0); a filled one is still validated.
+  const blank = (name: string) => options.allOptional && raw[name].trim() === "";
+  const parsed = options.allOptional
+    ? z.object(Object.fromEntries(TEXT_FIELDS.map((f) => [f.name, blank(f.name) ? z.any() : schemaFor(f)]))).safeParse(raw)
+    : textSchema.safeParse(raw);
   const errors: FieldErrors = parsed.success ? {} : { ...z.flattenError(parsed.error).fieldErrors };
 
   const files: Record<string, File | null> = {};
   for (const def of IMAGE_FIELDS) {
     const value = form.get(def.name);
-    if (options.imagesOptional && !(value instanceof File && value.size > 0)) {
+    if ((options.imagesOptional || options.allOptional) && !(value instanceof File && value.size > 0)) {
       files[def.name] = null;
       continue;
     }
@@ -88,5 +95,9 @@ export function parseOnboarding(form: FormData, options: { imagesOptional?: bool
   }
 
   if (!parsed.success || Object.keys(errors).length > 0) return { success: false, errors };
-  return { success: true, data: parsed.data as unknown as OnboardingData, logo: files.logo, photo: files.photo };
+  const data = parsed.data as unknown as OnboardingData;
+  if (options.allOptional) {
+    for (const f of TEXT_FIELDS) if (blank(f.name)) (data as unknown as Record<string, unknown>)[f.name] = f.type === "template" ? 0 : "";
+  }
+  return { success: true, data, logo: files.logo, photo: files.photo };
 }
