@@ -1,5 +1,6 @@
 import type { TemplateProps } from "../types";
 import { display, slab } from "./theme";
+import { NameCredential } from "../shared/NameCredential";
 
 /** Hero photo with the reference's sage fade; falls back to the fade alone if the photo is missing. */
 const HERO_BG =
@@ -24,7 +25,7 @@ export function Hero({ copy }: TemplateProps) {
               : `${slab} text-base sm:text-xl`
           } ${hero.subtitleStyle ? "" : "bg-(--t2-grey) text-white"}`}
         >
-          {hero.subtitle}
+          <NameCredential text={hero.subtitle} />
         </a>
       </div>
     </section>

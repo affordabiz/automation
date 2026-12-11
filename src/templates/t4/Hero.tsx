@@ -1,5 +1,6 @@
 import type { TemplateProps } from "../types";
 import { slab } from "./theme";
+import { NameCredential } from "../shared/NameCredential";
 
 /** Hero photo with the reference's sage fade; falls back to the fade alone if the photo is missing. */
 const HERO_BG =
@@ -19,7 +20,7 @@ export function Hero({ copy }: TemplateProps) {
           href="#contact"
           className={`${slab} mt-8 inline-block max-w-full rounded-lg bg-(--t4-cyan) px-6 py-4 text-base font-medium text-white shadow-[0_12px_28px_-14px_rgba(0,0,0,0.6)] transition hover:bg-(--t4-cyan-deep) sm:px-12 sm:text-xl lg:mt-10`}
         >
-          {hero.subtitle}
+          <NameCredential text={hero.subtitle} />
         </a>
       </div>
     </section>

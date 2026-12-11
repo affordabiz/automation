@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { TemplateProps } from "../types";
+import { NameCredential } from "../shared/NameCredential";
 import { BookingForm } from "./BookingForm";
 import { label, oswald, telHref } from "./theme";
 
@@ -58,9 +59,9 @@ export function Hero({ site, copy }: TemplateProps) {
             </h1>
             <a
               href="#services"
-              className="mt-6 inline-block max-w-full bg-(--t3-red) px-6 py-3 text-[0.85rem] leading-[1.9] font-semibold tracking-[3px] text-white uppercase transition-colors hover:bg-(--t3-red-deep) sm:text-base"
+              className="mt-6 inline-block max-w-full bg-(--t3-red) px-5 py-3 text-[clamp(0.7rem,3.3vw,0.85rem)] leading-[1.9] font-semibold tracking-[1.5px] text-white uppercase transition-colors hover:bg-(--t3-red-deep) sm:px-6 sm:text-base sm:tracking-[3px]"
             >
-              {hero.subtitle}
+              <NameCredential text={hero.subtitle} />
             </a>
             <a href={telHref(site.phone)} className={`${oswald} mt-7 text-4xl leading-none text-(--t3-red) transition hover:text-(--t3-red-deep) sm:text-[2.9rem]`}>
               {site.phone}

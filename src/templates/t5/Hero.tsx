@@ -3,6 +3,7 @@ import type { TemplateProps } from "../types";
 import { BookingForm } from "./BookingForm";
 import { RichText } from "../RichText";
 import { label, oswald, telHref } from "./theme";
+import { NameCredential } from "../shared/NameCredential";
 
 /** Laptop photo fading to white from the left, as on the reference. */
 const HERO_BG =
@@ -60,9 +61,9 @@ export function Hero({ site, copy }: TemplateProps) {
             <a
               href="#services"
               style={hero.subtitleStyle ? { background: hero.subtitleStyle.background, color: hero.subtitleStyle.color } : undefined}
-              className="mt-6 inline-block max-w-full bg-(--t5-yellow) px-6 py-3 text-[0.85rem] leading-[1.9] font-semibold tracking-[3px] text-(--t5-ink) uppercase transition-colors hover:bg-(--t5-red) hover:text-white sm:text-base"
+              className="mt-6 inline-block max-w-full bg-(--t5-yellow) px-5 py-3 text-[clamp(0.7rem,3.3vw,0.85rem)] leading-[1.9] font-semibold tracking-[1.5px] text-(--t5-ink) uppercase transition-colors hover:bg-(--t5-red) hover:text-white sm:px-6 sm:text-base sm:tracking-[3px]"
             >
-              {hero.subtitle}
+              <NameCredential text={hero.subtitle} />
             </a>
             <a href={telHref(site.phone)} className={`font-[family-name:var(--t5-font-oswald,var(--t5-font-head))] mt-7 text-4xl leading-none text-(--t5-red) transition hover:text-(--t5-red-deep) sm:text-[2.9rem]`}>
               {site.phone}

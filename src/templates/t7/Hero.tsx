@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { TemplateProps } from "../types";
 import { btnBlue, oswald, poppins } from "./theme";
+import { NameCredential } from "../shared/NameCredential";
 
 const DEFAULT_BG = "/templates/t7/hero.jpg";
 
@@ -21,7 +22,7 @@ export function Hero({ site, copy }: TemplateProps) {
           height={360}
           className="size-56 rounded-full object-cover sm:size-72 lg:size-[22rem]"
         />
-        {hero.subtitle && <p className="mt-6 text-[1.25rem] leading-snug font-medium sm:text-[1.6rem]">{hero.subtitle}</p>}
+        {hero.subtitle && <p className="mt-6 text-[1.25rem] leading-snug font-medium sm:text-[1.6rem]"><NameCredential text={hero.subtitle} /></p>}
         <h1 className="mt-2 text-[2.6rem] leading-[1.1] font-semibold break-words capitalize sm:text-6xl lg:text-[4.3rem]">{hero.title}</h1>
         {(hero.servingLine || hero.availability) && (
           <p className="mt-3 text-[1.05rem] font-light capitalize sm:text-[1.2rem]">

@@ -1,5 +1,6 @@
 import type { TemplateProps } from "../types";
 import { btnGold, sans, serif, telHref } from "./theme";
+import { NameCredential } from "../shared/NameCredential";
 
 const NOTES_PHOTO = "/templates/wp/2020-10-TaxPrep-Graphics-05.jpg";
 const FORM_PHOTO = "/templates/wp/2020-10-TaxPrep-Graphics-06.jpg";
@@ -19,7 +20,7 @@ export function Hero({ site, copy }: TemplateProps) {
           <div className={`${serif} mt-10 space-y-6 text-[1.4rem] leading-[1.25] italic sm:text-[1.875rem] lg:mt-16`}>
             {hero.subtitle && (
               <p style={subtitleColor ? { color: subtitleColor } : undefined} className="text-white">
-                {hero.subtitle}
+                <NameCredential text={hero.subtitle} />
               </p>
             )}
             {(hero.servingLine || hero.availability) && (
