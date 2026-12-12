@@ -14,7 +14,7 @@ export function adminAccessEmail(p: { fullName: string; url: string; kind: "invi
     title,
     `<p>Hi ${escapeHtml(p.fullName)},</p>
 <p>${intro}</p>
-<p style="margin:28px 0"><a href="${url}" style="background:#F7931E;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">${action}</a></p>
+<p style="margin:28px 0"><a href="${url}" style="background:#5DE5F0;color:#000000;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">${action}</a></p>
 <p style="font-size:13px;color:#52606d">This link can only be used once and expires soon. Never share it.</p>
 ${signOffHtml}`,
   );

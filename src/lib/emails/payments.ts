@@ -3,7 +3,7 @@ import { escapeHtml } from "./escape";
 import { emailLayout, emailText, signOffHtml, signOffText, type EmailContent } from "./layout";
 
 const button = (url: string, label: string) =>
-  `<p style="margin:28px 0"><a href="${escapeHtml(url)}" style="background:#F7931E;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">${escapeHtml(label)}</a></p>`;
+  `<p style="margin:28px 0"><a href="${escapeHtml(url)}" style="background:#5DE5F0;color:#000000;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">${escapeHtml(label)}</a></p>`;
 
 const greeting = (name: string | null) => (name ? `Hi ${name},` : "Hi,");
 
@@ -15,7 +15,7 @@ export function paymentReceivedEmail(p: {
   invoiceUrl: string | null;
 }): EmailContent {
   const invoiceHtml = p.invoiceUrl
-    ? `<p>Your invoice: <a href="${escapeHtml(p.invoiceUrl)}" style="color:#0E5A4E">view or download it here</a>.</p>`
+    ? `<p>Your invoice: <a href="${escapeHtml(p.invoiceUrl)}" style="color:#000000;text-decoration:underline">view or download it here</a>.</p>`
     : "";
   const html = emailLayout(
     "Payment received",
@@ -24,7 +24,7 @@ export function paymentReceivedEmail(p: {
 ${invoiceHtml}
 <p>If you haven't filled in your webpage details yet, use the button below. Your webpage goes live as soon as you submit the form.</p>
 ${button(p.formUrl, "Fill in your webpage details")}
-<p>Or copy this link: <a href="${escapeHtml(p.formUrl)}" style="color:#0E5A4E">${escapeHtml(p.formUrl)}</a></p>
+<p>Or copy this link: <a href="${escapeHtml(p.formUrl)}" style="color:#000000;text-decoration:underline">${escapeHtml(p.formUrl)}</a></p>
 <p style="font-size:13px;color:#52606d">This link is personal and works once. Please don't share it.</p>
 ${signOffHtml}`,
   );
@@ -48,7 +48,7 @@ export function customPaymentReceiptEmail(p: {
   invoiceUrl: string | null;
 }): EmailContent {
   const invoiceHtml = p.invoiceUrl
-    ? `<p>Your invoice: <a href="${escapeHtml(p.invoiceUrl)}" style="color:#0E5A4E">view or download it here</a>.</p>`
+    ? `<p>Your invoice: <a href="${escapeHtml(p.invoiceUrl)}" style="color:#000000;text-decoration:underline">view or download it here</a>.</p>`
     : "";
   const html = emailLayout(
     "Payment received",
@@ -83,7 +83,7 @@ export function paymentFailedEmail(p: {
 ${reason}
 <p>Please try again using the new link below. You can use a different card if you need to.</p>
 ${button(p.retryUrl, "Try again")}
-<p>Or copy this link: <a href="${escapeHtml(p.retryUrl)}" style="color:#0E5A4E">${escapeHtml(p.retryUrl)}</a></p>
+<p>Or copy this link: <a href="${escapeHtml(p.retryUrl)}" style="color:#000000;text-decoration:underline">${escapeHtml(p.retryUrl)}</a></p>
 <p>If you need any help, simply reply to this email.</p>
 ${signOffHtml}`,
   );

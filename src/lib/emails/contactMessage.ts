@@ -11,11 +11,11 @@ export function contactMessageEmail(p: {
     `<p>You have received a new enquiry through your webpage.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">
 ${row("Name", escapeHtml(p.name))}
-${row("Email", `<a href="mailto:${escapeHtml(p.email)}" style="color:#0E5A4E">${escapeHtml(p.email)}</a>`)}
+${row("Email", `<a href="mailto:${escapeHtml(p.email)}" style="color:#000000;text-decoration:underline">${escapeHtml(p.email)}</a>`)}
 ${row("Phone", escapeHtml(p.phone || "—"))}
 </table>
-<p style="margin-top:18px;padding:16px;background:#EAF3F0;border-radius:8px">${escapeHtml(p.message).replace(/\r?\n/g, "<br>")}</p>
-<p style="font-size:13px;color:#52606d">Reply to this email to respond directly. Sent from <a href="${escapeHtml(p.pageUrl)}" style="color:#0E5A4E">${escapeHtml(p.pageUrl)}</a></p>`,
+<p style="margin-top:18px;padding:16px;background:#E8FBFD;border-radius:8px">${escapeHtml(p.message).replace(/\r?\n/g, "<br>")}</p>
+<p style="font-size:13px;color:#52606d">Reply to this email to respond directly. Sent from <a href="${escapeHtml(p.pageUrl)}" style="color:#000000;text-decoration:underline">${escapeHtml(p.pageUrl)}</a></p>`,
   );
   const text = emailText(`New enquiry for ${p.businessName}
 

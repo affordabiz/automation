@@ -15,14 +15,14 @@ export function renewalEmail(p: { fullName: string; businessName: string; pageUr
     "Time to renew your webpage",
     `<p>${escapeHtml(greeting)}</p>
 <p>Thank you for being a valued client. Your personalized webpage for <strong>${escapeHtml(business)}</strong> is due for its yearly renewal.</p>
-<p>Renewing keeps your page online at <a href="${pageUrl}" style="color:#0E5A4E">${pageUrl}</a> and lets you update your details, logo and photo for the new season.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;width:100%;border:1px solid #D9E6E2;border-radius:10px">
+<p>Renewing keeps your page online at <a href="${pageUrl}" style="color:#000000;text-decoration:underline">${pageUrl}</a> and lets you update your details, logo and photo for the new season.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;width:100%;border:1px solid #BDF3F8;border-radius:10px">
 <tr><td style="padding:16px 18px">
 <p style="margin:0;font-size:13px;color:#52606d">Renewal (same template as last year)</p>
 <p style="margin:4px 0 0;font-size:22px;font-weight:bold;color:#1f2933">${escapeHtml(price)} <span style="font-size:13px;font-weight:normal;color:#52606d">for one year</span></p>
 </td></tr></table>
-<p style="margin:28px 0"><a href="${payUrl}" style="background:#F7931E;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">Renew my webpage</a></p>
-<p>Or copy this link: <a href="${payUrl}" style="color:#0E5A4E">${payUrl}</a></p>
+<p style="margin:28px 0"><a href="${payUrl}" style="background:#5DE5F0;color:#000000;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block">Renew my webpage</a></p>
+<p>Or copy this link: <a href="${payUrl}" style="color:#000000;text-decoration:underline">${payUrl}</a></p>
 <p style="font-size:13px;color:#52606d">Want a new template instead? You can choose that option on the same page. Questions? Just reply to this email.</p>
 ${signOffHtml}`,
   );
